@@ -28,7 +28,7 @@ Copy `.env.example` to `.env` and fill in:
 | --- | --- |
 | `DATABASE_URL` | SQLite file path, e.g. `file:./db/custom.db` |
 | `GROQ_API_KEY` | Free key from [console.groq.com](https://console.groq.com) — powers Rahul AI. |
-| `GROQ_MODEL` | (Optional) Groq model, defaults to `llama-3.3-70b-versatile`. |
+| `GROQ_MODEL` | (Optional) Groq model. Defaults to `openai/gpt-oss-120b` with automatic fallback to `openai/gpt-oss-20b`. |
 | `NEXT_PUBLIC_ADSENSE_CLIENT` | Optional — the publisher ID `ca-pub-4715059693960121` is already baked into the layout. |
 | `NEXT_PUBLIC_ADSENSE_SLOT` | (Optional) ad unit slot ID. |
 
@@ -50,7 +50,7 @@ can post, and there is no other way into the Studio.
 
 1. Create a free account at [console.groq.com](https://console.groq.com) → **API Keys** → **Create API Key** (starts with `gsk_`).
 2. Put it in `GROQ_API_KEY`.
-3. A floating sparkle button appears bottom-right on every page. It uses the free `llama-3.3-70b-versatile` model and speaks as Rahul — helpful on craft questions (blocking, call sheets, scriptwriting), refuses questions about the private Studio URL.
+3. A floating sparkle button appears bottom-right on every page. It uses Groq's free `openai/gpt-oss-120b` model (with automatic fallback if a model is retired) and speaks as Rahul — helpful on craft questions (blocking, call sheets, scriptwriting), refuses questions about the private Studio URL.
 
 ## Deploying on Vercel
 

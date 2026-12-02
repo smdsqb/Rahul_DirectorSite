@@ -6,7 +6,7 @@ import { NextResponse } from "next/server";
  *
  * Env vars:
  *   GROQ_API_KEY  — from https://console.groq.com (gsk_...)
- *   GROQ_MODEL    — optional, defaults to llama-3.3-70b-versatile
+ *   GROQ_MODEL    — optional, defaults to openai/gpt-oss-120b with fallbacks
  */
 
 const SYSTEM_PROMPT = `You are "Rahul AI", the on-site AI of Brungi Rahul's filmmaking portfolio website "Director's Slate".
@@ -67,36 +67,62 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "No usable messages." }, { status: 400 });
   }
 
+  /* Model candidates, tried in order. Groq retires models periodically
+   * (llama-3.3-70b-versatile was shut down for free tier on 2026-08-16),
+   * so we fall through the list until one answers. GROQ_MODEL overrides
+   * the first candidate only — fallbacks still apply. */
+  const FALLBACK_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"];
+  const requested = process.env.GROQ_MODEL?.trim();
+  const candidates = requested
+    ? [requested, ...FALLBACK_MODELS.filter((m) => m !== requested)]
+    : FALLBACK_MODELS;
+
+  const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
+  const payloadFor = (model: string) => ({
+    model,
+    messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
+    temperature: 0.7,
+    max_tokens: 1024,
+    // gpt-oss models are reasoning models — keep thinking brief and cheap.
+    ...(model.includes("gpt-oss") ? { reasoning_effort: "low" } : {}),
+  });
+
   try {
-    const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: process.env.GROQ_MODEL || "llama-3.3-70b-versatile",
-        messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
-        temperature: 0.7,
-        max_tokens: 700,
-      }),
-    });
+    let lastStatus = 502;
+    let lastDetail = "";
 
-    if (!res.ok) {
-      const detail = await res.text().catch(() => "");
-      console.error("Groq API error", res.status, detail.slice(0, 300));
-      return NextResponse.json(
-        { error: "Rahul AI hit a snag on the backend. Try again in a moment." },
-        { status: 502 }
-      );
+    for (const model of candidates) {
+      const res = await fetch(GROQ_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify(payloadFor(model)),
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        const reply: string = data?.choices?.[0]?.message?.content ?? "";
+        if (!reply.trim()) {
+          return NextResponse.json({ error: "Empty reply from model." }, { status: 502 });
+        }
+        return NextResponse.json({ reply });
+      }
+
+      lastStatus = res.status;
+      lastDetail = await res.text().catch(() => "");
+      console.error(`Groq API error (${model})`, res.status, lastDetail.slice(0, 300));
+
+      // Model unavailable/unknown (400/404) → try the next candidate.
+      // Other errors (401 bad key, 429 rate limit, 5xx outage) → stop.
+      if (res.status !== 400 && res.status !== 404) break;
     }
 
-    const data = await res.json();
-    const reply: string = data?.choices?.[0]?.message?.content ?? "";
-    if (!reply.trim()) {
-      return NextResponse.json({ error: "Empty reply from model." }, { status: 502 });
-    }
-    return NextResponse.json({ reply });
+    return NextResponse.json(
+      { error: "Rahul AI hit a snag on the backend. Try again in a moment." },
+      { status: lastStatus === 401 ? 503 : 502 }
+    );
   } catch (err) {
     console.error("Groq request failed", err);
     return NextResponse.json(
