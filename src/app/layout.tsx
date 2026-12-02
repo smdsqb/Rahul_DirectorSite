@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Manrope } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+
+/* Google AdSense publisher ID — used for site verification and ad serving.
+   Override with NEXT_PUBLIC_ADSENSE_CLIENT if it ever changes. */
+const ADSENSE_CLIENT =
+  process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-4715059693960121";
 
 const display = Playfair_Display({
   variable: "--font-display",
@@ -61,6 +67,13 @@ export default function RootLayout({
         className={`${display.variable} ${body.variable} ${mono.variable} font-sans antialiased bg-background text-foreground`}
       >
         {children}
+        {/* AdSense — loads site-wide so Google can verify ownership and serve ads */}
+        <Script
+          async
+          strategy="afterInteractive"
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+          crossOrigin="anonymous"
+        />
         <Toaster />
       </body>
     </html>

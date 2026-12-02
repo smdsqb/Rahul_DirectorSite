@@ -18,8 +18,8 @@ const NAV: { id: SiteView; label: string; icon?: React.ComponentType<{ className
   { id: "premium", label: "The Cutting Room", icon: Scissors },
 ];
 
-export function SiteShell() {
-  const [view, setView] = useState<SiteView>("home");
+export function SiteShell({ initialView = "home" }: { initialView?: SiteView }) {
+  const [view, setView] = useState<SiteView>(initialView);
   const [activePost, setActivePost] = useState<Post | null>(null);
   const [posts, setPosts] = useState<Post[]>([]);
 
@@ -34,23 +34,6 @@ export function SiteShell() {
   }, []);
 
   useEffect(fetchPosts, [fetchPosts]);
-
-  /* Private Studio entrance — no lock icon, no link anywhere on the site.
-   * The Studio only opens when the visitor lands on the secret URL:
-   *   https://yoursite.com/?key=<NEXT_PUBLIC_STUDIO_KEY>
-   * The key is wiped from the address bar immediately after entry. */
-  useEffect(() => {
-    const t = setTimeout(() => {
-      const key = new URLSearchParams(window.location.search).get("key");
-      const studioKey = process.env.NEXT_PUBLIC_STUDIO_KEY || "slate-entry-2025";
-      if (key && key === studioKey) {
-        setActivePost(null);
-        setView("studio");
-        window.history.replaceState({}, "", window.location.pathname);
-      }
-    }, 0);
-    return () => clearTimeout(t);
-  }, []);
 
   const navigate = useCallback((v: SiteView) => {
     setActivePost(null);

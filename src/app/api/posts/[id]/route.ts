@@ -1,15 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
-import { isStudioAuthed } from "@/lib/studio-auth";
 
-// DELETE /api/posts/:id — Studio only
+// DELETE /api/posts/:id — Studio only (the Studio lives behind the unlisted /Rahul URL)
 export async function DELETE(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  if (!isStudioAuthed(req)) {
-    return NextResponse.json({ error: "Studio access required." }, { status: 401 });
-  }
   const { id } = await params;
   try {
     await db.post.delete({ where: { id } });

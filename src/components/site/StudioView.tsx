@@ -1,10 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
-  Lock,
-  LogOut,
   Clapperboard,
   Plus,
   Trash2,
@@ -46,10 +44,6 @@ export function StudioView({
   posts: Post[];
   onPublished: () => void;
 }) {
-  const [authed, setAuthed] = useState<boolean | null>(null);
-  const [password, setPassword] = useState("");
-  const [signingIn, setSigningIn] = useState(false);
-
   // composer state
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("Directing");
@@ -61,35 +55,6 @@ export function StudioView({
 
   const [pendingDelete, setPendingDelete] = useState<Post | null>(null);
   const { toast } = useToast();
-
-  useEffect(() => {
-    fetch("/api/studio/auth")
-      .then((r) => r.json())
-      .then((d) => setAuthed(!!d.authed))
-      .catch(() => setAuthed(false));
-  }, []);
-
-  const signIn = async () => {
-    setSigningIn(true);
-    const res = await fetch("/api/studio/auth", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password }),
-    });
-    setSigningIn(false);
-    if (res.ok) {
-      setAuthed(true);
-      setPassword("");
-      toast({ title: "Rolling. Welcome back, Rahul." });
-    } else {
-      toast({ title: "Wrong password", variant: "destructive" });
-    }
-  };
-
-  const signOut = async () => {
-    await fetch("/api/studio/auth", { method: "DELETE" });
-    setAuthed(false);
-  };
 
   const publish = async () => {
     if (!title.trim() || !excerpt.trim() || !content.trim()) {
@@ -136,52 +101,7 @@ export function StudioView({
     }
   };
 
-  /* ——— loading ——— */
-  if (authed === null) {
-    return (
-      <div className="max-w-6xl mx-auto px-4 py-24 flex justify-center">
-        <Loader2 className="h-6 w-6 animate-spin text-primary" />
-      </div>
-    );
-  }
-
-  /* ——— gate ——— */
-  if (!authed) {
-    return (
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 md:py-28 flex justify-center">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="w-full max-w-sm rounded-3xl border border-border bg-card shadow-xl p-8 text-center"
-        >
-          <div className="mx-auto h-14 w-14 rounded-2xl bg-accent flex items-center justify-center">
-            <Lock className="h-6 w-6 text-primary" />
-          </div>
-          <h1 className="mt-5 font-display text-2xl font-bold">The Studio</h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Rahul&apos;s private posting room. Others can&apos;t get in — that&apos;s the point.
-          </p>
-          <div className="mt-6 space-y-3">
-            <Input
-              type="password"
-              placeholder="Studio password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && signIn()}
-              aria-label="Studio password"
-            />
-            <Button className="w-full gap-2" onClick={signIn} disabled={signingIn}>
-              {signingIn ? <Loader2 className="h-4 w-4 animate-spin" /> : <Clapperboard className="h-4 w-4" />}
-              Open the studio
-            </Button>
-          </div>
-        </motion.div>
-      </div>
-    );
-  }
-
-  /* ——— signed in ——— */
+  /* ——— studio composer (no password — this page itself is the private entrance) ——— */
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-20">
       <motion.div
@@ -200,9 +120,6 @@ export function StudioView({
             Write a note, set its tier, publish it. It appears on the site immediately.
           </p>
         </div>
-        <Button variant="outline" onClick={signOut} className="gap-2">
-          <LogOut className="h-4 w-4" /> Sign out
-        </Button>
       </motion.div>
 
       <div className="mt-10 grid lg:grid-cols-[1fr_380px] gap-8 items-start">

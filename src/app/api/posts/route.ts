@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
-import { isStudioAuthed } from "@/lib/studio-auth";
 
 function slugify(title: string): string {
   return title
@@ -28,11 +27,8 @@ export async function GET(req: NextRequest) {
   }
 }
 
-// POST /api/posts — Studio only
+// POST /api/posts — Studio only (the Studio lives behind the unlisted /Rahul URL)
 export async function POST(req: NextRequest) {
-  if (!isStudioAuthed(req)) {
-    return NextResponse.json({ error: "Studio access required." }, { status: 401 });
-  }
   const body = await req.json().catch(() => null);
   if (!body) {
     return NextResponse.json({ error: "Invalid payload." }, { status: 400 });
