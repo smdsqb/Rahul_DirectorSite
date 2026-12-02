@@ -22,10 +22,11 @@ const mono = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Rahul — Director's Slate",
+  title: "Brungi Rahul — Director's Slate",
   description:
-    "The official portfolio and lesson archive of Rahul — assistant director & filmmaker. Set Notes (free lessons) and The Cutting Room (deep-dive craft classes) for emerging filmmakers.",
+    "The official portfolio and lesson archive of Brungi Rahul — assistant director & filmmaker. Set Notes (free lessons) and The Cutting Room (deep-dive craft classes) for emerging filmmakers.",
   keywords: [
+    "Brungi Rahul",
     "Rahul",
     "filmmaker portfolio",
     "assistant director",
@@ -33,19 +34,19 @@ export const metadata: Metadata = {
     "film directing classes",
     "Director's Slate",
   ],
-  authors: [{ name: "Rahul" }],
+  authors: [{ name: "Brungi Rahul" }],
   openGraph: {
-    title: "Rahul — Director's Slate",
+    title: "Brungi Rahul — Director's Slate",
     description:
-      "Portfolio, Set Notes and craft lessons from an assistant director working in film.",
-    siteName: "Rahul — Director's Slate",
+      "Portfolio, Set Notes and craft lessons from assistant director Brungi Rahul.",
+    siteName: "Brungi Rahul — Director's Slate",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rahul — Director's Slate",
+    title: "Brungi Rahul — Director's Slate",
     description:
-      "Portfolio, Set Notes and craft lessons from an assistant director working in film.",
+      "Portfolio, Set Notes and craft lessons from assistant director Brungi Rahul.",
   },
 };
 

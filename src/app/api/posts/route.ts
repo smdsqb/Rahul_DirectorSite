@@ -14,11 +14,18 @@ function slugify(title: string): string {
 // GET /api/posts?tier=free|premium
 export async function GET(req: NextRequest) {
   const tier = req.nextUrl.searchParams.get("tier");
-  const posts = await db.post.findMany({
-    where: { published: true, ...(tier ? { tier } : {}) },
-    orderBy: { createdAt: "desc" },
-  });
-  return NextResponse.json({ posts });
+  try {
+    const posts = await db.post.findMany({
+      where: { published: true, ...(tier ? { tier } : {}) },
+      orderBy: { createdAt: "desc" },
+    });
+    return NextResponse.json({ posts });
+  } catch (err) {
+    // Database not reachable (e.g. serverless platform without the SQLite
+    // file). Degrade gracefully — the public site still renders, just empty.
+    console.error("GET /api/posts failed:", err);
+    return NextResponse.json({ posts: [] });
+  }
 }
 
 // POST /api/posts — Studio only

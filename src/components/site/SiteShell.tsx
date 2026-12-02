@@ -3,12 +3,13 @@
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { useCallback, useEffect, useState } from "react";
 import Script from "next/script";
-import { Clapperboard, Lock, Home, NotebookPen, Scissors } from "lucide-react";
+import { Clapperboard, Home, NotebookPen, Scissors } from "lucide-react";
 import { HomeView } from "./HomeView";
 import { NotesView } from "./NotesView";
 import { LessonReader } from "./LessonReader";
 import { PremiumView } from "./PremiumView";
 import { StudioView } from "./StudioView";
+import { RahulAI } from "./RahulAI";
 import type { Post, SiteView } from "./types";
 
 const NAV: { id: SiteView; label: string; icon?: React.ComponentType<{ className?: string }> }[] = [
@@ -33,6 +34,23 @@ export function SiteShell() {
   }, []);
 
   useEffect(fetchPosts, [fetchPosts]);
+
+  /* Private Studio entrance — no lock icon, no link anywhere on the site.
+   * The Studio only opens when the visitor lands on the secret URL:
+   *   https://yoursite.com/?key=<NEXT_PUBLIC_STUDIO_KEY>
+   * The key is wiped from the address bar immediately after entry. */
+  useEffect(() => {
+    const t = setTimeout(() => {
+      const key = new URLSearchParams(window.location.search).get("key");
+      const studioKey = process.env.NEXT_PUBLIC_STUDIO_KEY || "slate-entry-2025";
+      if (key && key === studioKey) {
+        setActivePost(null);
+        setView("studio");
+        window.history.replaceState({}, "", window.location.pathname);
+      }
+    }, 0);
+    return () => clearTimeout(t);
+  }, []);
 
   const navigate = useCallback((v: SiteView) => {
     setActivePost(null);
@@ -115,18 +133,6 @@ export function SiteShell() {
                 </button>
               );
             })}
-            <button
-              onClick={() => navigate("studio")}
-              className={`ml-1 inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold border transition-colors ${
-                view === "studio"
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground"
-              }`}
-              aria-label="Open the Studio (owner only)"
-            >
-              <Lock className="h-3 w-3" />
-              <span className="hidden sm:inline">Studio</span>
-            </button>
           </nav>
         </div>
       </header>
@@ -176,7 +182,6 @@ export function SiteShell() {
                 { id: "home", label: "Home" },
                 { id: "notes", label: "Set Notes" },
                 { id: "premium", label: "The Cutting Room" },
-                { id: "studio", label: "Studio (owner)" },
               ].map((n) => (
                 <button
                   key={n.id}
@@ -189,11 +194,14 @@ export function SiteShell() {
             </nav>
           </div>
           <div className="mt-8 pt-5 border-t border-paper/15 flex flex-col sm:flex-row justify-between gap-2 text-xs text-paper/50">
-            <p>© {new Date().getFullYear()} Rahul. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} Brungi Rahul. All rights reserved.</p>
             <p className="font-mono tracking-wider">SHOT ON SET · CUT WITH CARE</p>
           </div>
         </div>
       </footer>
+
+      {/* Rahul AI — Groq-powered chat, everywhere on the site */}
+      <RahulAI />
 
       {/* subtle film grain over everything */}
       <div className="film-grain" aria-hidden />

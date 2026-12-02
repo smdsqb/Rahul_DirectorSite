@@ -105,7 +105,7 @@ function ClapperboardArt() {
           </div>
           <div className="flex justify-between text-[11px] uppercase tracking-widest border-t border-paper/15 pt-2">
             <span className="text-paper/60">Director</span>
-            <span className="text-paper font-semibold tracking-[0.3em]">RAHUL</span>
+            <span className="text-paper font-semibold tracking-[0.3em]">BRUNGI R.</span>
           </div>
         </div>
       </motion.div>
@@ -176,7 +176,7 @@ export function HomeView({
               className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.3em] text-muted-foreground mb-5"
             >
               <Film className="h-3.5 w-3.5 text-primary" />
-              An assistant director&apos;s portfolio & lesson archive
+              An assistant director&apos;s portfolio &amp; lesson archive
             </motion.p>
             <motion.h1
               variants={fadeUp}
@@ -187,8 +187,8 @@ export function HomeView({
             >
               Rahul
               <span className="text-primary">.</span>
-              <span className="block mt-2 text-2xl md:text-3xl font-semibold text-muted-foreground leading-snug">
-                Stories are shot twice —
+              <span className="block mt-2 text-xl md:text-2xl font-semibold text-muted-foreground leading-snug">
+                Brungi Rahul — assistant director. Stories are shot twice,
                 <br className="hidden md:block" /> once on set, once in the cut.
               </span>
             </motion.h1>
@@ -324,7 +324,7 @@ export function HomeView({
           >
             <h2 className="font-display text-3xl md:text-4xl font-bold">The person behind the slate</h2>
             <p className="mt-4 text-muted-foreground leading-relaxed max-w-2xl">
-              Rahul is a sixteen-year-old filmmaker working as an Assistant Director in
+              Brungi Rahul is a sixteen-year-old filmmaker working as an Assistant Director in
               professional cinema. Between call sheets and night shoots, he writes{" "}
               <span className="text-foreground font-semibold">Set Notes</span> — short,
               honest lessons on scriptwriting, directing and production for people who are
@@ -334,7 +334,7 @@ export function HomeView({
             <div className="mt-8 grid grid-cols-3 gap-6 max-w-md">
               <div>
                 <Counter to={6} suffix="+" />
-                <p className="text-xs text-muted-foreground mt-1 uppercase tracking-wider">Films & shoots</p>
+                <p className="text-xs text-muted-foreground mt-1 uppercase tracking-wider">Films &amp; shoots</p>
               </div>
               <div>
                 <Counter to={notesCount} />
