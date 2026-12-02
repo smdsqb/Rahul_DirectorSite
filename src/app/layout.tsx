@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Manrope } from "next/font/google";
 import Script from "next/script";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { Analytics } from "@vercel/analytics/next";
@@ -77,6 +78,7 @@ export default function RootLayout({
         />
         <Toaster />
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
