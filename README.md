@@ -9,13 +9,13 @@ The personal portfolio + lesson platform for **Brungi Rahul**, assistant directo
 - **The Studio** — Rahul's private posting room. **There is no link or lock icon anywhere on the site.** It exists only at the unlisted `/Rahul` URL, with no password (see below).
 - **Google AdSense** — verification script loads site-wide; ads render on every view **except the homepage**.
 
-Built with Next.js 16 (App Router), TypeScript, Tailwind CSS 4, shadcn/ui, Framer Motion and Prisma (SQLite). Ships with a `vercel.json` ready for Vercel.
+Built with Next.js 16 (App Router), TypeScript, Tailwind CSS 4, shadcn/ui, Framer Motion and Prisma (PostgreSQL). Ships with a `vercel.json` ready for Vercel.
 
 ## Quick start (local)
 
 ```bash
 bun install
-bun run db:push      # create the SQLite database from the Prisma schema
+bun run db:push      # create the Post table from the Prisma schema (needs a DATABASE_URL)
 bun scripts/seed.ts  # optional: starter lessons
 bun run dev          # http://localhost:3000
 ```
@@ -26,7 +26,7 @@ Copy `.env.example` to `.env` and fill in:
 
 | Variable | What it does |
 | --- | --- |
-| `DATABASE_URL` | SQLite file path, e.g. `file:./db/custom.db` |
+| `DATABASE_URL` | PostgreSQL connection string (Vercel Postgres / Neon). Local dev uses the same URL. |
 | `GROQ_API_KEY` | Free key from [console.groq.com](https://console.groq.com) — powers Rahul AI. |
 | `GROQ_MODEL` | (Optional) Groq model. Defaults to `openai/gpt-oss-120b` with automatic fallback to `openai/gpt-oss-20b`. |
 | `NEXT_PUBLIC_ADSENSE_CLIENT` | Optional — the publisher ID `ca-pub-4715059693960121` is already baked into the layout. |
@@ -58,24 +58,22 @@ The repo includes a `vercel.json` (Next.js framework preset + 30s function timeo
 
 1. Push this repo to GitHub.
 2. On [vercel.com](https://vercel.com) → **Add New → Project → Import** the repo. Vercel auto-detects Next.js; no build settings needed.
-3. **Settings → Environment Variables** — add: `DATABASE_URL` (`file:./db/custom.db`), `GROQ_API_KEY`. That's all that's required now.
+3. **Settings → Environment Variables** — add: `DATABASE_URL` (your Postgres connection string — see below), `GROQ_API_KEY`. That's all that's required now.
 4. Deploy.
 
 The private Studio is at `https://your-site.vercel.app/Rahul` — no env vars needed for it.
 
-### Important: the database on Vercel
+### The database on Vercel (Postgres / Neon)
 
-SQLite is a *file*, and Vercel's serverless filesystem is read-only — so on Vercel
-the site renders fine but **publishing notes from the Studio won't persist** (and
-the seed lessons won't be there). The public pages degrade gracefully (empty note
-lists, no crashes).
+Vercel's serverless filesystem is read-only, so a file database (SQLite) cannot persist
+there. The project therefore uses **PostgreSQL**, which works on Vercel's free Hobby plan:
 
-To have the Studio really work in production, move to a free managed database:
+1. In Vercel → your project → **Storage** → **Create Database** → **Postgres (Neon)**.
+2. When asked, connect it to this project — Vercel adds `DATABASE_URL` automatically. Redeploy if needed.
+3. Create the table: open **Storage → your database → Open in Neon** → **SQL Editor**, and run the SQL in `prisma/create-tables.sql` (one `CREATE TABLE`, safe to re-run).
+4. Publish a test note from `https://your-site.vercel.app/Rahul` — it now persists.
 
-- **Vercel Postgres (Neon)** — in your Vercel project → **Storage → Create Database → Postgres**. Then change `provider = "sqlite"` to `provider = "postgresql"` in `prisma/schema.prisma`, set `DATABASE_URL` to the `POSTGRES_PRISMA_URL` Vercel gives you, run `bun run db:push` locally against that URL, and redeploy.
-- **Turso (libSQL)** — SQLite-compatible and free-tier friendly; see [turso.tech](https://turso.tech) + Prisma's libSQL adapter.
-
-Ask for the migration and it's a ~15 minute change.
+Local development: paste the same Postgres URL into `.env` as `DATABASE_URL`, then run `bun run db:push` (creates the table locally).
 
 ## Custom domain
 
@@ -107,6 +105,7 @@ src/app/Rahul/           private Studio entrance (unlisted URL, no password)
 src/app/api/ai/          Rahul AI — Groq chat endpoint
 src/components/site/     HomeView, NotesView, LessonReader, PremiumView, StudioView, RahulAI, AdSlot…
 public/ads.txt           AdSense ads.txt verification file
-prisma/schema.prisma     Post model (title, slug, excerpt, content, category, tier, readMinutes)
+prisma/schema.prisma     Post model (title, slug, excerpt, content, category, tier, readMinutes) — PostgreSQL
+prisma/create-tables.sql one-time SQL to create the Post table in Neon's SQL Editor
 scripts/seed.ts          starter content
 ```
