@@ -3,6 +3,7 @@ import { Playfair_Display, Manrope } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import { Analytics } from "@vercel/analytics/next";
 
 /* Google AdSense publisher ID — used for site verification and ad serving.
    Override with NEXT_PUBLIC_ADSENSE_CLIENT if it ever changes. */
@@ -75,6 +76,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <Toaster />
+        <Analytics />
       </body>
     </html>
   );
