@@ -115,11 +115,21 @@ export function HomeView({
       {/* ——— HERO — centered, editorial ——— */}
       <section className="relative">
         <div className="relative max-w-3xl mx-auto px-4 sm:px-6 pt-16 pb-14 md:pt-24 md:pb-20 text-center">
-          <motion.p
+          {/* studio ident — the chrome lockup, like a film studio logo card */}
+          <motion.img
             variants={fadeUp}
             initial="hidden"
             animate="show"
             custom={0}
+            src="/logo-full.svg"
+            alt="RCU Studio — Cinematic Universe"
+            className="w-40 md:w-52 mx-auto mb-8"
+          />
+          <motion.p
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            custom={1}
             className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.32em] text-muted-foreground mb-6"
           >
             <Film className="h-3.5 w-3.5 text-primary" />
@@ -129,7 +139,7 @@ export function HomeView({
             variants={fadeUp}
             initial="hidden"
             animate="show"
-            custom={1}
+            custom={2}
             className="font-display text-5xl md:text-7xl font-black leading-[1.03] tracking-tight"
           >
             Stories are shot twice
@@ -139,7 +149,7 @@ export function HomeView({
             variants={fadeUp}
             initial="hidden"
             animate="show"
-            custom={2}
+            custom={3}
             className="mt-5 text-lg md:text-xl text-muted-foreground leading-relaxed max-w-xl mx-auto"
           >
             Once on set, once in the cut. RCU Studios is where Brungi Rahul keeps his
@@ -149,7 +159,7 @@ export function HomeView({
             variants={fadeUp}
             initial="hidden"
             animate="show"
-            custom={3}
+            custom={4}
             className="mt-9 flex flex-wrap justify-center gap-3"
           >
             <Button size="lg" onClick={() => onNavigate("notes")} className="gap-2 group">
