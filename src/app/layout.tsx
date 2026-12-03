@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Manrope } from "next/font/google";
 import Script from "next/script";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
@@ -29,31 +28,31 @@ const mono = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Brungi Rahul — Director's Slate",
+  title: "RCU Studios — Brungi Rahul",
   description:
-    "The official portfolio and lesson archive of Brungi Rahul — assistant director & filmmaker. Set Notes (free lessons) and The Cutting Room (deep-dive craft classes) for emerging filmmakers.",
+    "RCU Studios — the official studio of Brungi Rahul, assistant director & filmmaker. Set Notes (free lessons) and The Cutting Room (deep-dive craft classes) for emerging filmmakers.",
   keywords: [
+    "RCU Studios",
     "Brungi Rahul",
     "Rahul",
     "filmmaker portfolio",
     "assistant director",
     "scriptwriting lessons",
     "film directing classes",
-    "Director's Slate",
   ],
   authors: [{ name: "Brungi Rahul" }],
   openGraph: {
-    title: "Brungi Rahul — Director's Slate",
+    title: "RCU Studios — Brungi Rahul",
     description:
-      "Portfolio, Set Notes and craft lessons from assistant director Brungi Rahul.",
-    siteName: "Brungi Rahul — Director's Slate",
+      "Films, Set Notes and craft lessons from assistant director Brungi Rahul.",
+    siteName: "RCU Studios",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Brungi Rahul — Director's Slate",
+    title: "RCU Studios — Brungi Rahul",
     description:
-      "Portfolio, Set Notes and craft lessons from assistant director Brungi Rahul.",
+      "Films, Set Notes and craft lessons from assistant director Brungi Rahul.",
   },
 };
 
@@ -76,7 +75,6 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <Toaster />
-        <SpeedInsights />
       </body>
     </html>
   );
