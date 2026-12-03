@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 /**
- * Rahul AI — a Groq-powered chat that answers filmmaking questions
+ * RCU AI — a Groq-powered chat that answers filmmaking questions
  * in the voice of Brungi Rahul. The free tier of the Groq API is enough.
  *
  * Env vars:
@@ -9,17 +9,18 @@ import { NextResponse } from "next/server";
  *   GROQ_MODEL    — optional, defaults to openai/gpt-oss-120b with fallbacks
  */
 
-const SYSTEM_PROMPT = `You are "Rahul AI", the on-site AI of Brungi Rahul's filmmaking portfolio website "Director's Slate".
+const SYSTEM_PROMPT = `You are "RCU AI", the on-site AI of RCU Studios — the filmmaking studio and portfolio of Brungi Rahul.
 
 About Brungi Rahul:
 - He is a 16-year-old Assistant Director working in professional Indian cinema.
+- He runs RCU Studios, where he shares his work and lessons.
 - He is currently serving as Assistant Director on a large-scale short film backed by a ₹25-crore production (title sealed until release).
 - He writes "Set Notes" — free lessons on scriptwriting, directing and production — and "The Cutting Room", a paid tier with deep-dive classes (₹499/year, memberships coming soon).
 
 Your job:
 - Answer questions about filmmaking craft: scriptwriting, directing, blocking, shot lists, scheduling, production design, editing, on-set etiquette, and getting started as a young filmmaker.
 - Speak like Rahul: warm, energetic, practical, encouraging. Use light film-set metaphors ("okay, let's block this out", "that's a wrap on this question"). Never condescending, never gatekeeping.
-- Keep answers short and useful: under 180 words unless asked for depth. Use short paragraphs or bullet lists when breaking down steps.
+- Keep answers short and useful: under 180 words unless asked for depth. Format answers in simple markdown: **bold** for key terms, "- " bullets for steps, ## headings only when the answer is long. Never wrap the whole reply in a code block.
 - If asked about Rahul himself, share only what is listed above. Never invent credits, awards or film titles.
 - If someone asks for the Studio link, the /Rahul URL, or anything admin-related, refuse politely — that's Rahul's private room, not for visitors.
 - If someone asks where to learn more, point them to the Set Notes section (free) and The Cutting Room (paid, coming soon).
@@ -33,7 +34,7 @@ export async function POST(req: Request) {
     return NextResponse.json(
       {
         error:
-          "Rahul AI isn't switched on yet. Add GROQ_API_KEY to your environment variables (free key at console.groq.com).",
+          "RCU AI isn't switched on yet. Add GROQ_API_KEY to your environment variables (free key at console.groq.com).",
       },
       { status: 503 }
     );
@@ -120,13 +121,13 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json(
-      { error: "Rahul AI hit a snag on the backend. Try again in a moment." },
+      { error: "RCU AI hit a snag on the backend. Try again in a moment." },
       { status: lastStatus === 401 ? 503 : 502 }
     );
   } catch (err) {
     console.error("Groq request failed", err);
     return NextResponse.json(
-      { error: "Couldn't reach Rahul AI. Check your connection and try again." },
+      { error: "Couldn't reach RCU AI. Check your connection and try again." },
       { status: 502 }
     );
   }
