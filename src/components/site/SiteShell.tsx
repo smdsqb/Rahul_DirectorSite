@@ -3,19 +3,21 @@
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { useCallback, useEffect, useState } from "react";
 import Script from "next/script";
-import { Clapperboard, Home, NotebookPen, Scissors } from "lucide-react";
+import { Home, NotebookPen, Scissors, User } from "lucide-react";
 import { HomeView } from "./HomeView";
 import { NotesView } from "./NotesView";
 import { LessonReader } from "./LessonReader";
 import { PremiumView } from "./PremiumView";
+import { AboutView } from "./AboutView";
 import { StudioView } from "./StudioView";
-import { RahulAI } from "./RahulAI";
+import { RCUAI } from "./RCUAI";
 import type { Post, SiteView } from "./types";
 
 const NAV: { id: SiteView; label: string; icon?: React.ComponentType<{ className?: string }> }[] = [
   { id: "home", label: "Home", icon: Home },
   { id: "notes", label: "Set Notes", icon: NotebookPen },
   { id: "premium", label: "The Cutting Room", icon: Scissors },
+  { id: "about", label: "About", icon: User },
 ];
 
 export function SiteShell({ initialView = "home" }: { initialView?: SiteView }) {
@@ -57,10 +59,10 @@ export function SiteShell({ initialView = "home" }: { initialView?: SiteView }) 
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* film-strip scroll progress */}
+      {/* reading progress */}
       <motion.div
         style={{ scaleX: progress }}
-        className="fixed top-0 left-0 right-0 h-1 origin-left z-50 bg-gradient-to-r from-amber-600 via-amber-500 to-amber-400"
+        className="fixed top-0 left-0 right-0 h-px origin-left z-50 bg-primary"
         aria-hidden
       />
 
@@ -75,20 +77,24 @@ export function SiteShell({ initialView = "home" }: { initialView?: SiteView }) 
       )}
 
       {/* header */}
-      <header className="sticky top-0 z-40 border-b border-border/80 bg-background/85 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-md">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <button
             onClick={() => navigate("home")}
-            className="flex items-center gap-2.5 group"
+            className="flex items-center gap-3 group"
             aria-label="Go to homepage"
           >
-            <span className="h-9 w-9 rounded-lg bg-ink text-amber-400 flex items-center justify-center group-hover:rotate-[-8deg] transition-transform">
-              <Clapperboard className="h-5 w-5" />
-            </span>
+            <img
+              src="/logo.svg"
+              alt="RCU Studios logo"
+              className="h-9 w-9 rounded-xl transition-transform group-hover:scale-105"
+            />
             <span className="text-left leading-none">
-              <span className="font-display text-lg font-black tracking-wide block">RAHUL</span>
-              <span className="text-[9px] font-mono uppercase tracking-[0.3em] text-muted-foreground">
-                Director&apos;s Slate
+              <span className="font-display text-lg font-black tracking-[0.08em] block">
+                RCU STUDIOS
+              </span>
+              <span className="text-[9px] font-mono uppercase tracking-[0.32em] text-muted-foreground mt-0.5 block">
+                Brungi Rahul · Films &amp; Notes
               </span>
             </span>
           </button>
@@ -107,7 +113,7 @@ export function SiteShell({ initialView = "home" }: { initialView?: SiteView }) 
                   {active && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 rounded-full bg-accent border border-primary/25"
+                      className="absolute inset-0 rounded-full bg-secondary border border-primary/25"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -125,10 +131,10 @@ export function SiteShell({ initialView = "home" }: { initialView?: SiteView }) 
         <AnimatePresence mode="wait">
           <motion.div
             key={activePost ? `post-${activePost.id}` : view}
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
           >
             {view === "home" && <HomeView onNavigate={navigate} notesCount={freePosts.length} />}
             {view === "notes" &&
@@ -138,22 +144,30 @@ export function SiteShell({ initialView = "home" }: { initialView?: SiteView }) 
                 <NotesView posts={freePosts} onOpen={openPost} />
               ))}
             {view === "premium" && <PremiumView premiumPosts={premiumPosts} />}
+            {view === "about" && <AboutView onNavigate={navigate} />}
             {view === "studio" && <StudioView posts={posts} onPublished={fetchPosts} />}
           </motion.div>
         </AnimatePresence>
       </main>
 
       {/* footer */}
-      <footer className="mt-auto bg-ink text-paper/80">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-          <div className="flex flex-col sm:flex-row justify-between gap-6">
-            <div>
-              <p className="font-display text-xl font-black text-paper">RAHUL</p>
-              <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-paper/50 mt-1">
-                Director&apos;s Slate
-              </p>
-              <p className="mt-4 text-sm text-paper/60 max-w-sm leading-relaxed">
-                Portfolio and lessons from an assistant director in film. Free notes for
+      <footer className="mt-auto border-t border-border/70 bg-ink">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
+          <div className="flex flex-col sm:flex-row justify-between gap-8">
+            <div className="max-w-sm">
+              <div className="flex items-center gap-3">
+                <img src="/logo.svg" alt="RCU Studios logo" className="h-10 w-10 rounded-xl" />
+                <div>
+                  <p className="font-display text-lg font-black tracking-[0.08em] text-paper">
+                    RCU STUDIOS
+                  </p>
+                  <p className="text-[9px] font-mono uppercase tracking-[0.32em] text-paper/50 mt-0.5">
+                    Brungi Rahul · Films &amp; Notes
+                  </p>
+                </div>
+              </div>
+              <p className="mt-5 text-sm text-paper/60 leading-relaxed">
+                Stories shot twice — once on set, once in the cut. Free Set Notes for
                 everyone, deep cuts for members.
               </p>
             </div>
@@ -165,26 +179,27 @@ export function SiteShell({ initialView = "home" }: { initialView?: SiteView }) 
                 { id: "home", label: "Home" },
                 { id: "notes", label: "Set Notes" },
                 { id: "premium", label: "The Cutting Room" },
+                { id: "about", label: "About" },
               ].map((n) => (
                 <button
                   key={n.id}
                   onClick={() => navigate(n.id as SiteView)}
-                  className="text-left text-paper/70 hover:text-amber-400 transition-colors w-fit"
+                  className="text-left text-paper/70 hover:text-primary transition-colors w-fit"
                 >
                   {n.label}
                 </button>
               ))}
             </nav>
           </div>
-          <div className="mt-8 pt-5 border-t border-paper/15 flex flex-col sm:flex-row justify-between gap-2 text-xs text-paper/50">
-            <p>© {new Date().getFullYear()} Brungi Rahul. All rights reserved.</p>
-            <p className="font-mono tracking-wider">SHOT ON SET · CUT WITH CARE</p>
+          <div className="mt-10 pt-5 border-t border-paper/10 flex flex-col sm:flex-row justify-between gap-2 text-xs text-paper/45">
+            <p>© {new Date().getFullYear()} RCU Studios · Brungi Rahul. All rights reserved.</p>
+            <p className="font-mono tracking-[0.25em]">SHOT ON SET · CUT WITH CARE</p>
           </div>
         </div>
       </footer>
 
-      {/* Rahul AI — Groq-powered chat, everywhere on the site */}
-      <RahulAI />
+      {/* RCU AI — Groq-powered chat, everywhere on the site */}
+      <RCUAI />
 
       {/* subtle film grain over everything */}
       <div className="film-grain" aria-hidden />

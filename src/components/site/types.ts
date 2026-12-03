@@ -12,4 +12,4 @@ export type Post = {
   updatedAt: string;
 };
 
-export type SiteView = "home" | "notes" | "premium" | "studio";
+export type SiteView = "home" | "notes" | "premium" | "about" | "studio";
