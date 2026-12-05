@@ -37,7 +37,7 @@ export function AboutView({ onNavigate }: { onNavigate: (v: SiteView) => void })
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14 md:py-20">
       {/* header */}
-      <motion.div initial="hidden" animate="show" className="text-center">
+      <motion.div initial="hidden" animate="show" className="border-b-2 border-foreground pb-8">
         <motion.p
           variants={fadeUp}
           custom={0}
@@ -49,7 +49,7 @@ export function AboutView({ onNavigate }: { onNavigate: (v: SiteView) => void })
         <motion.h1
           variants={fadeUp}
           custom={1}
-          className="font-display text-4xl md:text-6xl font-black mt-4 leading-tight"
+          className="font-display-lg text-5xl md:text-7xl uppercase mt-4 leading-tight"
         >
           The person behind
           <br />
@@ -58,7 +58,7 @@ export function AboutView({ onNavigate }: { onNavigate: (v: SiteView) => void })
         <motion.p
           variants={fadeUp}
           custom={2}
-          className="mt-5 text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto"
+          className="mt-5 text-lg text-muted-foreground leading-relaxed max-w-xl"
         >
           Brungi Rahul — assistant director, self-taught, sixteen, already on a
           professional floor.

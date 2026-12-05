@@ -41,16 +41,16 @@ export function PremiumView({
         initial={{ opacity: 0, y: 22 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="text-center"
+        className="border-b-2 border-foreground pb-8"
       >
         <p className="text-[11px] font-mono uppercase tracking-[0.3em] text-muted-foreground inline-flex items-center gap-2">
           <Scissors className="h-3.5 w-3.5 text-primary" />
           Members-only craft classes
         </p>
-        <h1 className="font-display text-4xl md:text-6xl font-bold mt-3 tracking-tight">
+        <h1 className="font-display-lg text-5xl md:text-7xl uppercase mt-3">
           The Cutting Room
         </h1>
-        <p className="mt-4 text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+        <p className="mt-4 text-muted-foreground max-w-2xl leading-relaxed">
           Set Notes are the trailer. The Cutting Room is the film — deep-dive lessons,
           templates and the real decision-making behind productions, for filmmakers ready to
           go further.

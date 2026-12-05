@@ -40,7 +40,7 @@ export function NotesView({ posts, onOpen }: { posts: Post[]; onOpen: (p: Post) 
           <NotebookPen className="h-3.5 w-3.5 text-primary" />
           Free lessons from the floor
         </p>
-        <h1 className="font-display text-4xl md:text-6xl font-black mt-3">Set Notes</h1>
+        <h1 className="font-display-lg text-5xl md:text-7xl uppercase mt-3">Set Notes</h1>
         <p className="mt-4 text-muted-foreground max-w-2xl leading-relaxed">
           Not blogs — <span className="text-foreground font-semibold">notes</span>. Everything I
           learn on real productions, written up as short, usable lessons on scriptwriting,

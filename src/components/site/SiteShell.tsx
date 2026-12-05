@@ -11,6 +11,7 @@ import { NotesView } from "./NotesView";
 import { LessonReader } from "./LessonReader";
 import { PremiumView } from "./PremiumView";
 import { CheckoutView } from "./CheckoutView";
+import { WorkView } from "./WorkView";
 import { AboutView } from "./AboutView";
 import { StudioView } from "./StudioView";
 import { RCUAI } from "./RCUAI";
@@ -19,6 +20,7 @@ import type { Post, SiteView } from "./types";
 
 const NAV: { id: SiteView; label: string }[] = [
   { id: "home", label: "Home" },
+  { id: "work", label: "Work" },
   { id: "notes", label: "Set Notes" },
   { id: "premium", label: "The Cutting Room" },
   { id: "about", label: "About" },
@@ -193,6 +195,7 @@ export function SiteShell({ initialView = "home" }: { initialView?: SiteView }) 
             {view === "checkout" && (
               <CheckoutView user={user} isMember={isMember} onNavigate={navigate} />
             )}
+            {view === "work" && <WorkView onNavigate={navigate} />}
             {view === "about" && <AboutView onNavigate={navigate} />}
             {view === "studio" && <StudioView posts={posts} onPublished={fetchPosts} />}
           </motion.div>
@@ -233,12 +236,6 @@ export function SiteShell({ initialView = "home" }: { initialView?: SiteView }) 
                   {n.label}
                 </button>
               ))}
-              <button
-                onClick={() => navigate("studio")}
-                className="text-left text-paper/70 hover:text-primary transition-colors w-fit"
-              >
-                Studio (owner)
-              </button>
             </nav>
             <div>
               <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-paper/50 mb-3 block">

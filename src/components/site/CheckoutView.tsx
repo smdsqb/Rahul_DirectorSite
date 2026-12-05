@@ -223,7 +223,7 @@ export function CheckoutView({
         <p className="text-[11px] font-mono uppercase tracking-[0.3em] text-muted-foreground">
           Secure checkout · UPI
         </p>
-        <h1 className="mt-2 font-display text-4xl md:text-5xl font-bold">
+        <h1 className="font-display-lg text-4xl md:text-6xl uppercase mt-2">
           Enroll in {PAYMENT.productName}
         </h1>
         <p className="mt-3 text-muted-foreground max-w-2xl leading-relaxed">

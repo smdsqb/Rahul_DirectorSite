@@ -46,81 +46,81 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* ————— RCU Studios: daylight cutting-room theme —————
-   Warm paper white, deep ink, antique-gold accent drawn from the
-   chrome RCU emblem. The convention used by real filmmaker sites
-   (A24, Sundance, director portfolios): cream ground, huge serif
-   display, mono labels, one dark slate moment for contrast.
-   Light IS the default; .dark mirrors it so nothing ever flips. */
+/* ————— RCU Studios: editorial studio theme —————
+   Paper white, hard ink, one crimson accent — the language of
+   film posters and print credits: condensed uppercase display
+   (Anton), neutral grotesque body (Inter), mono meta labels.
+   Left-aligned throughout. Light IS the default; .dark mirrors it
+   so nothing ever flips. */
 :root {
-  --radius: 0.5rem;
-  --background: oklch(0.972 0.007 85);
-  --foreground: oklch(0.23 0.014 70);
-  --ink: oklch(0.225 0.016 70);
-  --paper: oklch(0.965 0.008 85);
-  --card: oklch(0.995 0.003 85);
-  --card-foreground: oklch(0.23 0.014 70);
-  --popover: oklch(0.995 0.003 85);
-  --popover-foreground: oklch(0.23 0.014 70);
-  --primary: oklch(0.5 0.115 68);
+  --radius: 0.375rem;
+  --background: oklch(0.981 0.004 85);
+  --foreground: oklch(0.19 0.012 60);
+  --ink: oklch(0.17 0.012 60);
+  --paper: oklch(0.965 0.005 85);
+  --card: oklch(0.995 0.002 85);
+  --card-foreground: oklch(0.19 0.012 60);
+  --popover: oklch(0.995 0.002 85);
+  --popover-foreground: oklch(0.19 0.012 60);
+  --primary: oklch(0.55 0.19 27);
   --primary-foreground: oklch(0.985 0.005 85);
-  --secondary: oklch(0.94 0.01 85);
-  --secondary-foreground: oklch(0.25 0.014 70);
-  --muted: oklch(0.94 0.01 85);
-  --muted-foreground: oklch(0.47 0.02 75);
-  --accent: oklch(0.92 0.022 85);
-  --accent-foreground: oklch(0.25 0.014 70);
+  --secondary: oklch(0.945 0.006 85);
+  --secondary-foreground: oklch(0.22 0.012 60);
+  --muted: oklch(0.945 0.006 85);
+  --muted-foreground: oklch(0.44 0.015 70);
+  --accent: oklch(0.93 0.012 85);
+  --accent-foreground: oklch(0.22 0.012 60);
   --destructive: oklch(0.55 0.2 27);
-  --border: oklch(0.23 0.014 70 / 14%);
-  --input: oklch(0.23 0.014 70 / 18%);
-  --ring: oklch(0.5 0.115 68);
-  --chart-1: oklch(0.5 0.115 68);
+  --border: oklch(0.19 0.012 60 / 15%);
+  --input: oklch(0.19 0.012 60 / 20%);
+  --ring: oklch(0.55 0.19 27);
+  --chart-1: oklch(0.55 0.19 27);
   --chart-2: oklch(0.62 0.1 45);
   --chart-3: oklch(0.45 0.04 60);
   --chart-4: oklch(0.72 0.1 85);
   --chart-5: oklch(0.55 0.08 50);
-  --sidebar: oklch(0.995 0.003 85);
-  --sidebar-foreground: oklch(0.23 0.014 70);
-  --sidebar-primary: oklch(0.5 0.115 68);
+  --sidebar: oklch(0.995 0.002 85);
+  --sidebar-foreground: oklch(0.19 0.012 60);
+  --sidebar-primary: oklch(0.55 0.19 27);
   --sidebar-primary-foreground: oklch(0.985 0.005 85);
-  --sidebar-accent: oklch(0.92 0.022 85);
-  --sidebar-accent-foreground: oklch(0.25 0.014 70);
-  --sidebar-border: oklch(0.23 0.014 70 / 14%);
-  --sidebar-ring: oklch(0.5 0.115 68);
+  --sidebar-accent: oklch(0.93 0.012 85);
+  --sidebar-accent-foreground: oklch(0.22 0.012 60);
+  --sidebar-border: oklch(0.19 0.012 60 / 15%);
+  --sidebar-ring: oklch(0.55 0.19 27);
 }
 
 .dark {
-  --background: oklch(0.972 0.007 85);
-  --foreground: oklch(0.23 0.014 70);
-  --card: oklch(0.995 0.003 85);
-  --card-foreground: oklch(0.23 0.014 70);
-  --popover: oklch(0.995 0.003 85);
-  --popover-foreground: oklch(0.23 0.014 70);
-  --primary: oklch(0.5 0.115 68);
+  --background: oklch(0.981 0.004 85);
+  --foreground: oklch(0.19 0.012 60);
+  --card: oklch(0.995 0.002 85);
+  --card-foreground: oklch(0.19 0.012 60);
+  --popover: oklch(0.995 0.002 85);
+  --popover-foreground: oklch(0.19 0.012 60);
+  --primary: oklch(0.55 0.19 27);
   --primary-foreground: oklch(0.985 0.005 85);
-  --secondary: oklch(0.94 0.01 85);
-  --secondary-foreground: oklch(0.25 0.014 70);
-  --muted: oklch(0.94 0.01 85);
-  --muted-foreground: oklch(0.47 0.02 75);
-  --accent: oklch(0.92 0.022 85);
-  --accent-foreground: oklch(0.25 0.014 70);
+  --secondary: oklch(0.945 0.006 85);
+  --secondary-foreground: oklch(0.22 0.012 60);
+  --muted: oklch(0.945 0.006 85);
+  --muted-foreground: oklch(0.44 0.015 70);
+  --accent: oklch(0.93 0.012 85);
+  --accent-foreground: oklch(0.22 0.012 60);
   --destructive: oklch(0.55 0.2 27);
-  --border: oklch(0.23 0.014 70 / 14%);
-  --input: oklch(0.23 0.014 70 / 18%);
-  --ring: oklch(0.5 0.115 68);
-  --chart-1: oklch(0.5 0.115 68);
+  --border: oklch(0.19 0.012 60 / 15%);
+  --input: oklch(0.19 0.012 60 / 20%);
+  --ring: oklch(0.55 0.19 27);
+  --chart-1: oklch(0.55 0.19 27);
   --chart-2: oklch(0.62 0.1 45);
   --chart-3: oklch(0.45 0.04 60);
   --chart-4: oklch(0.72 0.1 85);
   --chart-5: oklch(0.55 0.08 50);
-  --sidebar: oklch(0.995 0.003 85);
-  --sidebar-foreground: oklch(0.23 0.014 70);
-  --sidebar-primary: oklch(0.5 0.115 68);
+  --sidebar: oklch(0.995 0.002 85);
+  --sidebar-foreground: oklch(0.19 0.012 60);
+  --sidebar-primary: oklch(0.55 0.19 27);
   --sidebar-primary-foreground: oklch(0.985 0.005 85);
-  --sidebar-accent: oklch(0.92 0.022 85);
-  --sidebar-accent-foreground: oklch(0.25 0.014 70);
-  --sidebar-border: oklch(0.23 0.014 70 / 14%);
-  --sidebar-ring: oklch(0.5 0.115 68);
+  --sidebar-accent: oklch(0.93 0.012 85);
+  --sidebar-accent-foreground: oklch(0.22 0.012 60);
+  --sidebar-border: oklch(0.19 0.012 60 / 15%);
+  --sidebar-ring: oklch(0.55 0.19 27);
 }
 
 @layer base {
@@ -131,14 +131,23 @@
     @apply bg-background text-foreground;
   }
   ::selection {
-    background: oklch(0.72 0.11 75 / 0.35);
+    background: oklch(0.55 0.19 27 / 0.85);
+    color: oklch(0.985 0.005 85);
   }
 }
 
 /* ————— RCU Studios utilities ————— */
 
 .font-display {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-display), "Arial Narrow", sans-serif;
+  letter-spacing: 0.005em;
+}
+
+/* Big display headlines get a tighter optical size */
+.font-display-lg {
+  font-family: var(--font-display), "Arial Narrow", sans-serif;
+  letter-spacing: 0.01em;
+  line-height: 0.94;
 }
 
 /* Subtle film grain overlay — barely there, keeps the cinema texture */
@@ -166,14 +175,14 @@
   animation: rec-blink 1.4s steps(1) infinite;
 }
 
-/* Clapper stripes — antique gold on ink */
+/* Clapper stripes — crimson on ink */
 .clapper-stripes {
   background-image: repeating-linear-gradient(
     -45deg,
-    oklch(0.72 0.11 75) 0px,
-    oklch(0.72 0.11 75) 14px,
-    oklch(0.225 0.016 70) 14px,
-    oklch(0.225 0.016 70) 28px
+    oklch(0.55 0.19 27) 0px,
+    oklch(0.55 0.19 27) 14px,
+    oklch(0.17 0.012 60) 14px,
+    oklch(0.17 0.012 60) 28px
   );
 }
 
@@ -189,17 +198,17 @@
   border-radius: 999px;
 }
 .nice-scroll::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.5 0.115 68 / 0.55);
+  background: oklch(0.55 0.19 27 / 0.55);
 }
 
 /* Ad placeholder frame */
 .ad-frame {
-  border: 1px dashed oklch(0.23 0.014 70 / 20%);
+  border: 1px dashed oklch(0.19 0.012 60 / 20%);
   background:
     repeating-linear-gradient(
       -45deg,
       transparent 0 10px,
-      oklch(0.5 0.115 68 / 0.05) 10px 20px
+      oklch(0.55 0.19 27 / 0.04) 10px 20px
     ),
-    oklch(0.95 0.008 85);
+    oklch(0.965 0.005 85);
 }

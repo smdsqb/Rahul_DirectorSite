@@ -24,4 +24,4 @@ export type Order = {
   createdAt: string;
 };
 
-export type SiteView = "home" | "notes" | "premium" | "checkout" | "about" | "studio";
+export type SiteView = "home" | "notes" | "work" | "premium" | "checkout" | "about" | "studio";

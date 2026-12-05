@@ -132,9 +132,13 @@ export function StudioView({
       setOrders(await fetchAllOrders());
     } catch (err) {
       console.error(err);
+      const code = (err as { code?: string })?.code || "unknown";
       toast({
         title: "Couldn't load orders",
-        description: "Check Firestore rules for the orders collection.",
+        description:
+          code === "permission-denied"
+            ? "Firestore rules denied the read. Publish the orders rules from PAYMENTS_SETUP.md and make sure your Studio email is the one whitelisted in them."
+            : `Firestore error: ${code}. Check the orders rules in the Firebase console.`,
         variant: "destructive",
       });
     }
@@ -243,7 +247,7 @@ export function StudioView({
             <span className="rec-dot h-2 w-2 rounded-full bg-red-500" />
             Private · signed-in only
           </p>
-          <h1 className="font-display text-4xl md:text-5xl font-black mt-2">The Studio</h1>
+          <h1 className="font-display-lg text-4xl md:text-6xl uppercase mt-2">The Studio</h1>
           <p className="mt-2 text-muted-foreground">
             Sign in with Google, write a note, publish it. It appears on the site immediately.
           </p>

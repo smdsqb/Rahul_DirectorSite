@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Manrope } from "next/font/google";
+import { Anton, Inter, IBM_Plex_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
@@ -9,20 +9,22 @@ import { Toaster } from "@/components/ui/toaster";
 const ADSENSE_CLIENT =
   process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-4715059693960121";
 
-const display = Playfair_Display({
+const display = Anton({
   variable: "--font-display",
+  weight: "400",
   subsets: ["latin"],
   display: "swap",
 });
 
-const body = Manrope({
+const body = Inter({
   variable: "--font-sans",
   subsets: ["latin"],
   display: "swap",
 });
 
-const mono = Manrope({
+const mono = IBM_Plex_Mono({
   variable: "--font-mono",
+  weight: ["400", "500"],
   subsets: ["latin"],
   display: "swap",
 });
