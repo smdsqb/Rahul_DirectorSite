@@ -101,7 +101,7 @@ export function RCUAI() {
               aria-label="Open RCU AI chat"
             >
               <Sparkles className="h-4 w-4 text-primary" />
-              <span className="text-sm font-bold tracking-wide">Ask RCU AI</span>
+              <span className="text-sm font-semibold tracking-wide">Ask RCU AI</span>
               <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden />
             </motion.button>
           )}
@@ -148,7 +148,7 @@ export function RCUAI() {
                 <Bot className="h-5 w-5" />
               </span>
               <div className="leading-tight">
-                <p className="font-display font-bold text-base">RCU AI</p>
+                <p className="font-display text-base">RCU AI</p>
                 <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-paper/60 flex items-center gap-1.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                   On-set, always

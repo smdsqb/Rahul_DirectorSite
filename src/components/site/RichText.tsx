@@ -63,7 +63,7 @@ export function RichText({ content }: { content: string }) {
       blocks.push(
         <h3
           key={key}
-          className="font-display text-xl md:text-2xl font-bold mt-8 mb-3 text-foreground flex items-center gap-3"
+          className="font-display text-xl md:text-2xl mt-8 mb-3 text-foreground flex items-center gap-3"
         >
           <span className="h-5 w-1.5 rounded-full bg-primary inline-block" />
           {line.replace(/^##\s+/, "")}

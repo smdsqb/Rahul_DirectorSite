@@ -115,7 +115,7 @@ export function AboutView({ onNavigate }: { onNavigate: (v: SiteView) => void })
         transition={{ duration: 0.55 }}
         className="mt-14"
       >
-        <h2 className="font-display text-2xl md:text-3xl font-bold text-center">
+        <h2 className="font-display text-2xl md:text-3xl text-center">
           The road so far
         </h2>
         <div className="mt-8 space-y-4">
@@ -130,7 +130,7 @@ export function AboutView({ onNavigate }: { onNavigate: (v: SiteView) => void })
                 </Badge>
               </div>
               <div>
-                <h3 className="font-display text-lg font-bold leading-snug">{t.title}</h3>
+                <h3 className="font-display text-lg leading-snug">{t.title}</h3>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{t.text}</p>
               </div>
             </div>
@@ -150,7 +150,7 @@ export function AboutView({ onNavigate }: { onNavigate: (v: SiteView) => void })
           { }
           <img src="/logo.svg" alt="RCU Studios logo" className="h-12 w-12 rounded-xl" />
           <div>
-            <h2 className="font-display text-xl md:text-2xl font-bold">What is RCU Studios?</h2>
+            <h2 className="font-display text-xl md:text-2xl">What is RCU Studios?</h2>
             <p className="text-xs font-mono uppercase tracking-[0.25em] text-muted-foreground mt-1">
               Films · Notes · Craft
             </p>
@@ -169,7 +169,7 @@ export function AboutView({ onNavigate }: { onNavigate: (v: SiteView) => void })
             className="text-left rounded-xl border border-border bg-background/50 p-5 hover:border-primary/40 transition-colors group"
           >
             <NotebookPen className="h-5 w-5 text-primary" />
-            <h3 className="mt-3 font-display text-base font-bold">Set Notes — free</h3>
+            <h3 className="mt-3 font-display text-base">Set Notes — free</h3>
             <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">
               Short, usable lessons from real productions.
             </p>
@@ -183,7 +183,7 @@ export function AboutView({ onNavigate }: { onNavigate: (v: SiteView) => void })
             className="text-left rounded-xl border border-border bg-background/50 p-5 hover:border-primary/40 transition-colors group"
           >
             <Lock className="h-5 w-5 text-primary" />
-            <h3 className="mt-3 font-display text-base font-bold">The Cutting Room — members</h3>
+            <h3 className="mt-3 font-display text-base">The Cutting Room — members</h3>
             <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">
               Long-form deep-dives, worksheets, real numbers.
             </p>
@@ -204,7 +204,7 @@ export function AboutView({ onNavigate }: { onNavigate: (v: SiteView) => void })
         className="mt-12 text-center"
       >
         <Clapperboard className="h-7 w-7 mx-auto text-primary" />
-        <p className="mt-4 font-display text-2xl font-bold">That&apos;s the story so far.</p>
+        <p className="mt-4 font-display text-2xl">That&apos;s the story so far.</p>
         <p className="mt-2 text-muted-foreground max-w-md mx-auto text-sm leading-relaxed">
           The film is still shooting, the notes keep coming, and the best scenes are the
           ones nobody has seen yet.

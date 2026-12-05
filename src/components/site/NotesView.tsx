@@ -106,7 +106,7 @@ export function NotesView({ posts, onOpen }: { posts: Post[]; onOpen: (p: Post) 
                 </Badge>
                 <ArrowUpRight className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 group-hover:text-primary transition-all" />
               </div>
-              <h2 className="mt-4 font-display text-xl font-bold leading-snug group-hover:text-primary transition-colors">
+              <h2 className="mt-4 font-display text-xl leading-snug group-hover:text-primary transition-colors">
                 {p.title}
               </h2>
               <p className="mt-2.5 text-sm text-muted-foreground leading-relaxed line-clamp-3 flex-1">

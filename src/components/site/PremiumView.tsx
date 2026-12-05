@@ -63,7 +63,7 @@ export function PremiumView({
         {/* lessons */}
         <div>
           <div className="flex items-baseline justify-between gap-4">
-            <h2 className="font-display text-2xl font-bold">
+            <h2 className="font-display text-2xl">
               {isMember ? "Your library" : "Inside right now"}
             </h2>
             {isMember && (
@@ -97,7 +97,7 @@ export function PremiumView({
                       </span>
                     )}
                   </div>
-                  <h3 className="mt-3.5 font-display text-xl font-bold leading-snug">{p.title}</h3>
+                  <h3 className="mt-3.5 font-display text-xl leading-snug">{p.title}</h3>
                   <p
                     className={`mt-2 text-sm text-muted-foreground leading-relaxed ${
                       locked ? "select-none blur-[3px]" : ""
@@ -147,7 +147,7 @@ export function PremiumView({
           <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-amber-400">
             <BadgeCheck className="h-3.5 w-3.5" /> Membership
           </div>
-          <p className="mt-4 font-display text-5xl font-bold">
+          <p className="mt-4 font-display text-5xl">
             {formatINR(PAYMENT.amount)}
             <span className="text-base font-sans font-medium text-paper/60"> / year</span>
           </p>

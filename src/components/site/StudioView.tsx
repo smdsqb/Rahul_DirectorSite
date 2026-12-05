@@ -281,7 +281,7 @@ export function StudioView({
           className="mt-10 max-w-md mx-auto rounded-xl border border-border bg-card shadow-sm p-7 md:p-9"
         >
           <Clapperboard className="h-8 w-8 text-primary" />
-          <h2 className="mt-4 font-display text-2xl font-bold">Studio access</h2>
+          <h2 className="mt-4 font-display text-2xl">Studio access</h2>
           <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
             This is the private backlot. Sign in with your Google account — or the studio
             email/password — to publish notes.
@@ -370,7 +370,7 @@ export function StudioView({
         >
           <div className="flex items-center justify-between gap-4">
             <div>
-              <h2 className="font-display text-2xl font-bold flex items-center gap-2">
+              <h2 className="font-display text-2xl flex items-center gap-2">
                 <Banknote className="h-5 w-5 text-primary" /> Orders
               </h2>
               <p className="mt-1 text-sm text-muted-foreground">
@@ -456,7 +456,7 @@ export function StudioView({
           transition={{ duration: 0.55, delay: 0.1 }}
           className="rounded-xl border border-border bg-card shadow-sm p-6 md:p-8"
         >
-          <h2 className="font-display text-2xl font-bold flex items-center gap-2">
+          <h2 className="font-display text-2xl flex items-center gap-2">
             <Plus className="h-5 w-5 text-primary" /> New note
           </h2>
           <div className="mt-6 space-y-5">
@@ -544,7 +544,7 @@ export function StudioView({
           transition={{ duration: 0.55, delay: 0.2 }}
           className="rounded-xl border border-border bg-card shadow-sm p-6 md:p-7"
         >
-          <h2 className="font-display text-xl font-bold flex items-center gap-2">
+          <h2 className="font-display text-xl flex items-center gap-2">
             <Film className="h-5 w-5 text-primary" /> Published ({posts.length})
           </h2>
           <div className="mt-5 space-y-3 max-h-[520px] overflow-y-auto nice-scroll pr-1">

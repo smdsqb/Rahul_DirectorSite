@@ -163,7 +163,7 @@ export function CheckoutView({
           className="rounded-xl border border-border bg-card shadow-sm p-8 text-center"
         >
           <BadgeCheck className="h-10 w-10 text-primary mx-auto" />
-          <h1 className="mt-4 font-display text-3xl font-bold">Membership active</h1>
+          <h1 className="mt-4 font-display text-3xl">Membership active</h1>
           <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
             You&apos;re in. Every Cutting Room lesson, worksheet and production
             breakdown is open to you.
@@ -185,7 +185,7 @@ export function CheckoutView({
           animate={{ opacity: 1, y: 0 }}
           className="rounded-xl border border-border bg-card shadow-sm p-8"
         >
-          <h1 className="font-display text-2xl font-bold">Sign in to enroll</h1>
+          <h1 className="font-display text-2xl">Sign in to enroll</h1>
           <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
             Your membership is tied to an account so it can be restored on any
             device. Sign in first — then pay and unlock.
@@ -250,7 +250,7 @@ export function CheckoutView({
             transition={{ duration: 0.5, delay: 0.1 }}
             className="rounded-xl border border-border bg-card shadow-sm p-7 md:p-9"
           >
-            <h2 className="font-display text-xl font-bold">Order summary</h2>
+            <h2 className="font-display text-xl">Order summary</h2>
             <div className="mt-5 divide-y divide-border text-sm">
               <div className="flex justify-between py-3.5">
                 <span className="text-muted-foreground">Plan</span>
@@ -266,7 +266,7 @@ export function CheckoutView({
               </div>
               <div className="flex justify-between py-3.5 text-base">
                 <span className="font-semibold">Total due</span>
-                <span className="font-display text-2xl font-bold text-primary">
+                <span className="font-display text-2xl text-primary">
                   {formatINR(PAYMENT.amount)}
                 </span>
               </div>
@@ -297,7 +297,7 @@ export function CheckoutView({
             transition={{ duration: 0.5, delay: 0.2 }}
             className="rounded-xl border border-border bg-card shadow-sm p-7 md:p-8"
           >
-            <h2 className="font-display text-xl font-bold flex items-center gap-2">
+            <h2 className="font-display text-xl flex items-center gap-2">
               <QrCode className="h-5 w-5 text-primary" /> Scan &amp; confirm
             </h2>
             {qrDataUrl ? (
@@ -352,7 +352,7 @@ export function CheckoutView({
           className="mt-10 max-w-xl mx-auto rounded-xl border border-border bg-card shadow-sm p-8 md:p-10 text-center"
         >
           <Hourglass className="h-10 w-10 text-primary mx-auto" />
-          <h2 className="mt-4 font-display text-3xl font-bold">Payment received — verify pending</h2>
+          <h2 className="mt-4 font-display text-3xl">Payment received — verify pending</h2>
           <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
             Your order with reference <span className="font-mono font-semibold">{reference}</span> and
             UTR <span className="font-mono font-semibold">{utr}</span> is in the queue.

@@ -45,7 +45,7 @@ export function LessonReader({
             {post.tier === "premium" ? "CUTTING ROOM" : "SET NOTES"}
           </Badge>
         </div>
-        <h1 className="mt-5 font-display text-3xl md:text-5xl font-bold leading-tight tracking-tight">
+        <h1 className="mt-5 font-display text-3xl md:text-5xl leading-tight tracking-tight">
           {post.title}
         </h1>
         <p className="mt-4 text-lg text-muted-foreground leading-relaxed">{post.excerpt}</p>
@@ -70,7 +70,7 @@ export function LessonReader({
           /* ——— paywall ——— */
           <div className="mt-10 rounded-xl border border-primary/30 bg-secondary/50 p-8 text-center">
             <Lock className="h-8 w-8 text-primary mx-auto" />
-            <h2 className="mt-4 font-display text-2xl font-bold">
+            <h2 className="mt-4 font-display text-2xl">
               This lesson lives in The Cutting Room
             </h2>
             <p className="mt-2 text-sm text-muted-foreground leading-relaxed max-w-md mx-auto">
@@ -104,7 +104,7 @@ export function LessonReader({
             transition={{ duration: 0.6, delay: 0.15 }}
             className="mt-10 rounded-xl bg-ink text-paper p-8 text-center"
           >
-            <p className="font-display text-2xl font-bold">Want the deeper cuts?</p>
+            <p className="font-display text-2xl">Want the deeper cuts?</p>
             <p className="mt-2 text-paper/70 text-sm">
               The Cutting Room holds the long-form lessons, worksheets and production breakdowns.
             </p>
