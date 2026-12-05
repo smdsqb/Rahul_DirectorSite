@@ -11,6 +11,7 @@ import { PremiumView } from "./PremiumView";
 import { AboutView } from "./AboutView";
 import { StudioView } from "./StudioView";
 import { RCUAI } from "./RCUAI";
+import { fetchPublishedPosts } from "@/lib/posts";
 import type { Post, SiteView } from "./types";
 
 const NAV: { id: SiteView; label: string; icon?: React.ComponentType<{ className?: string }> }[] = [
@@ -29,10 +30,12 @@ export function SiteShell({ initialView = "home" }: { initialView?: SiteView }) 
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
 
   const fetchPosts = useCallback(() => {
-    fetch("/api/posts")
-      .then((r) => r.json())
-      .then((d) => setPosts(d.posts || []))
-      .catch(() => {});
+    fetchPublishedPosts()
+      .then(setPosts)
+      .catch((err) => {
+        // Firestore not reachable / rules not open yet — site still renders, just empty.
+        console.warn("Could not load posts from Firestore:", err?.code || err);
+      });
   }, []);
 
   useEffect(fetchPosts, [fetchPosts]);
@@ -84,6 +87,7 @@ export function SiteShell({ initialView = "home" }: { initialView?: SiteView }) 
             className="flex items-center gap-3 group"
             aria-label="Go to homepage"
           >
+            { }
             <img
               src="/logo.svg"
               alt="RCU Studios logo"
@@ -156,6 +160,7 @@ export function SiteShell({ initialView = "home" }: { initialView?: SiteView }) 
           <div className="flex flex-col sm:flex-row justify-between gap-8">
             <div className="max-w-sm">
               <div className="flex items-center gap-3">
+                { }
                 <img src="/logo.svg" alt="RCU Studios logo" className="h-10 w-10 rounded-xl" />
                 <div>
                   <p className="font-display text-lg font-black tracking-[0.08em] text-paper">

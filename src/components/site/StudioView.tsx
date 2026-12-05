@@ -1,14 +1,25 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Clapperboard,
   Plus,
   Trash2,
   Film,
   Loader2,
+  LogOut,
+  Mail,
 } from "lucide-react";
+import {
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  type User,
+} from "firebase/auth";
+import { auth, googleProvider } from "@/lib/firebase";
+import { createPost, deletePost } from "@/lib/posts";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -37,6 +48,18 @@ import type { Post } from "./types";
 
 const CATEGORIES = ["Scriptwriting", "Directing", "Production", "On Set Life"];
 
+/* Google "G" mark for the sign-in button */
+function GoogleMark() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden>
+      <path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.7-.2-2.5H12v4.8h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.9z" />
+      <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.8-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.2v3.1C3.2 21.3 7.3 24 12 24z" />
+      <path fill="#FBBC05" d="M5.3 14.3c-.3-.8-.4-1.5-.4-2.3s.2-1.6.4-2.3V6.6H1.2C.4 8.2 0 10 0 12s.4 3.8 1.2 5.4l4.1-3.1z" />
+      <path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.5-3.5C18 1.2 15.2 0 12 0 7.3 0 3.2 2.7 1.2 6.6l4.1 3.1c.9-2.9 3.6-4.9 6.7-4.9z" />
+    </svg>
+  );
+}
+
 export function StudioView({
   posts,
   onPublished,
@@ -44,6 +67,54 @@ export function StudioView({
   posts: Post[];
   onPublished: () => void;
 }) {
+  // auth state
+  const [user, setUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [signingIn, setSigningIn] = useState(false);
+  const [authError, setAuthError] = useState("");
+
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, (u) => {
+      setUser(u);
+      setAuthReady(true);
+      setAuthError("");
+    });
+    return unsub;
+  }, []);
+
+  const signInGoogle = async () => {
+    setSigningIn(true);
+    setAuthError("");
+    try {
+      await signInWithPopup(auth, googleProvider);
+    } catch (e: unknown) {
+      const code = (e as { code?: string })?.code || "";
+      setAuthError(
+        code.includes("popup")
+          ? "Popup closed before finishing. Try again."
+          : "Google sign-in failed. Check that Google provider is enabled in the Firebase console."
+      );
+    }
+    setSigningIn(false);
+  };
+
+  const signInEmail = async () => {
+    if (!email.trim() || !password) {
+      setAuthError("Enter both email and password.");
+      return;
+    }
+    setSigningIn(true);
+    setAuthError("");
+    try {
+      await signInWithEmailAndPassword(auth, email.trim(), password);
+    } catch {
+      setAuthError("Wrong email or password (or the account doesn't exist yet).");
+    }
+    setSigningIn(false);
+  };
+
   // composer state
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("Directing");
@@ -62,20 +133,15 @@ export function StudioView({
       return;
     }
     setPublishing(true);
-    const res = await fetch("/api/posts", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    try {
+      await createPost({
         title,
         category,
-        tier,
+        tier: tier === "premium" ? "premium" : "free",
         readMinutes: Number(readMinutes) || 5,
         excerpt,
         content,
-      }),
-    });
-    setPublishing(false);
-    if (res.ok) {
+      });
       setTitle("");
       setExcerpt("");
       setContent("");
@@ -85,23 +151,30 @@ export function StudioView({
         title: "That's a wrap — note published.",
         description: `"${title}" is live on the site.`,
       });
-    } else {
-      toast({ title: "Publish failed", description: "Try again in a moment.", variant: "destructive" });
+    } catch (err) {
+      console.error(err);
+      toast({
+        title: "Publish failed",
+        description: "Firestore refused the write. Check security rules in the Firebase console.",
+        variant: "destructive",
+      });
     }
+    setPublishing(false);
   };
 
   const remove = async (p: Post) => {
-    const res = await fetch(`/api/posts/${p.id}`, { method: "DELETE" });
-    setPendingDelete(null);
-    if (res.ok) {
+    try {
+      await deletePost(p.id);
       onPublished();
       toast({ title: "Note removed from the site." });
-    } else {
+    } catch (err) {
+      console.error(err);
       toast({ title: "Delete failed", variant: "destructive" });
     }
+    setPendingDelete(null);
   };
 
-  /* ——— studio composer (no password — this page itself is the private entrance) ——— */
+  /* ——— studio gate: Google or email/password sign-in, then the composer ——— */
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-20">
       <motion.div
@@ -113,15 +186,90 @@ export function StudioView({
         <div>
           <p className="text-[11px] font-mono uppercase tracking-[0.3em] text-muted-foreground flex items-center gap-2">
             <span className="rec-dot h-2 w-2 rounded-full bg-red-500" />
-            Private · Rahul only
+            Private · signed-in only
           </p>
           <h1 className="font-display text-4xl md:text-5xl font-black mt-2">The Studio</h1>
           <p className="mt-2 text-muted-foreground">
-            Write a note, set its tier, publish it. It appears on the site immediately.
+            Sign in with Google, write a note, publish it. It appears on the site immediately.
           </p>
         </div>
+        {user && (
+          <div className="flex items-center gap-3">
+            <div className="text-right">
+              <p className="text-sm font-semibold">{user.displayName || "Signed in"}</p>
+              <p className="text-xs text-muted-foreground">{user.email}</p>
+            </div>
+            {user.photoURL && (
+              <img src={user.photoURL} alt="" className="h-9 w-9 rounded-full border border-border" />
+            )}
+            <Button variant="outline" size="sm" onClick={() => signOut(auth)} className="gap-1.5">
+              <LogOut className="h-3.5 w-3.5" /> Sign out
+            </Button>
+          </div>
+        )}
       </motion.div>
 
+      {/* ——— gate ——— */}
+      {!authReady ? (
+        <div className="mt-16 flex justify-center text-muted-foreground">
+          <Loader2 className="h-6 w-6 animate-spin" />
+        </div>
+      ) : !user ? (
+        <motion.section
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.1 }}
+          className="mt-10 max-w-md mx-auto rounded-3xl border border-border bg-card shadow-sm p-7 md:p-9"
+        >
+          <Clapperboard className="h-8 w-8 text-primary" />
+          <h2 className="mt-4 font-display text-2xl font-bold">Studio access</h2>
+          <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+            This is the private backlot. Sign in with your Google account — or the studio
+            email/password — to publish notes.
+          </p>
+
+          <Button size="lg" className="mt-6 w-full gap-2" onClick={signInGoogle} disabled={signingIn}>
+            {signingIn ? <Loader2 className="h-4 w-4 animate-spin" /> : <GoogleMark />}
+            Continue with Google
+          </Button>
+
+          <div className="my-6 flex items-center gap-3 text-[10px] font-mono uppercase tracking-[0.3em] text-muted-foreground">
+            <span className="h-px flex-1 bg-border" /> or email <span className="h-px flex-1 bg-border" />
+          </div>
+
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="st-email">Email</Label>
+              <Input
+                id="st-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@studio.com"
+                autoComplete="email"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="st-pass">Password</Label>
+              <Input
+                id="st-pass"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                autoComplete="current-password"
+              />
+            </div>
+            <Button variant="outline" className="w-full gap-2" onClick={signInEmail} disabled={signingIn}>
+              <Mail className="h-4 w-4" /> Sign in with email
+            </Button>
+          </div>
+
+          {authError && (
+            <p className="mt-4 text-sm text-destructive leading-relaxed">{authError}</p>
+          )}
+        </motion.section>
+      ) : (
       <div className="mt-10 grid lg:grid-cols-[1fr_380px] gap-8 items-start">
         {/* composer */}
         <motion.section
@@ -260,6 +408,7 @@ export function StudioView({
           </div>
         </motion.section>
       </div>
+      )}
 
       <AdSlot label="Advertisement" className="mt-10" />
 

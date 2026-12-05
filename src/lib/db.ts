@@ -1,13 +1,5 @@
-import { PrismaClient } from '@prisma/client'
-
-const globalForPrisma = globalThis as unknown as {
-  prisma: PrismaClient | undefined
-}
-
-export const db =
-  globalForPrisma.prisma ??
-  new PrismaClient({
-    log: ['query'],
-  })
-
-if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = db
+/*
+ * Deprecated — the app now uses Cloud Firestore (src/lib/firebase.ts).
+ * Kept as an empty module so any stale import still compiles.
+ */
+export {};

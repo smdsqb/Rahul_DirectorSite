@@ -65,26 +65,21 @@ export function AboutView({ onNavigate }: { onNavigate: (v: SiteView) => void })
         </motion.p>
       </motion.div>
 
-      {/* intro — portrait + story */}
+      {/* intro + portrait */}
       <div className="mt-12 grid md:grid-cols-[280px,1fr] gap-8 md:gap-10 items-start">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.25, ease: "easeOut" }}
+          transition={{ duration: 0.55, delay: 0.15 }}
           className="mx-auto w-full max-w-[280px]"
         >
           <div className="rounded-2xl border border-border bg-card overflow-hidden shadow-lg">
-            <img
-              src="/rahul-photo.svg"
-              alt="Brungi Rahul, assistant director"
-              className="w-full h-auto"
-            />
+            <img src="/rahul-photo.svg" alt="Brungi Rahul, assistant director" className="w-full h-auto" />
           </div>
           <p className="mt-3 text-center text-[10px] font-mono uppercase tracking-[0.3em] text-muted-foreground">
             Brungi Rahul · AD
           </p>
         </motion.div>
-
         <motion.div variants={fadeUp} initial="hidden" animate="show" custom={3} className="space-y-5 text-[15px] md:text-base leading-relaxed text-foreground/85">
         <p>
           I got into filmmaking the same way most people do — watching everything,

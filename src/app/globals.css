@@ -46,78 +46,81 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* ————— RCU Studios: dark screening-room theme —————
-   Near-black warm charcoal, gold accent, editorial contrast.
-   Dark IS the default; .dark mirrors it so nothing ever flips. */
+/* ————— RCU Studios: daylight cutting-room theme —————
+   Warm paper white, deep ink, antique-gold accent drawn from the
+   chrome RCU emblem. The convention used by real filmmaker sites
+   (A24, Sundance, director portfolios): cream ground, huge serif
+   display, mono labels, one dark slate moment for contrast.
+   Light IS the default; .dark mirrors it so nothing ever flips. */
 :root {
   --radius: 0.75rem;
-  --background: oklch(0.145 0.008 70);
-  --foreground: oklch(0.93 0.01 85);
-  --ink: oklch(0.185 0.01 70);
-  --paper: oklch(0.93 0.01 85);
-  --card: oklch(0.19 0.01 70);
-  --card-foreground: oklch(0.93 0.01 85);
-  --popover: oklch(0.19 0.01 70);
-  --popover-foreground: oklch(0.93 0.01 85);
-  --primary: oklch(0.79 0.13 80);
-  --primary-foreground: oklch(0.15 0.01 70);
-  --secondary: oklch(0.23 0.012 70);
-  --secondary-foreground: oklch(0.9 0.01 85);
-  --muted: oklch(0.23 0.012 70);
-  --muted-foreground: oklch(0.64 0.015 75);
-  --accent: oklch(0.25 0.015 75);
-  --accent-foreground: oklch(0.93 0.01 85);
-  --destructive: oklch(0.65 0.19 25);
-  --border: oklch(1 0 0 / 9%);
-  --input: oklch(1 0 0 / 13%);
-  --ring: oklch(0.79 0.13 80);
-  --chart-1: oklch(0.79 0.13 80);
-  --chart-2: oklch(0.6 0.1 40);
-  --chart-3: oklch(0.5 0.03 60);
-  --chart-4: oklch(0.8 0.12 85);
-  --chart-5: oklch(0.7 0.08 50);
-  --sidebar: oklch(0.19 0.01 70);
-  --sidebar-foreground: oklch(0.93 0.01 85);
-  --sidebar-primary: oklch(0.79 0.13 80);
-  --sidebar-primary-foreground: oklch(0.15 0.01 70);
-  --sidebar-accent: oklch(0.25 0.015 75);
-  --sidebar-accent-foreground: oklch(0.93 0.01 85);
-  --sidebar-border: oklch(1 0 0 / 9%);
-  --sidebar-ring: oklch(0.79 0.13 80);
+  --background: oklch(0.972 0.007 85);
+  --foreground: oklch(0.23 0.014 70);
+  --ink: oklch(0.225 0.016 70);
+  --paper: oklch(0.965 0.008 85);
+  --card: oklch(0.995 0.003 85);
+  --card-foreground: oklch(0.23 0.014 70);
+  --popover: oklch(0.995 0.003 85);
+  --popover-foreground: oklch(0.23 0.014 70);
+  --primary: oklch(0.5 0.115 68);
+  --primary-foreground: oklch(0.985 0.005 85);
+  --secondary: oklch(0.94 0.01 85);
+  --secondary-foreground: oklch(0.25 0.014 70);
+  --muted: oklch(0.94 0.01 85);
+  --muted-foreground: oklch(0.47 0.02 75);
+  --accent: oklch(0.92 0.022 85);
+  --accent-foreground: oklch(0.25 0.014 70);
+  --destructive: oklch(0.55 0.2 27);
+  --border: oklch(0.23 0.014 70 / 14%);
+  --input: oklch(0.23 0.014 70 / 18%);
+  --ring: oklch(0.5 0.115 68);
+  --chart-1: oklch(0.5 0.115 68);
+  --chart-2: oklch(0.62 0.1 45);
+  --chart-3: oklch(0.45 0.04 60);
+  --chart-4: oklch(0.72 0.1 85);
+  --chart-5: oklch(0.55 0.08 50);
+  --sidebar: oklch(0.995 0.003 85);
+  --sidebar-foreground: oklch(0.23 0.014 70);
+  --sidebar-primary: oklch(0.5 0.115 68);
+  --sidebar-primary-foreground: oklch(0.985 0.005 85);
+  --sidebar-accent: oklch(0.92 0.022 85);
+  --sidebar-accent-foreground: oklch(0.25 0.014 70);
+  --sidebar-border: oklch(0.23 0.014 70 / 14%);
+  --sidebar-ring: oklch(0.5 0.115 68);
 }
 
 .dark {
-  --background: oklch(0.145 0.008 70);
-  --foreground: oklch(0.93 0.01 85);
-  --card: oklch(0.19 0.01 70);
-  --card-foreground: oklch(0.93 0.01 85);
-  --popover: oklch(0.19 0.01 70);
-  --popover-foreground: oklch(0.93 0.01 85);
-  --primary: oklch(0.79 0.13 80);
-  --primary-foreground: oklch(0.15 0.01 70);
-  --secondary: oklch(0.23 0.012 70);
-  --secondary-foreground: oklch(0.9 0.01 85);
-  --muted: oklch(0.23 0.012 70);
-  --muted-foreground: oklch(0.64 0.015 75);
-  --accent: oklch(0.25 0.015 75);
-  --accent-foreground: oklch(0.93 0.01 85);
-  --destructive: oklch(0.65 0.19 25);
-  --border: oklch(1 0 0 / 9%);
-  --input: oklch(1 0 0 / 13%);
-  --ring: oklch(0.79 0.13 80);
-  --chart-1: oklch(0.79 0.13 80);
-  --chart-2: oklch(0.6 0.1 40);
-  --chart-3: oklch(0.5 0.03 60);
-  --chart-4: oklch(0.8 0.12 85);
-  --chart-5: oklch(0.7 0.08 50);
-  --sidebar: oklch(0.19 0.01 70);
-  --sidebar-foreground: oklch(0.93 0.01 85);
-  --sidebar-primary: oklch(0.79 0.13 80);
-  --sidebar-primary-foreground: oklch(0.15 0.01 70);
-  --sidebar-accent: oklch(0.25 0.015 75);
-  --sidebar-accent-foreground: oklch(0.93 0.01 85);
-  --sidebar-border: oklch(1 0 0 / 9%);
-  --sidebar-ring: oklch(0.79 0.13 80);
+  --background: oklch(0.972 0.007 85);
+  --foreground: oklch(0.23 0.014 70);
+  --card: oklch(0.995 0.003 85);
+  --card-foreground: oklch(0.23 0.014 70);
+  --popover: oklch(0.995 0.003 85);
+  --popover-foreground: oklch(0.23 0.014 70);
+  --primary: oklch(0.5 0.115 68);
+  --primary-foreground: oklch(0.985 0.005 85);
+  --secondary: oklch(0.94 0.01 85);
+  --secondary-foreground: oklch(0.25 0.014 70);
+  --muted: oklch(0.94 0.01 85);
+  --muted-foreground: oklch(0.47 0.02 75);
+  --accent: oklch(0.92 0.022 85);
+  --accent-foreground: oklch(0.25 0.014 70);
+  --destructive: oklch(0.55 0.2 27);
+  --border: oklch(0.23 0.014 70 / 14%);
+  --input: oklch(0.23 0.014 70 / 18%);
+  --ring: oklch(0.5 0.115 68);
+  --chart-1: oklch(0.5 0.115 68);
+  --chart-2: oklch(0.62 0.1 45);
+  --chart-3: oklch(0.45 0.04 60);
+  --chart-4: oklch(0.72 0.1 85);
+  --chart-5: oklch(0.55 0.08 50);
+  --sidebar: oklch(0.995 0.003 85);
+  --sidebar-foreground: oklch(0.23 0.014 70);
+  --sidebar-primary: oklch(0.5 0.115 68);
+  --sidebar-primary-foreground: oklch(0.985 0.005 85);
+  --sidebar-accent: oklch(0.92 0.022 85);
+  --sidebar-accent-foreground: oklch(0.25 0.014 70);
+  --sidebar-border: oklch(0.23 0.014 70 / 14%);
+  --sidebar-ring: oklch(0.5 0.115 68);
 }
 
 @layer base {
@@ -128,7 +131,7 @@
     @apply bg-background text-foreground;
   }
   ::selection {
-    background: oklch(0.79 0.13 80 / 0.28);
+    background: oklch(0.72 0.11 75 / 0.35);
   }
 }
 
@@ -144,7 +147,7 @@
   inset: 0;
   pointer-events: none;
   z-index: 60;
-  opacity: 0.04;
+  opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
 }
 
@@ -163,14 +166,14 @@
   animation: rec-blink 1.4s steps(1) infinite;
 }
 
-/* Clapper stripes — gold on charcoal */
+/* Clapper stripes — antique gold on ink */
 .clapper-stripes {
   background-image: repeating-linear-gradient(
     -45deg,
-    oklch(0.79 0.13 80) 0px,
-    oklch(0.79 0.13 80) 14px,
-    oklch(0.145 0.008 70) 14px,
-    oklch(0.145 0.008 70) 28px
+    oklch(0.72 0.11 75) 0px,
+    oklch(0.72 0.11 75) 14px,
+    oklch(0.225 0.016 70) 14px,
+    oklch(0.225 0.016 70) 28px
   );
 }
 
@@ -182,21 +185,21 @@
   background: transparent;
 }
 .nice-scroll::-webkit-scrollbar-thumb {
-  background: oklch(1 0 0 / 12%);
+  background: oklch(0.23 0.014 70 / 18%);
   border-radius: 999px;
 }
 .nice-scroll::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.79 0.13 80 / 0.5);
+  background: oklch(0.5 0.115 68 / 0.55);
 }
 
 /* Ad placeholder frame */
 .ad-frame {
-  border: 1px dashed oklch(1 0 0 / 16%);
+  border: 1px dashed oklch(0.23 0.014 70 / 20%);
   background:
     repeating-linear-gradient(
       -45deg,
       transparent 0 10px,
-      oklch(0.79 0.13 80 / 0.04) 10px 20px
+      oklch(0.5 0.115 68 / 0.05) 10px 20px
     ),
-    oklch(0.17 0.008 70);
+    oklch(0.95 0.008 85);
 }

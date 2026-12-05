@@ -115,7 +115,7 @@ export function HomeView({
       {/* ——— HERO — centered, editorial ——— */}
       <section className="relative">
         <div className="relative max-w-3xl mx-auto px-4 sm:px-6 pt-16 pb-14 md:pt-24 md:pb-20 text-center">
-          {/* studio ident — the chrome lockup, like a film studio logo card */}
+          {/* chrome studio ident */}
           <motion.img
             variants={fadeUp}
             initial="hidden"
