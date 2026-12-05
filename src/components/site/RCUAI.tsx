@@ -137,7 +137,7 @@ export function RCUAI() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
             transition={{ type: "spring", stiffness: 320, damping: 28 }}
-            className="fixed bottom-28 right-4 left-4 sm:left-auto sm:right-5 sm:w-[400px] z-50 rounded-3xl border border-border bg-card shadow-2xl overflow-hidden flex flex-col"
+            className="fixed bottom-28 right-4 left-4 sm:left-auto sm:right-5 sm:w-[400px] z-50 rounded-xl border border-border bg-card shadow-2xl overflow-hidden flex flex-col"
             style={{ maxHeight: "min(580px, calc(100dvh - 9rem))" }}
             role="dialog"
             aria-label="RCU AI chat"

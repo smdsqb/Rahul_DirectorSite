@@ -53,7 +53,7 @@
    display, mono labels, one dark slate moment for contrast.
    Light IS the default; .dark mirrors it so nothing ever flips. */
 :root {
-  --radius: 0.75rem;
+  --radius: 0.5rem;
   --background: oklch(0.972 0.007 85);
   --foreground: oklch(0.23 0.014 70);
   --ink: oklch(0.225 0.016 70);

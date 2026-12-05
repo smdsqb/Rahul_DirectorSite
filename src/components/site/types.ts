@@ -12,4 +12,16 @@ export type Post = {
   updatedAt: string;
 };
 
-export type SiteView = "home" | "notes" | "premium" | "about" | "studio";
+export type Order = {
+  id: string;
+  uid: string;
+  email: string;
+  name: string;
+  utr: string;
+  amount: number;
+  status: "pending" | "verified" | "rejected";
+  note: string;
+  createdAt: string;
+};
+
+export type SiteView = "home" | "notes" | "premium" | "checkout" | "about" | "studio";

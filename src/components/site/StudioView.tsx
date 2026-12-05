@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import {
+  BadgeCheck,
+  Banknote,
   Clapperboard,
   Plus,
   Trash2,
@@ -10,6 +12,7 @@ import {
   Loader2,
   LogOut,
   Mail,
+  XCircle,
 } from "lucide-react";
 import {
   onAuthStateChanged,
@@ -20,6 +23,8 @@ import {
 } from "firebase/auth";
 import { auth, googleProvider } from "@/lib/firebase";
 import { createPost, deletePost } from "@/lib/posts";
+import { fetchAllOrders, setOrderStatus } from "@/lib/orders";
+import { formatINR } from "@/lib/payments";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -44,21 +49,10 @@ import {
 } from "@/components/ui/alert-dialog";
 import { useToast } from "@/hooks/use-toast";
 import { AdSlot } from "./AdSlot";
-import type { Post } from "./types";
+import { GoogleMark } from "./GoogleMark";
+import type { Order, Post } from "./types";
 
 const CATEGORIES = ["Scriptwriting", "Directing", "Production", "On Set Life"];
-
-/* Google "G" mark for the sign-in button */
-function GoogleMark() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden>
-      <path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.7-.2-2.5H12v4.8h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.9z" />
-      <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.8-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.2v3.1C3.2 21.3 7.3 24 12 24z" />
-      <path fill="#FBBC05" d="M5.3 14.3c-.3-.8-.4-1.5-.4-2.3s.2-1.6.4-2.3V6.6H1.2C.4 8.2 0 10 0 12s.4 3.8 1.2 5.4l4.1-3.1z" />
-      <path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.5-3.5C18 1.2 15.2 0 12 0 7.3 0 3.2 2.7 1.2 6.6l4.1 3.1c.9-2.9 3.6-4.9 6.7-4.9z" />
-    </svg>
-  );
-}
 
 export function StudioView({
   posts,
@@ -126,6 +120,67 @@ export function StudioView({
 
   const [pendingDelete, setPendingDelete] = useState<Post | null>(null);
   const { toast } = useToast();
+
+  // ——— payments tab ———
+  const [tab, setTab] = useState<"notes" | "payments">("notes");
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [ordersLoading, setOrdersLoading] = useState(false);
+
+  const loadOrders = async () => {
+    setOrdersLoading(true);
+    try {
+      setOrders(await fetchAllOrders());
+    } catch (err) {
+      console.error(err);
+      toast({
+        title: "Couldn't load orders",
+        description: "Check Firestore rules for the orders collection.",
+        variant: "destructive",
+      });
+    }
+    setOrdersLoading(false);
+  };
+
+  // initial fetch when the payments tab opens (loading flag set by the tab click)
+  useEffect(() => {
+    if (!user || tab !== "payments") return;
+    let alive = true;
+    fetchAllOrders()
+      .then((o) => {
+        if (alive) setOrders(o);
+      })
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => {
+        if (alive) setOrdersLoading(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [user, tab]);
+
+  const decide = async (o: Order, status: "verified" | "rejected") => {
+    try {
+      await setOrderStatus(o.id, status);
+      setOrders((prev) =>
+        prev.map((x) => (x.id === o.id ? { ...x, status } : x))
+      );
+      toast({
+        title:
+          status === "verified"
+            ? "Membership verified"
+            : "Order rejected",
+        description:
+          status === "verified"
+            ? `${o.email} now has full Cutting Room access.`
+            : `${o.email}'s request was rejected. They can resubmit.`,
+      });
+    } catch (err) {
+      console.error(err);
+      toast({ title: "Update failed", variant: "destructive" });
+    }
+  };
 
   const publish = async () => {
     if (!title.trim() || !excerpt.trim() || !content.trim()) {
@@ -219,7 +274,7 @@ export function StudioView({
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.1 }}
-          className="mt-10 max-w-md mx-auto rounded-3xl border border-border bg-card shadow-sm p-7 md:p-9"
+          className="mt-10 max-w-md mx-auto rounded-xl border border-border bg-card shadow-sm p-7 md:p-9"
         >
           <Clapperboard className="h-8 w-8 text-primary" />
           <h2 className="mt-4 font-display text-2xl font-bold">Studio access</h2>
@@ -270,13 +325,132 @@ export function StudioView({
           )}
         </motion.section>
       ) : (
-      <div className="mt-10 grid lg:grid-cols-[1fr_380px] gap-8 items-start">
+      <>
+      {/* ——— owner tabs ——— */}
+      <div className="mt-8 flex gap-2 border-b border-border">
+        {([
+          { id: "notes", label: "Publish notes", icon: Film },
+          { id: "payments", label: "Payments", icon: Banknote },
+        ] as const).map((t) => (
+          <button
+            key={t.id}
+            onClick={() => {
+              setTab(t.id);
+              if (t.id === "payments") setOrdersLoading(true);
+            }}
+            className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 -mb-px transition-colors ${
+              tab === t.id
+                ? "text-foreground border-primary"
+                : "text-muted-foreground border-transparent hover:text-foreground"
+            }`}
+          >
+            <t.icon className="h-4 w-4" />
+            {t.label}
+            {t.id === "payments" &&
+              orders.filter((o) => o.status === "pending").length > 0 && (
+                <Badge className="h-5 px-1.5 text-[10px] bg-primary text-primary-foreground">
+                  {orders.filter((o) => o.status === "pending").length}
+                </Badge>
+              )}
+          </button>
+        ))}
+      </div>
+
+      {tab === "payments" ? (
+        /* ——— payments approval panel ——— */
+        <motion.section
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.1 }}
+          className="mt-6 rounded-xl border border-border bg-card shadow-sm p-6 md:p-8"
+        >
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <h2 className="font-display text-2xl font-bold flex items-center gap-2">
+                <Banknote className="h-5 w-5 text-primary" /> Orders
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Match each UTR against your UPI app, then verify or reject. Verified
+                buyers get instant access.
+              </p>
+            </div>
+            <Button variant="outline" size="sm" onClick={loadOrders} disabled={ordersLoading}>
+              {ordersLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Refresh"}
+            </Button>
+          </div>
+
+          <div className="mt-6 space-y-3">
+            {orders.map((o) => (
+              <div
+                key={o.id}
+                className="rounded-lg border border-border/80 bg-background/60 px-4 py-3.5"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold">
+                      {o.name || "—"} <span className="text-muted-foreground font-normal">· {o.email}</span>
+                    </p>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                      <span>UTR {o.utr || "—"}</span>
+                      <span>· {formatINR(o.amount)}</span>
+                      <span>
+                        · {new Date(o.createdAt).toLocaleDateString("en-IN", {
+                          day: "numeric",
+                          month: "short",
+                          year: "numeric",
+                        })}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {o.status === "pending" && (
+                      <>
+                        <Badge variant="outline" className="text-[10px] tracking-widest border-amber-500/50 text-amber-600">
+                          PENDING
+                        </Badge>
+                        <Button size="sm" className="gap-1.5" onClick={() => decide(o, "verified")}>
+                          <BadgeCheck className="h-3.5 w-3.5" /> Verify
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="gap-1.5 text-destructive hover:text-destructive"
+                          onClick={() => decide(o, "rejected")}
+                        >
+                          <XCircle className="h-3.5 w-3.5" /> Reject
+                        </Button>
+                      </>
+                    )}
+                    {o.status === "verified" && (
+                      <Badge variant="outline" className="text-[10px] tracking-widest border-emerald-500/50 text-emerald-600">
+                        VERIFIED
+                      </Badge>
+                    )}
+                    {o.status === "rejected" && (
+                      <Badge variant="outline" className="text-[10px] tracking-widest border-destructive/50 text-destructive">
+                        REJECTED
+                      </Badge>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+            {orders.length === 0 && !ordersLoading && (
+              <p className="text-sm text-muted-foreground">
+                No orders yet. They appear here the moment someone submits a UTR on the
+                checkout page.
+              </p>
+            )}
+          </div>
+        </motion.section>
+      ) : (
+      <div className="mt-6 grid lg:grid-cols-[1fr_380px] gap-8 items-start">
         {/* composer */}
         <motion.section
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.1 }}
-          className="rounded-3xl border border-border bg-card shadow-sm p-6 md:p-8"
+          className="rounded-xl border border-border bg-card shadow-sm p-6 md:p-8"
         >
           <h2 className="font-display text-2xl font-bold flex items-center gap-2">
             <Plus className="h-5 w-5 text-primary" /> New note
@@ -364,7 +538,7 @@ export function StudioView({
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.2 }}
-          className="rounded-3xl border border-border bg-card shadow-sm p-6 md:p-7"
+          className="rounded-xl border border-border bg-card shadow-sm p-6 md:p-7"
         >
           <h2 className="font-display text-xl font-bold flex items-center gap-2">
             <Film className="h-5 w-5 text-primary" /> Published ({posts.length})
@@ -408,6 +582,8 @@ export function StudioView({
           </div>
         </motion.section>
       </div>
+      )}
+      </>
       )}
 
       <AdSlot label="Advertisement" className="mt-10" />

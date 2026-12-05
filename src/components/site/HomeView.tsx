@@ -43,41 +43,18 @@ function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
   );
 }
 
-/* ——— the slate: one clean card, claps once, no gimmicks ——— */
+/* ——— the slate: a clean, static credit card ——— */
 function Slate() {
-  const [clapped, setClapped] = useState(false);
-  useEffect(() => {
-    const t1 = setTimeout(() => setClapped(true), 1400);
-    const iv = setInterval(() => {
-      setClapped(false);
-      setTimeout(() => setClapped(true), 700);
-    }, 7000);
-    return () => {
-      clearTimeout(t1);
-      clearInterval(iv);
-    };
-  }, []);
-
   return (
     <div className="w-full max-w-sm mx-auto select-none" aria-hidden>
       <motion.div
         initial={{ opacity: 0, scale: 0.97 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.7, ease: "easeOut" }}
-        className="relative rounded-2xl bg-ink text-paper border border-border overflow-hidden shadow-xl"
+        className="relative rounded-lg bg-ink text-paper border border-border overflow-hidden shadow-xl"
       >
-        {/* clapper top — opens, then claps shut */}
-        <div className="relative pt-1 px-1 origin-bottom-left">
-          <motion.div
-            animate={{ rotate: clapped ? 0 : -18 }}
-            transition={
-              clapped
-                ? { type: "spring", stiffness: 500, damping: 14 }
-                : { duration: 0.5, ease: "easeInOut" }
-            }
-            className="clapper-stripes h-9 rounded-t-xl rounded-b-sm border-b-2 border-black/60"
-          />
-        </div>
+        {/* static clapper stripe header */}
+        <div className="clapper-stripes h-8 border-b-2 border-black/60" />
 
         {/* slate body */}
         <div className="px-7 pt-6 pb-7 font-mono text-sm space-y-3">
@@ -91,7 +68,7 @@ function Slate() {
           </div>
           <div className="flex justify-between items-baseline">
             <span className="text-paper/55 text-[11px] uppercase tracking-widest">Take</span>
-            <span className="font-display text-2xl text-paper">∞</span>
+            <span className="font-display text-2xl text-paper">01</span>
           </div>
           <div className="flex justify-between text-[11px] uppercase tracking-widest border-t border-paper/10 pt-3">
             <span className="text-paper/55">Director</span>
@@ -106,9 +83,11 @@ function Slate() {
 export function HomeView({
   onNavigate,
   notesCount,
+  premiumCount = 0,
 }: {
   onNavigate: (v: SiteView) => void;
   notesCount: number;
+  premiumCount?: number;
 }) {
   return (
     <div className="overflow-x-clip">
@@ -140,7 +119,7 @@ export function HomeView({
             initial="hidden"
             animate="show"
             custom={2}
-            className="font-display text-5xl md:text-7xl font-black leading-[1.03] tracking-tight"
+            className="font-display text-5xl md:text-7xl font-bold leading-[1.03] tracking-tight"
           >
             Stories are shot twice
             <span className="text-primary">.</span>
@@ -190,7 +169,7 @@ export function HomeView({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
-          className="rounded-2xl border border-border bg-card p-7 md:p-10"
+          className="rounded-lg border border-border bg-card p-7 md:p-10"
         >
           <p className="text-[11px] font-mono uppercase tracking-[0.3em] text-primary flex items-center gap-2">
             <span className="rec-dot h-2 w-2 rounded-full bg-red-500" />
@@ -279,9 +258,9 @@ export function HomeView({
               </p>
             </div>
             <div>
-              <Counter to={16} />
+              <Counter to={premiumCount} />
               <p className="text-[11px] text-muted-foreground mt-1.5 uppercase tracking-wider">
-                Years young
+                Member lessons
               </p>
             </div>
           </motion.div>
@@ -331,7 +310,7 @@ export function HomeView({
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
               onClick={() => onNavigate(c.tag === "CUTTING ROOM" ? "premium" : "notes")}
-              className="text-left rounded-xl border border-border bg-card p-6 hover:border-primary/40 transition-colors"
+              className="text-left rounded-lg border border-border bg-card p-6 hover:border-primary/40 transition-colors"
             >
               <div className="flex items-center justify-between gap-2">
                 <h3 className="font-display text-lg font-bold">{c.title}</h3>
@@ -350,7 +329,7 @@ export function HomeView({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55 }}
-          className="mt-12 rounded-2xl border border-border bg-card px-8 py-10 text-center"
+          className="mt-12 rounded-lg border border-border bg-card px-8 py-10 text-center"
         >
           <h3 className="font-display text-2xl md:text-3xl font-bold">
             The free notes are the trailer. The Cutting Room is the film.

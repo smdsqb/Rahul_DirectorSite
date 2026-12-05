@@ -3,28 +3,48 @@
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { useCallback, useEffect, useState } from "react";
 import Script from "next/script";
-import { Home, NotebookPen, Scissors, User } from "lucide-react";
+import { onAuthStateChanged, signOut, type User } from "firebase/auth";
+import { auth } from "@/lib/firebase";
+import { watchMembership } from "@/lib/orders";
 import { HomeView } from "./HomeView";
 import { NotesView } from "./NotesView";
 import { LessonReader } from "./LessonReader";
 import { PremiumView } from "./PremiumView";
+import { CheckoutView } from "./CheckoutView";
 import { AboutView } from "./AboutView";
 import { StudioView } from "./StudioView";
 import { RCUAI } from "./RCUAI";
 import { fetchPublishedPosts } from "@/lib/posts";
 import type { Post, SiteView } from "./types";
 
-const NAV: { id: SiteView; label: string; icon?: React.ComponentType<{ className?: string }> }[] = [
-  { id: "home", label: "Home", icon: Home },
-  { id: "notes", label: "Set Notes", icon: NotebookPen },
-  { id: "premium", label: "The Cutting Room", icon: Scissors },
-  { id: "about", label: "About", icon: User },
+const NAV: { id: SiteView; label: string }[] = [
+  { id: "home", label: "Home" },
+  { id: "notes", label: "Set Notes" },
+  { id: "premium", label: "The Cutting Room" },
+  { id: "about", label: "About" },
 ];
 
 export function SiteShell({ initialView = "home" }: { initialView?: SiteView }) {
   const [view, setView] = useState<SiteView>(initialView);
   const [activePost, setActivePost] = useState<Post | null>(null);
   const [posts, setPosts] = useState<Post[]>([]);
+
+  // auth + membership, lifted here so every view can gate on it
+  const [user, setUser] = useState<User | null>(null);
+  const [isMember, setIsMember] = useState(false);
+
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, (u) => {
+      setUser(u);
+      setIsMember(false);
+    });
+    return unsub;
+  }, []);
+
+  useEffect(() => {
+    if (!user) return;
+    return watchMembership(user.uid, setIsMember);
+  }, [user]);
 
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
@@ -80,52 +100,60 @@ export function SiteShell({ initialView = "home" }: { initialView?: SiteView }) 
       )}
 
       {/* header */}
-      <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-md">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between gap-6">
           <button
             onClick={() => navigate("home")}
-            className="flex items-center gap-3 group"
+            className="flex items-center gap-3 group shrink-0"
             aria-label="Go to homepage"
           >
-            { }
             <img
               src="/logo.svg"
               alt="RCU Studios logo"
-              className="h-9 w-9 rounded-xl transition-transform group-hover:scale-105"
+              className="h-9 w-9 rounded-md transition-opacity group-hover:opacity-80"
             />
             <span className="text-left leading-none">
-              <span className="font-display text-lg font-black tracking-[0.08em] block">
+              <span className="font-display text-[17px] font-bold tracking-[0.14em] block">
                 RCU STUDIOS
               </span>
-              <span className="text-[9px] font-mono uppercase tracking-[0.32em] text-muted-foreground mt-0.5 block">
-                Brungi Rahul · Films &amp; Notes
+              <span className="text-[8.5px] font-mono uppercase tracking-[0.34em] text-muted-foreground mt-1 block">
+                Films &amp; Craft Notes
               </span>
             </span>
           </button>
 
-          <nav className="flex items-center gap-1 sm:gap-2" aria-label="Main navigation">
-            {NAV.map((n) => {
-              const active = view === n.id;
-              return (
-                <button
-                  key={n.id}
-                  onClick={() => navigate(n.id)}
-                  className={`relative rounded-full px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold transition-colors ${
-                    active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="nav-pill"
-                      className="absolute inset-0 rounded-full bg-secondary border border-primary/25"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                  <span className="relative hidden sm:inline">{n.label}</span>
-                  <span className="relative sm:hidden">{n.icon && <n.icon className="h-4 w-4" />}</span>
-                </button>
-              );
-            })}
+          <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
+            {NAV.map((n) => (
+              <button
+                key={n.id}
+                onClick={() => navigate(n.id)}
+                className={`text-[12px] font-semibold uppercase tracking-[0.18em] pb-1 border-b-2 transition-colors ${
+                  view === n.id
+                    ? "text-foreground border-primary"
+                    : "text-muted-foreground border-transparent hover:text-foreground"
+                }`}
+              >
+                {n.label}
+              </button>
+            ))}
+          </nav>
+
+          {/* mobile: compact dropdown-style row */}
+          <nav className="flex md:hidden items-center gap-1" aria-label="Mobile navigation">
+            {NAV.map((n) => (
+              <button
+                key={n.id}
+                onClick={() => navigate(n.id)}
+                aria-current={view === n.id ? "page" : undefined}
+                className={`px-2.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                  view === n.id
+                    ? "text-foreground border-b-2 border-primary"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {n.id === "premium" ? "Cutting" : n.id === "notes" ? "Notes" : n.label}
+              </button>
+            ))}
           </nav>
         </div>
       </header>
@@ -140,14 +168,31 @@ export function SiteShell({ initialView = "home" }: { initialView?: SiteView }) 
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
           >
-            {view === "home" && <HomeView onNavigate={navigate} notesCount={freePosts.length} />}
+            {view === "home" && (
+              <HomeView onNavigate={navigate} notesCount={freePosts.length} premiumCount={premiumPosts.length} />
+            )}
             {view === "notes" &&
               (activePost ? (
-                <LessonReader post={activePost} onBack={() => setActivePost(null)} onNavigate={navigate} />
+                <LessonReader
+                  post={activePost}
+                  isMember={isMember}
+                  onBack={() => setActivePost(null)}
+                  onNavigate={navigate}
+                />
               ) : (
                 <NotesView posts={freePosts} onOpen={openPost} />
               ))}
-            {view === "premium" && <PremiumView premiumPosts={premiumPosts} />}
+            {view === "premium" && (
+              <PremiumView
+                premiumPosts={premiumPosts}
+                isMember={isMember}
+                onNavigate={navigate}
+                onOpen={openPost}
+              />
+            )}
+            {view === "checkout" && (
+              <CheckoutView user={user} isMember={isMember} onNavigate={navigate} />
+            )}
             {view === "about" && <AboutView onNavigate={navigate} />}
             {view === "studio" && <StudioView posts={posts} onPublished={fetchPosts} />}
           </motion.div>
@@ -156,47 +201,64 @@ export function SiteShell({ initialView = "home" }: { initialView?: SiteView }) 
 
       {/* footer */}
       <footer className="mt-auto border-t border-border/70 bg-ink">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
-          <div className="flex flex-col sm:flex-row justify-between gap-8">
-            <div className="max-w-sm">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+          <div className="grid sm:grid-cols-[1.4fr_1fr_1fr] gap-10">
+            <div>
               <div className="flex items-center gap-3">
-                { }
-                <img src="/logo.svg" alt="RCU Studios logo" className="h-10 w-10 rounded-xl" />
+                <img src="/logo.svg" alt="RCU Studios logo" className="h-10 w-10 rounded-md" />
                 <div>
-                  <p className="font-display text-lg font-black tracking-[0.08em] text-paper">
+                  <p className="font-display text-lg font-bold tracking-[0.14em] text-paper">
                     RCU STUDIOS
                   </p>
-                  <p className="text-[9px] font-mono uppercase tracking-[0.32em] text-paper/50 mt-0.5">
-                    Brungi Rahul · Films &amp; Notes
+                  <p className="text-[8.5px] font-mono uppercase tracking-[0.34em] text-paper/50 mt-1">
+                    Films &amp; Craft Notes
                   </p>
                 </div>
               </div>
-              <p className="mt-5 text-sm text-paper/60 leading-relaxed">
+              <p className="mt-5 text-sm text-paper/60 leading-relaxed max-w-sm">
                 Stories shot twice — once on set, once in the cut. Free Set Notes for
                 everyone, deep cuts for members.
               </p>
             </div>
-            <nav className="flex flex-col gap-2 text-sm" aria-label="Footer navigation">
-              <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-paper/50 mb-1">
+            <nav className="flex flex-col gap-2.5 text-sm" aria-label="Footer navigation">
+              <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-paper/50 mb-1.5">
                 Navigate
               </span>
-              {[
-                { id: "home", label: "Home" },
-                { id: "notes", label: "Set Notes" },
-                { id: "premium", label: "The Cutting Room" },
-                { id: "about", label: "About" },
-              ].map((n) => (
+              {NAV.map((n) => (
                 <button
                   key={n.id}
-                  onClick={() => navigate(n.id as SiteView)}
+                  onClick={() => navigate(n.id)}
                   className="text-left text-paper/70 hover:text-primary transition-colors w-fit"
                 >
                   {n.label}
                 </button>
               ))}
+              <button
+                onClick={() => navigate("studio")}
+                className="text-left text-paper/70 hover:text-primary transition-colors w-fit"
+              >
+                Studio (owner)
+              </button>
             </nav>
+            <div>
+              <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-paper/50 mb-3 block">
+                Business
+              </span>
+              <ul className="space-y-2.5 text-sm text-paper/70">
+                <li>Payments by UPI — GPay, Paytm, PhonePe</li>
+                <li>Membership verified within 24 hours</li>
+                <li>
+                  <a
+                    href="mailto:hello@directedbyrahul.site"
+                    className="hover:text-primary transition-colors"
+                  >
+                    hello@directedbyrahul.site
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
-          <div className="mt-10 pt-5 border-t border-paper/10 flex flex-col sm:flex-row justify-between gap-2 text-xs text-paper/45">
+          <div className="mt-12 pt-5 border-t border-paper/10 flex flex-col sm:flex-row justify-between gap-2 text-xs text-paper/45">
             <p>© {new Date().getFullYear()} RCU Studios · Brungi Rahul. All rights reserved.</p>
             <p className="font-mono tracking-[0.25em]">SHOT ON SET · CUT WITH CARE</p>
           </div>
