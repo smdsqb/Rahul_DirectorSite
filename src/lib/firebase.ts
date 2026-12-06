@@ -21,8 +21,13 @@ export const firebaseConfig = {
 // Initialise once (guards against hot-reload double-init).
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 
-/** Firebase Authentication — Google sign-in + email/password. */
-export const auth = getAuth(app);
+/** Firebase Authentication — Google sign-in + email/password.
+ *  Browser only: on the server (sitemap, note pages) Auth can't initialise,
+ *  so we skip it — server code never touches auth, only Firestore. */
+export const auth =
+  typeof window === "undefined"
+    ? (undefined as unknown as ReturnType<typeof getAuth>)
+    : getAuth(app);
 
 /** Cloud Firestore — the posts database (replaces Postgres/Neon). */
 export const fdb = getFirestore(app);

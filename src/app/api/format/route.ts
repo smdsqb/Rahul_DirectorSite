@@ -12,12 +12,14 @@ Hard rules:
 1. Do NOT change, add, remove, reorder or rephrase a single word. Not one. No grammar fixes, no spelling fixes, no synonyms, no rewrites.
 2. Keep every sentence, paragraph and punctuation mark exactly where it is.
 3. You may ONLY insert markdown formatting:
-   - "## " for a line that is clearly a section heading
-   - "**bold**" for key terms
-   - "- " at the start of lines that are clearly list items
-   - blank lines between paragraphs
-4. Do not invent headings for text that has none. If the text is one plain paragraph, return it as-is.
-5. Return ONLY the formatted text. No code fence, no preamble, no explanation, no closing remark.`;
+   - "**bold**" for key terms the reader should remember
+   - "*italics*" for sarcastic asides, jokes, internal thoughts, emphasis inside a sentence, and dramatic pauses ("that went *great*")
+   - "> " at the start of a line only when that line quotes something: dialogue someone actually said, a line from a script, or advice Rahul is quoting. Quotes may also be wrapped in italics inside the blockquote.
+   - "- " at the start of lines that are clearly list items; "1." numbered steps when the order matters
+   - "## " for section headings
+4. Headings are rare and precious. ONLY give "## " to a line that is a standalone section title: short, no ending punctuation, introduces a whole new section. Never turn a full sentence or a normal paragraph into a heading. A note under 400 words usually gets zero headings. Never invent heading text.
+5. Keep paragraphs where they are; you may add blank lines between them.
+6. Return ONLY the formatted text. No code fence, no preamble, no explanation, no closing remark.`;
 
 export async function POST(req: Request) {
   const apiKey = process.env.GROQ_API_KEY;

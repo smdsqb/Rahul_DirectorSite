@@ -3,12 +3,14 @@ import {
   deleteDoc,
   doc,
   getDocs,
+  limit,
   orderBy,
   query,
   serverTimestamp,
   Timestamp,
   addDoc,
   updateDoc,
+  where,
 } from "firebase/firestore";
 import { fdb } from "./firebase";
 import type { Post } from "@/components/site/types";
@@ -57,6 +59,18 @@ export async function fetchPublishedPosts(): Promise<Post[]> {
   return snap.docs
     .map((d) => toPost(d.id, d.data()))
     .filter((p) => p.published);
+}
+
+/** One published post by its slug. Used by the server-rendered note pages
+ *  (/notes/<slug>) and the sitemap. Safe in Node: plain equality query. */
+export async function fetchPostBySlug(slug: string): Promise<Post | null> {
+  const snap = await getDocs(
+    query(collection(fdb, POSTS), where("slug", "==", slug), limit(1))
+  );
+  if (snap.empty) return null;
+  const d = snap.docs[0];
+  const post = toPost(d.id, d.data());
+  return post.published ? post : null;
 }
 
 export type NewPostInput = {

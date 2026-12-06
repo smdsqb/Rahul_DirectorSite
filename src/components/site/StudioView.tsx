@@ -185,7 +185,14 @@ export function StudioView({
     setUploadingPhoto(true);
     try {
       const url = await uploadPostImage(file);
-      insertIntoContent(`\n\n![photo](${url})\n\n`);
+      // Descriptive alt text from the filename: good for SEO and readers.
+      const alt =
+        file.name
+          .replace(/\.[a-z0-9]+$/i, "")
+          .replace(/[-_]+/g, " ")
+          .trim()
+          .slice(0, 80) || "Photo from the set";
+      insertIntoContent(`\n\n![${alt}](${url})\n\n`);
       toast({ title: "Photo added to the note.", description: "It shows up wherever your cursor was. Drag the line to move it." });
     } catch (err) {
       console.error(err);
@@ -736,7 +743,7 @@ export function StudioView({
                 </div>
               </div>
               <p className="text-xs text-muted-foreground">
-                Uses ## headings, <span className="font-mono">**bold**</span>, <span className="font-mono">- lists</span>. Photos go in with the Add photo button (or <span className="font-mono">![photo](url)</span> on its own line). Format with AI adds the dressing without touching a single word of your text.
+                Uses ## headings, <span className="font-mono">**bold**</span>, <span className="font-mono">*italics*</span>, <span className="font-mono">&gt; quotes</span>, <span className="font-mono">- lists</span>. Photos go in with the Add photo button (or <span className="font-mono">![photo](url)</span> on its own line). Format with AI adds the dressing without touching a single word of your text.
               </p>
               {preview ? (
                 <div className="rounded-xl border border-border bg-background/60 p-5 md:p-7 nice-scroll max-h-[640px] overflow-y-auto">

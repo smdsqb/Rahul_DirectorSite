@@ -4,8 +4,8 @@ import React from "react";
 
 /**
  * Lightweight renderer for the lesson text format used on the site:
- * supports ## headings, **bold**, *italic*, "- " lists, "1." lists,
- * ![photo](url) image lines and paragraphs.
+ * supports ## headings, **bold**, *italic*, "> " quotes, "- " lists,
+ * "1." lists, ![photo](url) image lines and paragraphs.
  * Deliberately simple — no external markdown dependency needed for text lessons.
  */
 function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
@@ -34,6 +34,7 @@ export function RichText({ content }: { content: string }) {
   const lines = content.split("\n");
   const blocks: React.ReactNode[] = [];
   let list: { ordered: boolean; items: string[] } | null = null;
+  let quote: string[] | null = null;
 
   const flushList = (key: string) => {
     if (!list) return;
@@ -56,6 +57,23 @@ export function RichText({ content }: { content: string }) {
     list = null;
   };
 
+  const flushQuote = (key: string) => {
+    if (!quote) return;
+    blocks.push(
+      <blockquote
+        key={key}
+        className="my-5 border-l-4 border-primary/60 pl-5 py-1 italic text-muted-foreground"
+      >
+        {quote.map((q, i) => (
+          <p key={i} className={i > 0 ? "mt-2" : ""}>
+            {renderInline(q, `${key}-${i}`)}
+          </p>
+        ))}
+      </blockquote>
+    );
+    quote = null;
+  };
+
   lines.forEach((raw, idx) => {
     const line = raw.trimEnd();
     const key = `blk-${idx}`;
@@ -63,6 +81,7 @@ export function RichText({ content }: { content: string }) {
     const img = line.match(/^!\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)$/);
     if (img) {
       flushList(`${key}-l`);
+      flushQuote(`${key}-q`);
       blocks.push(
         <img
           key={key}
@@ -76,6 +95,7 @@ export function RichText({ content }: { content: string }) {
     }
     if (/^##\s+/.test(line)) {
       flushList(`${key}-l`);
+      flushQuote(`${key}-q`);
       blocks.push(
         <h3
           key={key}
@@ -87,7 +107,14 @@ export function RichText({ content }: { content: string }) {
       );
       return;
     }
+    if (/^>\s?/.test(line)) {
+      flushList(`${key}-l`);
+      if (!quote) quote = [];
+      quote.push(line.replace(/^>\s?/, ""));
+      return;
+    }
     if (/^-\s+/.test(line)) {
+      flushQuote(`${key}-q`);
       if (!list || list.ordered) {
         flushList(`${key}-l`);
         list = { ordered: false, items: [] };
@@ -96,6 +123,7 @@ export function RichText({ content }: { content: string }) {
       return;
     }
     if (/^\d+\.\s+/.test(line)) {
+      flushQuote(`${key}-q`);
       if (!list || !list.ordered) {
         flushList(`${key}-l`);
         list = { ordered: true, items: [] };
@@ -105,9 +133,11 @@ export function RichText({ content }: { content: string }) {
     }
     if (line.trim() === "") {
       flushList(`${key}-l`);
+      flushQuote(`${key}-q`);
       return;
     }
     flushList(`${key}-l`);
+    flushQuote(`${key}-q`);
     blocks.push(
       <p key={key} className="my-4 leading-relaxed text-foreground/85">
         {renderInline(line, key)}
@@ -115,6 +145,7 @@ export function RichText({ content }: { content: string }) {
     );
   });
   flushList("blk-end");
+  flushQuote("blk-end-q");
 
   return <div>{blocks}</div>;
 }
