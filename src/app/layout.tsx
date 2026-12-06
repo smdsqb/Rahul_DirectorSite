@@ -69,11 +69,11 @@ export const metadata: Metadata = {
     description:
       "Films, Set Notes and craft lessons from assistant director Brungi Rahul.",
   },
-  // Google Search Console: set NEXT_PUBLIC_GSC_VERIFICATION to the content
-  // value of the HTML-tag verification method and it lands here automatically.
-  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION
-    ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } }
-    : {}),
+  // Google Search Console ownership verification (HTML tag method).
+  // Hardcoded so it always renders, no Vercel env var needed.
+  verification: {
+    google: "JC7kTl14wOuZKnBiEpaD6-3GRYOsgqDmLJx50rs3Q3M",
+  },
 };
 
 /* Structured data so search engines show a proper rich result for the site. */
