@@ -1,5 +1,5 @@
 import { SiteShell } from "@/components/site/SiteShell";
 
 export default function Home() {
-  return <SiteShell />;
+  return <SiteShell view="home" />;
 }

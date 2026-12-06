@@ -19,7 +19,7 @@ const TIMELINE = [
   {
     year: "Now",
     title: "Assistant Director — Untitled Short Film",
-    text: "Serving on the floor of a ₹25-crore production. Call sheets, blocking, schedules, and the daily chaos of a real set. The title stays sealed until release.",
+    text: "Serving on the floor of a large-scale, studio-backed production. Call sheets, blocking, schedules, and the daily chaos of a real set. The title stays sealed until release.",
   },
   {
     year: "Along the way",
@@ -37,11 +37,11 @@ export function AboutView({ onNavigate }: { onNavigate: (v: SiteView) => void })
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14 md:py-20">
       {/* header */}
-      <motion.div initial="hidden" animate="show" className="border-b-2 border-foreground pb-8">
+      <motion.div initial="hidden" animate="show" className="border-b border-border pb-8">
         <motion.p
           variants={fadeUp}
           custom={0}
-          className="text-[11px] font-mono uppercase tracking-[0.32em] text-muted-foreground inline-flex items-center gap-2"
+          className="text-[11px] font-mono tracking-[0.32em] text-muted-foreground inline-flex items-center gap-2"
         >
           <Film className="h-3.5 w-3.5 text-primary" />
           About
@@ -49,7 +49,7 @@ export function AboutView({ onNavigate }: { onNavigate: (v: SiteView) => void })
         <motion.h1
           variants={fadeUp}
           custom={1}
-          className="font-display-lg text-5xl md:text-7xl uppercase mt-4 leading-tight"
+          className="font-display-lg text-5xl md:text-7xl mt-4 leading-tight"
         >
           The person behind
           <br />
@@ -76,7 +76,7 @@ export function AboutView({ onNavigate }: { onNavigate: (v: SiteView) => void })
           <div className="rounded-2xl border border-border bg-card overflow-hidden shadow-lg">
             <img src="/rahul-photo.svg" alt="Brungi Rahul, assistant director" className="w-full h-auto" />
           </div>
-          <p className="mt-3 text-center text-[10px] font-mono uppercase tracking-[0.3em] text-muted-foreground">
+          <p className="mt-3 text-center text-[10px] font-mono tracking-[0.3em] text-muted-foreground">
             Brungi Rahul · AD
           </p>
         </motion.div>
@@ -88,7 +88,7 @@ export function AboutView({ onNavigate }: { onNavigate: (v: SiteView) => void })
           I&apos;m working as an{" "}
           <span className="text-foreground font-semibold">Assistant Director</span> in
           professional Indian cinema, currently on a large-scale short film backed by a
-          ₹25-crore production.
+          a major studio-backed production.
         </p>
         <p>
           The job of an AD is invisible when it&apos;s done well: schedules that hold,
@@ -125,7 +125,7 @@ export function AboutView({ onNavigate }: { onNavigate: (v: SiteView) => void })
               className="rounded-xl border border-border bg-card p-6 flex flex-col sm:flex-row gap-4 sm:gap-6"
             >
               <div className="sm:w-32 shrink-0">
-                <Badge variant="outline" className="text-[10px] font-mono tracking-[0.2em] uppercase">
+                <Badge variant="outline" className="text-[10px] font-mono tracking-[0.2em]">
                   {t.year}
                 </Badge>
               </div>
@@ -151,7 +151,7 @@ export function AboutView({ onNavigate }: { onNavigate: (v: SiteView) => void })
           <img src="/logo.svg" alt="RCU Studios logo" className="h-12 w-12 rounded-xl" />
           <div>
             <h2 className="font-display text-xl md:text-2xl">What is RCU Studios?</h2>
-            <p className="text-xs font-mono uppercase tracking-[0.25em] text-muted-foreground mt-1">
+            <p className="text-xs font-mono tracking-[0.25em] text-muted-foreground mt-1">
               Films · Notes · Craft
             </p>
           </div>

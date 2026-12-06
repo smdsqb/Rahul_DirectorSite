@@ -1,10 +1,9 @@
-import { SiteShell } from "@/components/site/SiteShell";
+import { permanentRedirect } from "next/navigation";
 
 /**
- * Private admin entrance. Not linked anywhere on the public site —
- * only Rahul opens this URL directly:
- *   https://directedbyrahul.vercel.app/Rahul
+ * Legacy admin entrance. The studio now lives at /studio —
+ * this keeps old bookmarks and links working.
  */
-export default function StudioEntrance() {
-  return <SiteShell initialView="studio" />;
+export default function RahulEntrance() {
+  permanentRedirect("/studio");
 }

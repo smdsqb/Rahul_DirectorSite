@@ -36,11 +36,11 @@ export function NotesView({ posts, onOpen }: { posts: Post[]; onOpen: (p: Post) 
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <p className="text-[11px] font-mono uppercase tracking-[0.3em] text-muted-foreground flex items-center gap-2">
+        <p className="text-[11px] font-mono tracking-[0.3em] text-muted-foreground flex items-center gap-2">
           <NotebookPen className="h-3.5 w-3.5 text-primary" />
           Free lessons from the floor
         </p>
-        <h1 className="font-display-lg text-5xl md:text-7xl uppercase mt-3">Set Notes</h1>
+        <h1 className="font-display-lg text-5xl md:text-7xl mt-3">Set Notes</h1>
         <p className="mt-4 text-muted-foreground max-w-2xl leading-relaxed">
           Not blogs — <span className="text-foreground font-semibold">notes</span>. Everything I
           learn on real productions, written up as short, usable lessons on scriptwriting,

@@ -77,13 +77,13 @@ export function WorkView({ onNavigate }: { onNavigate: (v: SiteView) => void }) 
         initial={{ opacity: 0, y: 22 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="border-b-2 border-foreground pb-8"
+        className="border-b border-border pb-8"
       >
-        <p className="text-[11px] font-mono uppercase tracking-[0.3em] text-muted-foreground flex items-center gap-2">
+        <p className="text-[11px] font-mono tracking-[0.3em] text-muted-foreground flex items-center gap-2">
           <ScrollText className="h-3.5 w-3.5 text-primary" />
           Written work · Screenplays
         </p>
-        <h1 className="font-display-lg text-5xl md:text-7xl uppercase mt-4">
+        <h1 className="font-display-lg text-5xl md:text-7xl mt-4">
           Work
         </h1>
         <p className="mt-4 text-muted-foreground max-w-2xl leading-relaxed">
@@ -104,17 +104,17 @@ export function WorkView({ onNavigate }: { onNavigate: (v: SiteView) => void }) 
       >
         {/* left: title, logline, characters */}
         <div>
-          <p className="text-[11px] font-mono uppercase tracking-[0.3em] text-primary">
+          <p className="text-[11px] font-mono tracking-[0.3em] text-primary">
             Featured screenplay
           </p>
-          <h2 className="font-display-lg text-4xl md:text-6xl uppercase mt-3">
+          <h2 className="font-display-lg text-4xl md:text-6xl mt-3">
             {SCRIPT.title}
           </h2>
-          <p className="mt-2 font-mono text-sm text-muted-foreground uppercase tracking-[0.2em]">
+          <p className="mt-2 font-mono text-sm text-muted-foreground tracking-[0.2em]">
             ({SCRIPT.englishTitle})
           </p>
 
-          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[11px] font-mono uppercase tracking-[0.2em] text-muted-foreground">
+          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[11px] font-mono tracking-[0.2em] text-muted-foreground">
             <span className="flex items-center gap-1.5">
               <FileText className="h-3.5 w-3.5 text-primary" /> {SCRIPT.format}
             </span>
@@ -128,19 +128,19 @@ export function WorkView({ onNavigate }: { onNavigate: (v: SiteView) => void }) 
             <p className="text-lg md:text-xl leading-relaxed font-medium">
               &ldquo;{SCRIPT.logline}&rdquo;
             </p>
-            <cite className="mt-3 block text-xs font-mono uppercase tracking-[0.25em] text-muted-foreground not-italic">
+            <cite className="mt-3 block text-xs font-mono tracking-[0.25em] text-muted-foreground not-italic">
               — Logline · written by {SCRIPT.author}
             </cite>
           </blockquote>
 
           {/* characters */}
-          <h3 className="mt-12 font-display text-2xl uppercase">
+          <h3 className="mt-12 font-display text-2xl">
             Principal characters
           </h3>
           <div className="mt-5 divide-y divide-border border-y border-border">
             {SCRIPT.characters.map((c) => (
               <div key={c.name} className="py-5">
-                <p className="font-mono text-sm font-semibold uppercase tracking-[0.15em]">
+                <p className="font-mono text-sm font-semibold tracking-[0.15em]">
                   {c.name}
                 </p>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
@@ -151,12 +151,12 @@ export function WorkView({ onNavigate }: { onNavigate: (v: SiteView) => void }) 
           </div>
 
           {/* acts */}
-          <h3 className="mt-12 font-display text-2xl uppercase">Structure</h3>
+          <h3 className="mt-12 font-display text-2xl">Structure</h3>
           <ol className="mt-5 space-y-2.5">
             {SCRIPT.acts.map((a) => (
               <li key={a} className="flex items-center gap-3 text-sm">
                 <span className="h-px w-6 bg-primary shrink-0" />
-                <span className="font-mono uppercase tracking-[0.15em]">{a}</span>
+                <span className="font-mono tracking-[0.15em]">{a}</span>
               </li>
             ))}
           </ol>
@@ -164,12 +164,11 @@ export function WorkView({ onNavigate }: { onNavigate: (v: SiteView) => void }) 
 
         {/* right: download card + excerpt */}
         <div className="space-y-8 lg:sticky lg:top-24 h-fit">
-          <div className="rounded-lg bg-ink text-paper p-7 shadow-xl">
-            <div className="clapper-stripes h-6 rounded-sm border-b-2 border-black/60" />
-            <p className="mt-5 text-[10px] font-mono uppercase tracking-[0.3em] text-paper/50">
+          <div className="rounded-3xl bg-ink text-paper p-8 shadow-xl">
+            <p className="text-[11px] tracking-[0.2em] text-paper/50">
               Read the script
             </p>
-            <h3 className="mt-2 font-display text-2xl uppercase leading-tight">
+            <h3 className="mt-2 font-display text-2xl leading-tight">
               {SCRIPT.title}
             </h3>
             <p className="mt-3 text-sm text-paper/70 leading-relaxed">
@@ -192,7 +191,7 @@ export function WorkView({ onNavigate }: { onNavigate: (v: SiteView) => void }) 
           <div className="rounded-lg border border-border bg-card overflow-hidden">
             <div className="border-b border-border px-5 py-3 flex items-center gap-2">
               <Clapperboard className="h-3.5 w-3.5 text-primary" />
-              <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-muted-foreground">
+              <span className="text-[10px] font-mono tracking-[0.25em] text-muted-foreground">
                 Opening scene — excerpt
               </span>
             </div>
@@ -209,31 +208,31 @@ export function WorkView({ onNavigate }: { onNavigate: (v: SiteView) => void }) 
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.6 }}
-        className="mt-16 border-t-2 border-foreground pt-10"
+        className="mt-16 border-t border-border pt-10"
       >
-        <p className="text-[11px] font-mono uppercase tracking-[0.3em] text-muted-foreground flex items-center gap-2">
+        <p className="text-[11px] font-mono tracking-[0.3em] text-muted-foreground flex items-center gap-2">
           <Landmark className="h-3.5 w-3.5 text-primary" />
           On the floor right now
         </p>
         <div className="mt-6 grid md:grid-cols-2 gap-5">
           <div className="rounded-lg border border-border bg-card p-6">
             <div className="flex items-center justify-between gap-3">
-              <h3 className="font-display text-xl uppercase">Untitled Short Film</h3>
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-primary">
+              <h3 className="font-display text-xl">Untitled Short Film</h3>
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono tracking-widest text-primary">
                 <span className="rec-dot h-2 w-2 rounded-full bg-primary" /> In production
               </span>
             </div>
             <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-              A large-scale short film backed by a ₹25-crore production. Rahul
+              A large-scale, studio-backed production. Rahul
               serves on the floor as Assistant Director — schedules, blocking
               and the daily chaos of a real set. Title sealed until release.
             </p>
-            <span className="mt-4 inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
+            <span className="mt-4 inline-flex items-center gap-1.5 text-[10px] font-mono tracking-widest text-muted-foreground">
               <Lock className="h-3 w-3" /> Details under NDA
             </span>
           </div>
           <div className="rounded-lg border border-dashed border-border bg-secondary/40 p-6 flex flex-col justify-center">
-            <h3 className="font-display text-xl uppercase text-muted-foreground">
+            <h3 className="font-display text-xl text-muted-foreground">
               Next project
             </h3>
             <p className="mt-3 text-sm text-muted-foreground leading-relaxed">

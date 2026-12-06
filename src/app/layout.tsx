@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton, Inter, IBM_Plex_Mono } from "next/font/google";
+import { Inter, IBM_Plex_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
@@ -8,13 +8,6 @@ import { Toaster } from "@/components/ui/toaster";
    Override with NEXT_PUBLIC_ADSENSE_CLIENT if it ever changes. */
 const ADSENSE_CLIENT =
   process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-4715059693960121";
-
-const display = Anton({
-  variable: "--font-display",
-  weight: "400",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 const body = Inter({
   variable: "--font-sans",
@@ -66,7 +59,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${display.variable} ${body.variable} ${mono.variable} font-sans antialiased bg-background text-foreground`}
+        className={`${body.variable} ${mono.variable} font-sans antialiased bg-background text-foreground`}
       >
         {children}
         {/* AdSense — loads site-wide so Google can verify ownership and serve ads */}

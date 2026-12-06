@@ -149,7 +149,7 @@ export function RCUAI() {
               </span>
               <div className="leading-tight">
                 <p className="font-display text-base">RCU AI</p>
-                <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-paper/60 flex items-center gap-1.5">
+                <p className="text-[10px] font-mono tracking-[0.25em] text-paper/60 flex items-center gap-1.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                   On-set, always
                 </p>

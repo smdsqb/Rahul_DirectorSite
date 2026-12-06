@@ -194,7 +194,7 @@ export function CheckoutView({
             {signingIn ? <Loader2 className="h-4 w-4 animate-spin" /> : <GoogleMark />}
             Continue with Google
           </Button>
-          <div className="my-5 flex items-center gap-3 text-[10px] font-mono uppercase tracking-[0.3em] text-muted-foreground">
+          <div className="my-5 flex items-center gap-3 text-[10px] font-mono tracking-[0.3em] text-muted-foreground">
             <span className="h-px flex-1 bg-border" /> or email <span className="h-px flex-1 bg-border" />
           </div>
           <div className="space-y-4">
@@ -220,10 +220,10 @@ export function CheckoutView({
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-20">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-        <p className="text-[11px] font-mono uppercase tracking-[0.3em] text-muted-foreground">
+        <p className="text-[11px] font-mono tracking-[0.3em] text-muted-foreground">
           Secure checkout · UPI
         </p>
-        <h1 className="font-display-lg text-4xl md:text-6xl uppercase mt-2">
+        <h1 className="font-display-lg text-4xl md:text-6xl mt-2">
           Enroll in {PAYMENT.productName}
         </h1>
         <p className="mt-3 text-muted-foreground max-w-2xl leading-relaxed">

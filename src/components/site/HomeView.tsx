@@ -2,15 +2,8 @@
 
 import { motion, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import {
-  ArrowRight,
-  Film,
-  Lock,
-  NotebookPen,
-  ScrollText,
-} from "lucide-react";
+import { Lock, NotebookPen, ScrollText } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import type { SiteView } from "./types";
 
 const fadeUp = {
@@ -22,7 +15,7 @@ const fadeUp = {
   }),
 };
 
-/* ——— quiet number counter (no bounce, no glow) ——— */
+/* ——— quiet number counter ——— */
 function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
@@ -49,40 +42,6 @@ function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
   );
 }
 
-/* ——— the slate: a clean, static credit card ——— */
-function Slate() {
-  return (
-    <div className="w-full max-w-sm select-none" aria-hidden>
-      <motion.div
-        initial={{ opacity: 0, scale: 0.97 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.7, ease: "easeOut" }}
-        className="relative rounded-lg bg-ink text-paper border border-border overflow-hidden shadow-xl"
-      >
-        <div className="clapper-stripes h-8 border-b-2 border-black/60" />
-        <div className="px-7 pt-6 pb-7 font-mono text-sm space-y-3">
-          <div className="flex justify-between text-paper/55 text-[11px] uppercase tracking-widest border-b border-paper/10 pb-3">
-            <span>Production</span>
-            <span>RCU Studios</span>
-          </div>
-          <div className="flex justify-between items-baseline">
-            <span className="text-paper/55 text-[11px] uppercase tracking-widest">Scene</span>
-            <span className="font-display text-2xl text-primary">01</span>
-          </div>
-          <div className="flex justify-between items-baseline">
-            <span className="text-paper/55 text-[11px] uppercase tracking-widest">Take</span>
-            <span className="font-display text-2xl text-paper">01</span>
-          </div>
-          <div className="flex justify-between text-[11px] uppercase tracking-widest border-t border-paper/10 pt-3">
-            <span className="text-paper/55">Director</span>
-            <span className="text-paper font-semibold tracking-[0.3em]">BRUNGI R.</span>
-          </div>
-        </div>
-      </motion.div>
-    </div>
-  );
-}
-
 export function HomeView({
   onNavigate,
   notesCount,
@@ -94,121 +53,133 @@ export function HomeView({
 }) {
   return (
     <div className="overflow-x-clip">
-      {/* ——— HERO — left-aligned editorial ——— */}
-      <section className="relative">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-16 md:pt-20 md:pb-24 grid lg:grid-cols-[1.25fr_0.75fr] gap-12 items-center">
-          <div>
-            <motion.p
-              variants={fadeUp}
-              initial="hidden"
-              animate="show"
-              custom={0}
-              className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.32em] text-muted-foreground mb-6"
-            >
-              <Film className="h-3.5 w-3.5 text-primary" />
-              An assistant director&apos;s studio
-            </motion.p>
-            <motion.h1
-              variants={fadeUp}
-              initial="hidden"
-              animate="show"
-              custom={1}
-              className="font-display-lg text-6xl md:text-8xl uppercase"
-            >
-              Stories are
-              <br />
-              shot twice<span className="text-primary">.</span>
-            </motion.h1>
-            <motion.p
-              variants={fadeUp}
-              initial="hidden"
-              animate="show"
-              custom={2}
-              className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed max-w-xl"
-            >
-              Once on set, once in the cut. RCU Studios is where Brungi Rahul
-              keeps his work — and teaches the craft, one note at a time.
-            </motion.p>
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              animate="show"
-              custom={3}
-              className="mt-9 flex flex-wrap gap-3"
-            >
-              <Button size="lg" onClick={() => onNavigate("work")} className="gap-2 group">
-                See the work
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Button>
-              <Button size="lg" variant="outline" onClick={() => onNavigate("notes")} className="gap-2">
-                Read Set Notes
-              </Button>
-              <Button size="lg" variant="ghost" onClick={() => onNavigate("about")} className="gap-2">
-                About Rahul
-              </Button>
-            </motion.div>
-          </div>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="hidden lg:flex justify-end"
+      {/* ——— HERO: slow autonomous aurora gradient ——— */}
+      <section className="relative overflow-hidden">
+        <div className="aurora" aria-hidden />
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-20 pb-24 md:pt-28 md:pb-36">
+          <motion.p
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            custom={0}
+            className="text-[17px] text-muted-foreground"
           >
-            <Slate />
+            The studio of Brungi Rahul
+          </motion.p>
+          <motion.h1
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            custom={1}
+            className="font-display-lg text-5xl md:text-7xl mt-3 max-w-3xl"
+          >
+            Stories are shot twice.
+          </motion.h1>
+          <motion.p
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            custom={2}
+            className="mt-6 text-lg md:text-[21px] text-muted-foreground leading-relaxed max-w-xl"
+          >
+            Once on set, once in the cut. RCU Studios is where a working
+            assistant director keeps his films, shares what he learns, and
+            teaches the craft — one honest note at a time.
+          </motion.p>
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            custom={3}
+            className="mt-9 flex flex-wrap items-center gap-6"
+          >
+            <Button size="lg" onClick={() => onNavigate("work")} className="gap-2 group">
+              See the work
+            </Button>
+            <button
+              onClick={() => onNavigate("notes")}
+              className="text-primary text-[15px] hover:underline underline-offset-4"
+            >
+              Read Set Notes ›
+            </button>
+            <button
+              onClick={() => onNavigate("about")}
+              className="text-primary text-[15px] hover:underline underline-offset-4"
+            >
+              About Rahul ›
+            </button>
           </motion.div>
         </div>
-        <div className="border-y border-border">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap gap-x-8 gap-y-1 text-[10px] font-mono uppercase tracking-[0.25em] text-muted-foreground">
-            <span>SET NOTES — FREE</span>
-            <span>THE CUTTING ROOM — MEMBERSHIP</span>
-            <span>SCREENPLAYS — OPEN READING</span>
-          </div>
+      </section>
+
+      {/* ——— QUICK LINKS STRIP ——— */}
+      <section className="border-y border-border bg-secondary/60">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-wrap gap-x-10 gap-y-2 text-sm">
+          <button
+            onClick={() => onNavigate("notes")}
+            className="text-foreground hover:text-primary transition-colors"
+          >
+            Set Notes — free lessons
+          </button>
+          <button
+            onClick={() => onNavigate("premium")}
+            className="text-foreground hover:text-primary transition-colors"
+          >
+            The Cutting Room — membership
+          </button>
+          <button
+            onClick={() => onNavigate("work")}
+            className="text-foreground hover:text-primary transition-colors"
+          >
+            Screenplays — open reading
+          </button>
         </div>
       </section>
 
       {/* ——— CURRENT PRODUCTION ——— */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-20">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
-          className="rounded-lg border border-border bg-card p-7 md:p-10"
+          className="rounded-3xl bg-secondary p-8 md:p-14"
         >
-          <p className="text-[11px] font-mono uppercase tracking-[0.3em] text-primary flex items-center gap-2">
-            <span className="rec-dot h-2 w-2 rounded-full bg-red-500" />
+          <p className="text-sm text-primary flex items-center gap-2 font-medium">
+            <span className="rec-dot h-2 w-2 rounded-full bg-destructive" />
             Currently in production
           </p>
-          <h2 className="mt-4 font-display text-3xl md:text-4xl uppercase leading-tight">
+          <h2 className="mt-4 font-display text-3xl md:text-5xl leading-tight">
             Untitled Short Film
-            <span className="ml-3 inline-block align-middle rounded-md border border-dashed border-border text-muted-foreground text-xs font-mono tracking-[0.25em] px-2.5 py-1 normal-case">
-              TITLE SEALED
+            <span className="ml-3 inline-block align-middle rounded-full bg-background text-muted-foreground text-xs px-3.5 py-1.5 font-normal">
+              Title sealed until release
             </span>
           </h2>
-          <p className="mt-4 text-muted-foreground leading-relaxed max-w-3xl">
-            A large-scale short film backed by a ₹25-crore production — the name stays in
-            the vault until release. Rahul serves on the floor as{" "}
-            <span className="text-foreground font-semibold">Assistant Director</span>,
-            running schedules, blocking and the daily chaos of a real set.
+          <p className="mt-5 text-muted-foreground leading-relaxed max-w-3xl text-[17px]">
+            A large-scale, studio-backed production — the name stays under
+            wraps until release. Rahul serves on the floor as{" "}
+            <span className="text-foreground font-semibold">Assistant
+            Director</span>, running schedules, blocking and the daily
+            rhythm of a real set.
           </p>
-          <div className="mt-7 space-y-3 max-w-md">
+          <div className="mt-9 space-y-4 max-w-md">
             {[
               { label: "Pre-production", w: "100%", done: true },
               { label: "Principal photography", w: "100%", done: true },
               { label: "Post-production", w: "55%", done: false },
             ].map((s) => (
               <div key={s.label}>
-                <div className="flex justify-between text-[11px] font-mono uppercase tracking-widest text-muted-foreground mb-1.5">
+                <div className="flex justify-between text-xs text-muted-foreground mb-2">
                   <span>{s.label}</span>
-                  <span>{s.done ? "WRAPPED" : "IN PROGRESS"}</span>
+                  <span>{s.done ? "Wrapped" : "In progress"}</span>
                 </div>
-                <div className="h-1 rounded-full bg-secondary overflow-hidden">
+                <div className="h-1.5 rounded-full bg-background overflow-hidden">
                   <motion.div
                     initial={{ width: 0 }}
                     whileInView={{ width: s.w }}
                     viewport={{ once: true }}
                     transition={{ duration: 1, ease: "easeOut", delay: 0.25 }}
-                    className={`h-full rounded-full ${s.done ? "bg-emerald-500/70" : "bg-primary"}`}
+                    className={`h-full rounded-full ${s.done ? "bg-foreground/30" : "bg-primary"}`}
                   />
                 </div>
               </div>
@@ -217,59 +188,46 @@ export function HomeView({
         </motion.div>
       </section>
 
-      {/* ——— THE WORK ——— */}
-      <section className="border-y border-border bg-secondary/40">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-20">
-          <motion.h2
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55 }}
-            className="font-display text-3xl md:text-4xl uppercase"
-          >
-            The writing is public
-          </motion.h2>
+      {/* ——— FEATURED SCREENPLAY: full-bleed dark section ——— */}
+      <section className="bg-ink text-paper">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55, delay: 0.1 }}
-            className="mt-8 grid md:grid-cols-[1fr_auto] gap-6 items-center rounded-lg bg-ink text-paper p-7 md:p-9"
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6 }}
           >
-            <div>
-              <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-primary">
-                Featured screenplay · free download
-              </p>
-              <h3 className="mt-3 font-display-lg text-3xl md:text-5xl uppercase leading-tight">
-                Kahan Gaye Voh Log
-              </h3>
-              <p className="mt-3 text-paper/70 leading-relaxed max-w-2xl">
-                A brilliant scholar from a broken village conquers India&apos;s top
-                university campus, only to give up a lifetime of luxury to return
-                home and wage a peaceful war against a ruthless political mafia.
-              </p>
-            </div>
+            <p className="text-sm text-paper/60">Featured screenplay · free download</p>
+            <h2 className="mt-4 font-display-lg text-4xl md:text-6xl leading-tight max-w-3xl">
+              Kahan Gaye Voh Log
+            </h2>
+            <p className="mt-5 text-paper/70 leading-relaxed max-w-2xl text-[17px]">
+              A brilliant scholar from a broken village conquers India&apos;s
+              top university campus, only to give up a lifetime of luxury to
+              return home and wage a peaceful war against a ruthless political
+              mafia.
+            </p>
             <Button
               size="lg"
               onClick={() => onNavigate("work")}
-              className="gap-2 bg-primary text-primary-foreground hover:bg-primary/90 shrink-0"
+              className="mt-8 gap-2"
             >
               <ScrollText className="h-4 w-4" />
-              Open the script page
+              Read the screenplay
             </Button>
           </motion.div>
         </div>
       </section>
 
       {/* ——— ABOUT TEASER + STATS ——— */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-20">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24">
         <div className="grid lg:grid-cols-[1fr_1fr] gap-10 items-end">
           <motion.h2
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55 }}
-            className="font-display text-3xl md:text-4xl uppercase leading-tight"
+            className="font-display text-3xl md:text-5xl leading-tight"
           >
             The person behind the studio
           </motion.h2>
@@ -278,15 +236,15 @@ export function HomeView({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55, delay: 0.08 }}
-            className="text-muted-foreground leading-relaxed"
+            className="text-muted-foreground leading-relaxed text-[17px]"
           >
-            Brungi Rahul is a sixteen-year-old filmmaker working as an Assistant
-            Director in professional cinema. Between call sheets and night
-            shoots, he writes{" "}
+            Brungi Rahul is a sixteen-year-old filmmaker working as an
+            Assistant Director in professional cinema. Between call sheets and
+            night shoots, he writes{" "}
             <span className="text-foreground font-semibold">Set Notes</span> —
-            short, honest lessons on scriptwriting, directing and production. No
-            film school gatekeeping. Just what works, from someone standing on a
-            real floor right now.
+            short, honest lessons on scriptwriting, directing and production.
+            No film school gatekeeping. Just what works, from someone standing
+            on a real floor right now.
           </motion.p>
         </div>
         <motion.div
@@ -294,63 +252,63 @@ export function HomeView({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55, delay: 0.15 }}
-          className="mt-10 grid grid-cols-3 gap-6 max-w-xl border-t-2 border-foreground pt-8"
+          className="mt-12 grid grid-cols-3 gap-6 max-w-xl"
         >
-          <div>
+          <div className="border-t border-border pt-6">
             <Counter to={6} suffix="+" />
-            <p className="text-[11px] text-muted-foreground mt-1.5 uppercase tracking-wider">
-              Films &amp; shoots
-            </p>
+            <p className="text-xs text-muted-foreground mt-2">Films &amp; shoots</p>
           </div>
-          <div>
+          <div className="border-t border-border pt-6">
             <Counter to={notesCount} />
-            <p className="text-[11px] text-muted-foreground mt-1.5 uppercase tracking-wider">
-              Notes published
-            </p>
+            <p className="text-xs text-muted-foreground mt-2">Notes published</p>
           </div>
-          <div>
+          <div className="border-t border-border pt-6">
             <Counter to={premiumCount} />
-            <p className="text-[11px] text-muted-foreground mt-1.5 uppercase tracking-wider">
-              Member lessons
-            </p>
+            <p className="text-xs text-muted-foreground mt-2">Member lessons</p>
           </div>
         </motion.div>
-        <Button variant="ghost" onClick={() => onNavigate("about")} className="mt-8 gap-2 text-primary hover:text-primary">
+        <button
+          onClick={() => onNavigate("about")}
+          className="mt-10 text-primary text-[15px] hover:underline underline-offset-4 inline-flex items-center gap-1.5"
+        >
           <NotebookPen className="h-4 w-4" />
           Read the full story
-        </Button>
+        </button>
       </section>
 
       {/* ——— WHAT THE LESSONS COVER ——— */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-14 md:pb-20">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-16 md:pb-24">
         <motion.h2
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55 }}
-          className="font-display text-3xl md:text-4xl uppercase"
+          className="font-display text-3xl md:text-5xl"
         >
           What the lessons cover
         </motion.h2>
-        <p className="text-muted-foreground mt-3">
+        <p className="text-muted-foreground mt-3 text-[17px]">
           Craft, broken down without the mystique.
         </p>
-        <div className="mt-10 grid sm:grid-cols-3 gap-4">
+        <div className="mt-10 grid sm:grid-cols-3 gap-5">
           {[
             {
               title: "Scriptwriting",
               text: "Structure, dialogue that behaves like people, and rewriting as investigation.",
-              tag: "SET NOTES",
+              tag: "Set Notes",
+              to: "notes" as SiteView,
             },
             {
               title: "Directing",
               text: "Working with actors, pacing a scene, and running a floor younger than your crew.",
-              tag: "SET NOTES",
+              tag: "Set Notes",
+              to: "notes" as SiteView,
             },
             {
               title: "Production",
               text: "Shot lists, schedules, budgets — the invisible machinery that gets films made.",
-              tag: "CUTTING ROOM",
+              tag: "Cutting Room",
+              to: "premium" as SiteView,
             },
           ].map((c, i) => (
             <motion.button
@@ -359,16 +317,18 @@ export function HomeView({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              onClick={() => onNavigate(c.tag === "CUTTING ROOM" ? "premium" : "notes")}
-              className="text-left rounded-lg border border-border bg-card p-6 hover:border-primary/40 transition-colors"
+              onClick={() => onNavigate(c.to)}
+              className="text-left rounded-3xl bg-secondary p-8 transition-transform duration-300 hover:scale-[1.02]"
             >
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-display text-lg uppercase">{c.title}</h3>
-                <Badge variant="outline" className="text-[9px] tracking-widest shrink-0">
+                <h3 className="font-display text-xl">{c.title}</h3>
+                <span className="text-xs text-muted-foreground shrink-0">
                   {c.tag}
-                </Badge>
+                </span>
               </div>
-              <p className="mt-2.5 text-sm text-muted-foreground leading-relaxed">{c.text}</p>
+              <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                {c.text}
+              </p>
             </motion.button>
           ))}
         </div>
@@ -379,17 +339,16 @@ export function HomeView({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55 }}
-          className="mt-12 rounded-lg bg-ink text-paper px-8 py-10"
+          className="mt-16 rounded-3xl bg-ink text-paper px-8 py-12 md:px-14 md:py-16"
         >
-          <h3 className="font-display text-2xl md:text-3xl uppercase leading-tight">
-            The free notes are the trailer.
-            <br /> The Cutting Room is the film.
+          <h3 className="font-display text-2xl md:text-4xl leading-tight max-w-2xl">
+            The free notes are the trailer. The Cutting Room is the film.
           </h3>
-          <p className="mt-3 text-paper/70 max-w-lg">
+          <p className="mt-4 text-paper/70 max-w-lg text-[17px]">
             Deep-dive lessons, worksheets and real production breakdowns — for
             filmmakers who want to go past the basics.
           </p>
-          <Button size="lg" className="mt-6 gap-2" onClick={() => onNavigate("premium")}>
+          <Button size="lg" className="mt-8 gap-2" onClick={() => onNavigate("premium")}>
             <Lock className="h-4 w-4" />
             Enter The Cutting Room
           </Button>

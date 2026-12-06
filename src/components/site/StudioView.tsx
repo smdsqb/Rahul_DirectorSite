@@ -243,11 +243,11 @@ export function StudioView({
         className="flex flex-wrap items-center justify-between gap-4"
       >
         <div>
-          <p className="text-[11px] font-mono uppercase tracking-[0.3em] text-muted-foreground flex items-center gap-2">
+          <p className="text-[11px] font-mono tracking-[0.3em] text-muted-foreground flex items-center gap-2">
             <span className="rec-dot h-2 w-2 rounded-full bg-red-500" />
             Private · signed-in only
           </p>
-          <h1 className="font-display-lg text-4xl md:text-6xl uppercase mt-2">The Studio</h1>
+          <h1 className="font-display-lg text-4xl md:text-6xl mt-2">The Studio</h1>
           <p className="mt-2 text-muted-foreground">
             Sign in with Google, write a note, publish it. It appears on the site immediately.
           </p>
@@ -292,7 +292,7 @@ export function StudioView({
             Continue with Google
           </Button>
 
-          <div className="my-6 flex items-center gap-3 text-[10px] font-mono uppercase tracking-[0.3em] text-muted-foreground">
+          <div className="my-6 flex items-center gap-3 text-[10px] font-mono tracking-[0.3em] text-muted-foreground">
             <span className="h-px flex-1 bg-border" /> or email <span className="h-px flex-1 bg-border" />
           </div>
 
@@ -394,7 +394,7 @@ export function StudioView({
                     <p className="text-sm font-semibold">
                       {o.name || "—"} <span className="text-muted-foreground font-normal">· {o.email}</span>
                     </p>
-                    <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                    <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] font-mono tracking-wider text-muted-foreground">
                       <span>UTR {o.utr || "—"}</span>
                       <span>· {formatINR(o.amount)}</span>
                       <span>
@@ -564,7 +564,7 @@ export function StudioView({
                     >
                       {p.tier === "premium" ? "CUTTING ROOM" : "SET NOTES"}
                     </Badge>
-                    <span className="text-[10px] text-muted-foreground font-mono uppercase tracking-wider">
+                    <span className="text-[10px] text-muted-foreground font-mono tracking-wider">
                       {p.category}
                     </span>
                   </div>

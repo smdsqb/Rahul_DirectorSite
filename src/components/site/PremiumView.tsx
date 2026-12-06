@@ -41,13 +41,13 @@ export function PremiumView({
         initial={{ opacity: 0, y: 22 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="border-b-2 border-foreground pb-8"
+        className="border-b border-border pb-8"
       >
-        <p className="text-[11px] font-mono uppercase tracking-[0.3em] text-muted-foreground inline-flex items-center gap-2">
+        <p className="text-[11px] font-mono tracking-[0.3em] text-muted-foreground inline-flex items-center gap-2">
           <Scissors className="h-3.5 w-3.5 text-primary" />
           Members-only craft classes
         </p>
-        <h1 className="font-display-lg text-5xl md:text-7xl uppercase mt-3">
+        <h1 className="font-display-lg text-5xl md:text-7xl mt-3">
           The Cutting Room
         </h1>
         <p className="mt-4 text-muted-foreground max-w-2xl leading-relaxed">
@@ -67,7 +67,7 @@ export function PremiumView({
               {isMember ? "Your library" : "Inside right now"}
             </h2>
             {isMember && (
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest text-primary">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-mono tracking-widest text-primary">
                 <BadgeCheck className="h-3.5 w-3.5" /> Membership active
               </span>
             )}
@@ -88,11 +88,11 @@ export function PremiumView({
                       {p.category}
                     </Badge>
                     {locked ? (
-                      <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-primary">
+                      <span className="inline-flex items-center gap-1.5 text-[10px] font-mono tracking-widest text-primary">
                         <Lock className="h-3 w-3" /> Locked
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-primary">
+                      <span className="inline-flex items-center gap-1.5 text-[10px] font-mono tracking-widest text-primary">
                         <LockOpen className="h-3 w-3" /> Unlocked
                       </span>
                     )}
@@ -144,7 +144,7 @@ export function PremiumView({
           transition={{ duration: 0.6, delay: 0.15 }}
           className="rounded-xl bg-ink text-paper p-7 shadow-xl lg:sticky lg:top-24"
         >
-          <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-amber-400">
+          <div className="flex items-center gap-2 text-[10px] font-mono tracking-[0.2em] text-paper/60">
             <BadgeCheck className="h-3.5 w-3.5" /> Membership
           </div>
           <p className="mt-4 font-display text-5xl">
@@ -157,7 +157,7 @@ export function PremiumView({
           <ul className="mt-6 space-y-3">
             {PERKS.map((perk) => (
               <li key={perk} className="flex gap-2.5 text-sm text-paper/85 leading-snug">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-amber-400 mt-0.5" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-primary mt-0.5" />
                 {perk}
               </li>
             ))}

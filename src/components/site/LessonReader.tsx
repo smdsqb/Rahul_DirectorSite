@@ -49,7 +49,7 @@ export function LessonReader({
           {post.title}
         </h1>
         <p className="mt-4 text-lg text-muted-foreground leading-relaxed">{post.excerpt}</p>
-        <div className="mt-6 pt-5 border-t border-border flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted-foreground font-mono uppercase tracking-wider">
+        <div className="mt-6 pt-5 border-t border-border flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted-foreground font-mono tracking-wider">
           <span className="flex items-center gap-1.5">
             <NotebookPen className="h-3.5 w-3.5" /> By Rahul
           </span>

@@ -63,7 +63,7 @@ export function AdSlot({
       role="complementary"
       aria-label={label}
     >
-      <span className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
+      <span className="text-[11px] tracking-[0.25em] text-muted-foreground">
         {label}
       </span>
     </div>
