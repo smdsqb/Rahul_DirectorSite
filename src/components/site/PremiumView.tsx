@@ -51,7 +51,7 @@ export function PremiumView({
           The Cutting Room
         </h1>
         <p className="mt-4 text-muted-foreground max-w-2xl leading-relaxed">
-          Set Notes are the trailer. The Cutting Room is the film — deep-dive lessons,
+          Set Notes are the trailer. The Cutting Room is the film. Deep-dive lessons,
           templates and the real decision-making behind productions, for filmmakers ready to
           go further.
         </p>
@@ -173,7 +173,7 @@ export function PremiumView({
               </>
             ) : (
               <>
-                <FileSpreadsheet className="h-4 w-4" /> Enroll — {formatINR(PAYMENT.amount)}
+                <FileSpreadsheet className="h-4 w-4" /> Enroll for {formatINR(PAYMENT.amount)}
                 <ArrowRight className="h-4 w-4" />
               </>
             )}

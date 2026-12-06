@@ -23,9 +23,9 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "RCU Studios — Brungi Rahul",
+  title: "RCU Studios | Brungi Rahul",
   description:
-    "RCU Studios — the official studio of Brungi Rahul, assistant director & filmmaker. Set Notes (free lessons) and The Cutting Room (deep-dive craft classes) for emerging filmmakers.",
+    "RCU Studios is the official studio of Brungi Rahul, assistant director and filmmaker. Set Notes (free lessons) and The Cutting Room (deep-dive classes) for emerging filmmakers.",
   keywords: [
     "RCU Studios",
     "Brungi Rahul",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Brungi Rahul" }],
   openGraph: {
-    title: "RCU Studios — Brungi Rahul",
+    title: "RCU Studios | Brungi Rahul",
     description:
       "Films, Set Notes and craft lessons from assistant director Brungi Rahul.",
     siteName: "RCU Studios",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "RCU Studios — Brungi Rahul",
+    title: "RCU Studios | Brungi Rahul",
     description:
       "Films, Set Notes and craft lessons from assistant director Brungi Rahul.",
   },

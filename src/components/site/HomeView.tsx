@@ -84,7 +84,7 @@ export function HomeView({
           >
             Once on set, once in the cut. RCU Studios is where a working
             assistant director keeps his films, shares what he learns, and
-            teaches the craft — one honest note at a time.
+            teaches the craft, one honest note at a time.
           </motion.p>
           <motion.div
             variants={fadeUp}
@@ -119,19 +119,19 @@ export function HomeView({
             onClick={() => onNavigate("notes")}
             className="text-foreground hover:text-primary transition-colors"
           >
-            Set Notes — free lessons
+            Set Notes: free lessons
           </button>
           <button
             onClick={() => onNavigate("premium")}
             className="text-foreground hover:text-primary transition-colors"
           >
-            The Cutting Room — membership
+            The Cutting Room: membership
           </button>
           <button
             onClick={() => onNavigate("work")}
             className="text-foreground hover:text-primary transition-colors"
           >
-            Screenplays — open reading
+            Screenplays: open reading
           </button>
         </div>
       </section>
@@ -156,7 +156,7 @@ export function HomeView({
             </span>
           </h2>
           <p className="mt-5 text-muted-foreground leading-relaxed max-w-3xl text-[17px]">
-            A large-scale, studio-backed production — the name stays under
+            A large-scale, studio-backed production. The name stays under
             wraps until release. Rahul serves on the floor as{" "}
             <span className="text-foreground font-semibold">Assistant
             Director</span>, running schedules, blocking and the daily
@@ -288,7 +288,7 @@ export function HomeView({
           What the lessons cover
         </motion.h2>
         <p className="text-muted-foreground mt-3 text-[17px]">
-          Craft, broken down without the mystique.
+          Real lessons from real shoots, written plainly.
         </p>
         <div className="mt-10 grid sm:grid-cols-3 gap-5">
           {[
@@ -306,7 +306,7 @@ export function HomeView({
             },
             {
               title: "Production",
-              text: "Shot lists, schedules, budgets — the invisible machinery that gets films made.",
+              text: "Shot lists, schedules, budgets: the machinery that gets films made.",
               tag: "Cutting Room",
               to: "premium" as SiteView,
             },
@@ -345,7 +345,7 @@ export function HomeView({
             The free notes are the trailer. The Cutting Room is the film.
           </h3>
           <p className="mt-4 text-paper/70 max-w-lg text-[17px]">
-            Deep-dive lessons, worksheets and real production breakdowns — for
+            Deep-dive lessons, worksheets and real production breakdowns, for
             filmmakers who want to go past the basics.
           </p>
           <Button size="lg" className="mt-8 gap-2" onClick={() => onNavigate("premium")}>

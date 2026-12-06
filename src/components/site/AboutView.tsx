@@ -18,13 +18,13 @@ const fadeUp = {
 const TIMELINE = [
   {
     year: "Now",
-    title: "Assistant Director — Untitled Short Film",
+    title: "Assistant Director, Untitled Short Film",
     text: "Serving on the floor of a large-scale, studio-backed production. Call sheets, blocking, schedules, and the daily chaos of a real set. The title stays sealed until release.",
   },
   {
     year: "Along the way",
     title: "Six-plus films and shoots",
-    text: "From small independent sets to large professional floors — learning every department by standing inside it, not watching from the outside.",
+    text: "From small independent sets to large professional floors, learning every department by standing inside it instead of watching from the outside.",
   },
   {
     year: "16",
@@ -60,7 +60,7 @@ export function AboutView({ onNavigate }: { onNavigate: (v: SiteView) => void })
           custom={2}
           className="mt-5 text-lg text-muted-foreground leading-relaxed max-w-xl"
         >
-          Brungi Rahul — assistant director, self-taught, sixteen, already on a
+          Brungi Rahul. Assistant director, self-taught, sixteen, and already on a
           professional floor.
         </motion.p>
       </motion.div>
@@ -82,13 +82,12 @@ export function AboutView({ onNavigate }: { onNavigate: (v: SiteView) => void })
         </motion.div>
         <motion.div variants={fadeUp} initial="hidden" animate="show" custom={3} className="space-y-5 text-[15px] md:text-base leading-relaxed text-foreground/85">
         <p>
-          I got into filmmaking the same way most people do — watching everything,
+          I got into filmmaking the same way most people do: watching everything,
           shooting on whatever camera was around, and writing scripts nobody asked for.
           The difference is I never waited for permission to be on a set. At sixteen,
           I&apos;m working as an{" "}
           <span className="text-foreground font-semibold">Assistant Director</span> in
-          professional Indian cinema, currently on a large-scale short film backed by a
-          a major studio-backed production.
+          professional Indian cinema, currently on a large-scale, studio-backed short film.
         </p>
         <p>
           The job of an AD is invisible when it&apos;s done well: schedules that hold,
@@ -98,8 +97,8 @@ export function AboutView({ onNavigate }: { onNavigate: (v: SiteView) => void })
           how a set actually runs day to day.
         </p>
         <p>
-          So I started writing it down. Everything I learn on a real floor — blocking,
-          call sheets, script breakdowns, surviving your first shoot — goes into{" "}
+          So I started writing it down. Blocking, call sheets, script breakdowns,
+          surviving your first shoot. Everything I learn on a real floor goes into{" "}
           <span className="text-foreground font-semibold">Set Notes</span>, free for
           anyone starting exactly where I am. The deeper material lives in{" "}
           <span className="text-foreground font-semibold">The Cutting Room</span>.
@@ -169,7 +168,7 @@ export function AboutView({ onNavigate }: { onNavigate: (v: SiteView) => void })
             className="text-left rounded-xl border border-border bg-background/50 p-5 hover:border-primary/40 transition-colors group"
           >
             <NotebookPen className="h-5 w-5 text-primary" />
-            <h3 className="mt-3 font-display text-base">Set Notes — free</h3>
+            <h3 className="mt-3 font-display text-base">Set Notes (free)</h3>
             <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">
               Short, usable lessons from real productions.
             </p>
@@ -183,7 +182,7 @@ export function AboutView({ onNavigate }: { onNavigate: (v: SiteView) => void })
             className="text-left rounded-xl border border-border bg-background/50 p-5 hover:border-primary/40 transition-colors group"
           >
             <Lock className="h-5 w-5 text-primary" />
-            <h3 className="mt-3 font-display text-base">The Cutting Room — members</h3>
+            <h3 className="mt-3 font-display text-base">The Cutting Room (members)</h3>
             <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">
               Long-form deep-dives, worksheets, real numbers.
             </p>

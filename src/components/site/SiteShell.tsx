@@ -235,7 +235,7 @@ export function SiteShell({ view }: { view: SiteView }) {
                 <p className="font-display text-[15px]">RCU Studios</p>
               </div>
               <p className="mt-4 text-xs text-muted-foreground leading-relaxed max-w-xs">
-                Stories shot twice — once on set, once in the cut. Free Set
+                Stories shot twice: once on set, once in the cut. Free Set
                 Notes for everyone, deep cuts for members.
               </p>
             </div>
@@ -267,7 +267,7 @@ export function SiteShell({ view }: { view: SiteView }) {
                 Business
               </span>
               <ul className="space-y-2.5 text-xs text-muted-foreground">
-                <li>Payments by UPI — GPay, Paytm, PhonePe</li>
+                <li>Payments by UPI: GPay, Paytm, PhonePe</li>
                 <li>Membership verified within 24 hours</li>
                 <li>
                   <a

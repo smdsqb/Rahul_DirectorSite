@@ -64,7 +64,7 @@ export function RCUAI() {
           content:
             data.reply ||
             data.error ||
-            "Something went wrong on my end — try that again.",
+            "Something went wrong on my end. Try that again.",
         },
       ]);
     } catch {
@@ -168,7 +168,7 @@ export function RCUAI() {
                 <div className="text-center py-4">
                   <Clapperboard className="h-8 w-8 mx-auto text-primary" />
                   <p className="mt-3 text-sm font-semibold">
-                    Hey! I&apos;m RCU AI — the set assistant.
+                    Hey! I&apos;m RCU AI, your set assistant.
                   </p>
                   <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed px-2">
                     Ask me anything about filmmaking: blocking, call sheets,

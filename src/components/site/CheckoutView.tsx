@@ -79,7 +79,7 @@ export function CheckoutView({
       await navigator.clipboard.writeText(upiLink);
       toast({ title: "UPI link copied." });
     } catch {
-      toast({ title: "Couldn't copy — long-press the link instead." });
+      toast({ title: "Couldn't copy. Long-press the link instead." });
     }
   };
 
@@ -188,7 +188,7 @@ export function CheckoutView({
           <h1 className="font-display text-2xl">Sign in to enroll</h1>
           <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
             Your membership is tied to an account so it can be restored on any
-            device. Sign in first — then pay and unlock.
+            device. Sign in first, then pay and unlock.
           </p>
           <Button size="lg" className="mt-6 w-full gap-2" onClick={signInGoogle} disabled={signingIn}>
             {signingIn ? <Loader2 className="h-4 w-4 animate-spin" /> : <GoogleMark />}
@@ -228,7 +228,7 @@ export function CheckoutView({
         </h1>
         <p className="mt-3 text-muted-foreground max-w-2xl leading-relaxed">
           Three steps: pay by UPI, submit the transaction reference, and your
-          membership unlocks the moment it&apos;s verified — usually within a few hours.
+          membership unlocks the moment it&apos;s verified, usually within a few hours.
         </p>
       </motion.div>
 
@@ -334,7 +334,7 @@ export function CheckoutView({
               </div>
               <Button size="lg" className="w-full gap-2" onClick={submitUtr} disabled={submitting}>
                 {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShieldCheck className="h-4 w-4" />}
-                {submitting ? "Submitting…" : "I've paid — verify my membership"}
+                {submitting ? "Submitting…" : "I've paid. Verify my membership"}
               </Button>
               <p className="text-[11px] text-muted-foreground leading-relaxed">
                 By enrolling you agree that membership is for personal use. Course
@@ -352,17 +352,17 @@ export function CheckoutView({
           className="mt-10 max-w-xl mx-auto rounded-xl border border-border bg-card shadow-sm p-8 md:p-10 text-center"
         >
           <Hourglass className="h-10 w-10 text-primary mx-auto" />
-          <h2 className="mt-4 font-display text-3xl">Payment received — verify pending</h2>
+          <h2 className="mt-4 font-display text-3xl">Payment received. Verification pending</h2>
           <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
             Your order with reference <span className="font-mono font-semibold">{reference}</span> and
             UTR <span className="font-mono font-semibold">{utr}</span> is in the queue.
             Verification usually takes a few hours (max 24). The moment it&apos;s approved,
-            this page flips open and The Cutting Room unlocks automatically — no need to
-            refresh or contact anyone.
+            this page flips open and The Cutting Room unlocks automatically. No
+            refreshing, no emails.
           </p>
           <ul className="mt-6 space-y-2.5 text-sm text-left max-w-sm mx-auto">
             {[
-              "You'll stay signed in — don't sign out of this browser.",
+              "You'll stay signed in. Don't sign out of this browser.",
               "The Cutting Room page will show “Membership active”.",
               "You'll also get access on any device you sign in with this account.",
             ].map((t) => (

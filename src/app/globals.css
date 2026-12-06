@@ -164,11 +164,11 @@
   inset: -25%;
   pointer-events: none;
   background:
-    radial-gradient(42% 55% at 16% 30%, rgba(0, 113, 227, 0.2), transparent 70%),
-    radial-gradient(38% 50% at 82% 20%, rgba(88, 86, 214, 0.18), transparent 70%),
-    radial-gradient(46% 58% at 55% 88%, rgba(255, 122, 89, 0.14), transparent 72%),
-    radial-gradient(34% 44% at 92% 68%, rgba(48, 176, 199, 0.16), transparent 70%);
-  filter: blur(46px);
+    radial-gradient(42% 55% at 16% 30%, rgba(0, 113, 227, 0.32), transparent 70%),
+    radial-gradient(38% 50% at 82% 20%, rgba(88, 86, 214, 0.3), transparent 70%),
+    radial-gradient(46% 58% at 55% 88%, rgba(255, 122, 89, 0.24), transparent 72%),
+    radial-gradient(34% 44% at 92% 68%, rgba(48, 176, 199, 0.28), transparent 70%);
+  filter: blur(42px);
   transform: translate3d(0, 0, 0) scale(1);
   animation: aurora-drift 32s ease-in-out infinite;
   will-change: transform, filter;
@@ -181,7 +181,7 @@
   }
   25% {
     transform: translate3d(-4%, -3%, 0) scale(1.12) rotate(3deg);
-    filter: blur(52px) hue-rotate(18deg);
+    filter: blur(48px) hue-rotate(18deg);
   }
   50% {
     transform: translate3d(3%, 2%, 0) scale(1.04) rotate(-2deg);
@@ -189,7 +189,7 @@
   }
   75% {
     transform: translate3d(-2%, 3%, 0) scale(1.14) rotate(2deg);
-    filter: blur(54px) hue-rotate(14deg);
+    filter: blur(50px) hue-rotate(14deg);
   }
   100% {
     transform: translate3d(0, 0, 0) scale(1) rotate(0deg);

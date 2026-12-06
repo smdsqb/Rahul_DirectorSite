@@ -75,7 +75,7 @@ export function LessonReader({
             </h2>
             <p className="mt-2 text-sm text-muted-foreground leading-relaxed max-w-md mx-auto">
               Members read the full lesson plus every worksheet and production
-              breakdown. Membership is {formatINR(PAYMENT.amount)} a year — less than a
+              breakdown. Membership is {formatINR(PAYMENT.amount)} a year, less than a
               movie ticket.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">

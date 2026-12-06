@@ -31,11 +31,11 @@ const SCRIPT = {
     },
     {
       name: "PROF. ANAND (50s)",
-      desc: "Chandru's mentor. An intellectual giant who sees Chandru as India's next great academic mind — deeply caring, pragmatic about survival.",
+      desc: "Chandru's mentor. An intellectual giant who sees Chandru as India's next great academic mind. Deeply caring, pragmatic about survival.",
     },
     {
       name: "SHRIKANT RAI (50s)",
-      desc: "The local feudal lord and politician. Not a loud movie villain — a quiet, smiling sociopath who controls the economy, police and administration of Siwan.",
+      desc: "The local feudal lord and politician. Not a loud movie villain. A quiet, smiling sociopath who controls the economy, police and administration of Siwan.",
     },
     {
       name: "DEVI (23)",
@@ -87,9 +87,8 @@ export function WorkView({ onNavigate }: { onNavigate: (v: SiteView) => void }) 
           Work
         </h1>
         <p className="mt-4 text-muted-foreground max-w-2xl leading-relaxed">
-          Every film starts on the page. Here is the writing behind the work —
-          published openly, downloadable, no gatekeeping. More projects in
-          development below.
+          Every film starts on the page. Here is the writing behind the work,
+          published openly and downloadable. More projects in development below.
         </p>
       </motion.div>
 
@@ -129,7 +128,7 @@ export function WorkView({ onNavigate }: { onNavigate: (v: SiteView) => void }) 
               &ldquo;{SCRIPT.logline}&rdquo;
             </p>
             <cite className="mt-3 block text-xs font-mono tracking-[0.25em] text-muted-foreground not-italic">
-              — Logline · written by {SCRIPT.author}
+              Logline · written by {SCRIPT.author}
             </cite>
           </blockquote>
 
@@ -192,7 +191,7 @@ export function WorkView({ onNavigate }: { onNavigate: (v: SiteView) => void }) 
             <div className="border-b border-border px-5 py-3 flex items-center gap-2">
               <Clapperboard className="h-3.5 w-3.5 text-primary" />
               <span className="text-[10px] font-mono tracking-[0.25em] text-muted-foreground">
-                Opening scene — excerpt
+                Opening scene (excerpt)
               </span>
             </div>
             <pre className="px-5 py-4 font-mono text-[12.5px] leading-relaxed whitespace-pre-wrap text-foreground/85">
@@ -224,7 +223,7 @@ export function WorkView({ onNavigate }: { onNavigate: (v: SiteView) => void }) 
             </div>
             <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
               A large-scale, studio-backed production. Rahul
-              serves on the floor as Assistant Director — schedules, blocking
+              serves on the floor as Assistant Director: schedules, blocking
               and the daily chaos of a real set. Title sealed until release.
             </p>
             <span className="mt-4 inline-flex items-center gap-1.5 text-[10px] font-mono tracking-widest text-muted-foreground">
@@ -236,8 +235,8 @@ export function WorkView({ onNavigate }: { onNavigate: (v: SiteView) => void }) 
               Next project
             </h3>
             <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-              In development. The page gets written before the camera rolls —
-              check back, or follow the Set Notes to watch it happen in real time.
+              In development. The page gets written before the camera rolls.
+              Check back, or follow the Set Notes to watch it happen in real time.
             </p>
             <Button
               variant="outline"

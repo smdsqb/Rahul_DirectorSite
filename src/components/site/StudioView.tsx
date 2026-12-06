@@ -207,7 +207,7 @@ export function StudioView({
       setReadMinutes("5");
       onPublished();
       toast({
-        title: "That's a wrap — note published.",
+        title: "That's a wrap. Note published.",
         description: `"${title}" is live on the site.`,
       });
     } catch (err) {
@@ -283,8 +283,8 @@ export function StudioView({
           <Clapperboard className="h-8 w-8 text-primary" />
           <h2 className="mt-4 font-display text-2xl">Studio access</h2>
           <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-            This is the private backlot. Sign in with your Google account — or the studio
-            email/password — to publish notes.
+            This is the private backlot. Sign in with your Google account or the
+            studio email/password to publish notes.
           </p>
 
           <Button size="lg" className="mt-6 w-full gap-2" onClick={signInGoogle} disabled={signingIn}>
@@ -508,7 +508,7 @@ export function StudioView({
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="st-excerpt">Excerpt — shown on cards</Label>
+              <Label htmlFor="st-excerpt">Excerpt (shown on cards)</Label>
               <Textarea
                 id="st-excerpt"
                 rows={2}
@@ -519,7 +519,7 @@ export function StudioView({
             </div>
             <div className="space-y-2">
               <Label htmlFor="st-content">
-                Content — use ## for headings, **bold**, - lists
+                Content (use ## for headings, **bold**, - lists)
               </Label>
               <Textarea
                 id="st-content"

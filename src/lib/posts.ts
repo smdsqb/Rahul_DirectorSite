@@ -79,7 +79,7 @@ export async function createPost(input: NewPostInput): Promise<Post> {
   });
   const snap = await getDocs(query(collection(fdb, POSTS), where("published", "==", true)));
   const fresh = snap.docs.find((d) => d.id === ref.id);
-  return fresh ? toPost(fresh.id, fresh.data()) : { id: ref.id, ...input, published: true, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
+  return fresh ? toPost(fresh.id, fresh.data()) : { id: ref.id, slug: "", ...input, published: true, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
 }
 
 export async function deletePost(id: string): Promise<void> {

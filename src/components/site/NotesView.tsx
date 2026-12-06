@@ -42,7 +42,7 @@ export function NotesView({ posts, onOpen }: { posts: Post[]; onOpen: (p: Post) 
         </p>
         <h1 className="font-display-lg text-5xl md:text-7xl mt-3">Set Notes</h1>
         <p className="mt-4 text-muted-foreground max-w-2xl leading-relaxed">
-          Not blogs — <span className="text-foreground font-semibold">notes</span>. Everything I
+          Not blogs. <span className="text-foreground font-semibold">Notes</span>. Everything I
           learn on real productions, written up as short, usable lessons on scriptwriting,
           directing and production. Free for anyone starting out.
         </p>
@@ -82,7 +82,7 @@ export function NotesView({ posts, onOpen }: { posts: Post[]; onOpen: (p: Post) 
       {/* grid */}
       {filtered.length === 0 ? (
         <p className="mt-16 text-center text-muted-foreground">
-          No notes match that search — yet. New ones drop after every shoot.
+          No notes match that search yet. New ones drop after every shoot.
         </p>
       ) : (
         <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
