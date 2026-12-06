@@ -242,6 +242,29 @@ export function StudioView({
       .filter(Boolean)
       .join(" ");
 
+  /* Models love writing every numbered item as "1." — renumber each
+     consecutive numbered run 1., 2., 3. so the list reads properly in the
+     raw text too (the renderer would fix the display, but the source
+     should be clean). Only the number tokens change, never a word, so
+     this runs after the word-guard has approved the text. A blank line
+     does not break a run (the renderer keeps such lists together too);
+     any other non-numbered line starts a new run at 1. */
+  const renumberLists = (t: string) => {
+    let n = 0;
+    return t
+      .split("\n")
+      .map((line) => {
+        const m = line.match(/^(\s*)(\d+)([.)])(\s+)/);
+        if (!m) {
+          if (line.trim() !== "") n = 0;
+          return line;
+        }
+        n += 1;
+        return `${m[1]}${n}${m[3]}${m[4]}${line.slice(m[0].length)}`;
+      })
+      .join("\n");
+  };
+
   const handleFormat = async () => {
     if (!content.trim() || formatting) return;
     setFormatting(true);
@@ -281,7 +304,7 @@ export function StudioView({
         });
         return;
       }
-      setContent(formatted);
+      setContent(renumberLists(formatted));
       toast({
         title: "Formatted.",
         description: "Same words, better dressing. Check the Preview tab.",

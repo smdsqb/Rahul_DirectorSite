@@ -16,6 +16,8 @@ Hard rules:
    - "*italics*" for sarcastic asides, jokes, internal thoughts, emphasis inside a sentence, and dramatic pauses ("that went *great*")
    - "> " at the start of a line only when that line quotes something: dialogue someone actually said, a line from a script, or advice Rahul is quoting. Quotes may also be wrapped in italics inside the blockquote.
    - "- " at the start of lines that are clearly list items; "1." numbered steps when the order matters
+   - Numbered lists MUST count up: "1." then "2." then "3." — NEVER write "1." on every item, and never restart the count mid-list. Number only the first line "1." if you are unsure.
+   - NEVER put blank lines between list items. All items of one list sit on consecutive lines.
    - "## " for section headings
 4. Headings are rare and precious. ONLY give "## " to a line that is a standalone section title: short, no ending punctuation, introduces a whole new section. Never turn a full sentence or a normal paragraph into a heading. A note under 400 words usually gets zero headings. Never invent heading text.
 5. Keep paragraphs where they are; you may add blank lines between them.

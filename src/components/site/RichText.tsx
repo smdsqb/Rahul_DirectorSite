@@ -132,8 +132,23 @@ export function RichText({ content }: { content: string }) {
       return;
     }
     if (line.trim() === "") {
-      flushList(`${key}-l`);
-      flushQuote(`${key}-q`);
+      /* A blank line must not chop a list (or a quote) into pieces — the
+         formatter likes to put blank lines between items, and each piece
+         would restart its own numbering ("1. 1. 1."). Peek past the blank
+         lines: if the next non-blank line continues the same list or the
+         same quote, keep the block open and just drop the blank line. */
+      let peek = idx + 1;
+      while (peek < lines.length && lines[peek].trim() === "") peek++;
+      const next = peek < lines.length ? lines[peek].trimEnd() : "";
+      const continuesList =
+        list &&
+        !quote &&
+        (list.ordered ? /^\d+\.\s+/.test(next) : /^-\s+/.test(next));
+      const continuesQuote = quote && /^>\s?/.test(next);
+      if (!continuesList && !continuesQuote) {
+        flushList(`${key}-l`);
+        flushQuote(`${key}-q`);
+      }
       return;
     }
     flushList(`${key}-l`);
