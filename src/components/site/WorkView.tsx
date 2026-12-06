@@ -43,10 +43,10 @@ const SCRIPT = {
     },
   ],
   acts: [
-    "ACT I — The Intellectual Arena",
-    "ACT II — The Crossroad of Destiny",
-    "ACT III — The Grassroots War",
-    "ACT IV — The Unstoppable Wave & Climax",
+    "ACT I: The Intellectual Arena",
+    "ACT II: The Crossroad of Destiny",
+    "ACT III: The Grassroots War",
+    "ACT IV: The Unstoppable Wave & Climax",
     "EPILOGUE",
   ],
   excerpt: [
@@ -171,8 +171,8 @@ export function WorkView({ onNavigate }: { onNavigate: (v: SiteView) => void }) 
               {SCRIPT.title}
             </h3>
             <p className="mt-3 text-sm text-paper/70 leading-relaxed">
-              The full screenplay, free. If it teaches you something or moves
-              you, pass it to someone building the same way.
+              The full screenplay, free. If it teaches you something, pass it
+              on to someone else learning the craft.
             </p>
             <a href={SCRIPT.file} download>
               <Button size="lg" className="w-full mt-6 gap-2">

@@ -1,7 +1,8 @@
 import { SiteShell } from "@/components/site/SiteShell";
 
 export const metadata = {
-  title: "Checkout — RCU Studios",
+  title: "Checkout",
+  robots: { index: false, follow: false },
 };
 
 export default function CheckoutPage() {

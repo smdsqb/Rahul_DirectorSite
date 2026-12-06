@@ -1,17 +1,21 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   BadgeCheck,
   Banknote,
   Clapperboard,
-  Plus,
-  Trash2,
-  Film,
+  Eye,
+  ImagePlus,
   Loader2,
   LogOut,
   Mail,
+  Pencil,
+  Plus,
+  Trash2,
+  Film,
+  X,
   XCircle,
 } from "lucide-react";
 import {
@@ -22,7 +26,7 @@ import {
   type User,
 } from "firebase/auth";
 import { auth, googleProvider } from "@/lib/firebase";
-import { createPost, deletePost } from "@/lib/posts";
+import { createPost, deletePost, updatePost, uploadPostImage } from "@/lib/posts";
 import { fetchAllOrders, setOrderStatus } from "@/lib/orders";
 import { formatINR } from "@/lib/payments";
 import { Button } from "@/components/ui/button";
@@ -50,6 +54,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { AdSlot } from "./AdSlot";
 import { GoogleMark } from "./GoogleMark";
+import { RichText } from "./RichText";
 import type { Order, Post } from "./types";
 
 const CATEGORIES = ["Scriptwriting", "Directing", "Production", "On Set Life"];
@@ -117,9 +122,83 @@ export function StudioView({
   const [excerpt, setExcerpt] = useState("");
   const [content, setContent] = useState("");
   const [publishing, setPublishing] = useState(false);
+  const [editing, setEditing] = useState<Post | null>(null);
+  const [preview, setPreview] = useState(false);
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const contentRef = useRef<HTMLTextAreaElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const composerRef = useRef<HTMLElement>(null);
 
   const [pendingDelete, setPendingDelete] = useState<Post | null>(null);
   const { toast } = useToast();
+
+  const resetComposer = () => {
+    setTitle("");
+    setExcerpt("");
+    setContent("");
+    setCategory("Directing");
+    setTier("free");
+    setReadMinutes("5");
+    setEditing(null);
+    setPreview(false);
+  };
+
+  const startEdit = (p: Post) => {
+    setEditing(p);
+    setTitle(p.title);
+    setExcerpt(p.excerpt);
+    setContent(p.content);
+    setCategory(p.category);
+    setTier(p.tier === "premium" ? "premium" : "free");
+    setReadMinutes(String(p.readMinutes || 5));
+    setPreview(false);
+    composerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    toast({ title: `Editing “${p.title}”. Save when you're done.`, description: "You can also press Cancel to leave it as it is." });
+  };
+
+  /** Insert text at the cursor position of the content textarea. */
+  const insertIntoContent = (text: string) => {
+    const el = contentRef.current;
+    if (!el) {
+      setContent((c) => c + text);
+      return;
+    }
+    const start = el.selectionStart ?? content.length;
+    const end = el.selectionEnd ?? content.length;
+    const next = content.slice(0, start) + text + content.slice(end);
+    setContent(next);
+    requestAnimationFrame(() => {
+      el.focus();
+      const pos = start + text.length;
+      el.setSelectionRange(pos, pos);
+    });
+  };
+
+  const handlePhoto = async (file: File | undefined) => {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      toast({ title: "That file isn't an image.", variant: "destructive" });
+      return;
+    }
+    setUploadingPhoto(true);
+    try {
+      const url = await uploadPostImage(file);
+      insertIntoContent(`\n\n![photo](${url})\n\n`);
+      toast({ title: "Photo added to the note.", description: "It shows up wherever your cursor was. Drag the line to move it." });
+    } catch (err) {
+      console.error(err);
+      const code = (err as { code?: string })?.code || "";
+      toast({
+        title: "Upload failed",
+        description: code.includes("storage")
+          ? "Storage refused the upload. Publish the post-images Storage rules from the Firebase console (signed-in users, images only)."
+          : "Check your connection and try again, or paste an image URL directly into the note as ![photo](url).",
+        variant: "destructive",
+      });
+    }
+    setUploadingPhoto(false);
+    if (fileRef.current) fileRef.current.value = "";
+  };
 
   // ——— payments tab ———
   const [tab, setTab] = useState<"notes" | "payments">("notes");
@@ -186,34 +265,40 @@ export function StudioView({
     }
   };
 
-  const publish = async () => {
+  const save = async () => {
     if (!title.trim() || !excerpt.trim() || !content.trim()) {
       toast({ title: "Title, excerpt and content are all required.", variant: "destructive" });
       return;
     }
+    const input = {
+      title: title.trim(),
+      category,
+      tier: tier === "premium" ? ("premium" as const) : ("free" as const),
+      readMinutes: Number(readMinutes) || 5,
+      excerpt: excerpt.trim(),
+      content,
+    };
     setPublishing(true);
     try {
-      await createPost({
-        title,
-        category,
-        tier: tier === "premium" ? "premium" : "free",
-        readMinutes: Number(readMinutes) || 5,
-        excerpt,
-        content,
-      });
-      setTitle("");
-      setExcerpt("");
-      setContent("");
-      setReadMinutes("5");
+      if (editing) {
+        await updatePost(editing.id, input);
+        toast({
+          title: "Changes saved.",
+          description: `“${input.title}” is updated on the site.`,
+        });
+      } else {
+        await createPost(input);
+        toast({
+          title: "That's a wrap. Note published.",
+          description: `“${input.title}” is live on the site.`,
+        });
+      }
+      resetComposer();
       onPublished();
-      toast({
-        title: "That's a wrap. Note published.",
-        description: `"${title}" is live on the site.`,
-      });
     } catch (err) {
       console.error(err);
       toast({
-        title: "Publish failed",
+        title: "Save failed",
         description: "Firestore refused the write. Check security rules in the Firebase console.",
         variant: "destructive",
       });
@@ -451,14 +536,30 @@ export function StudioView({
       <div className="mt-6 grid lg:grid-cols-[1fr_380px] gap-8 items-start">
         {/* composer */}
         <motion.section
+          ref={composerRef}
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.1 }}
-          className="rounded-xl border border-border bg-card shadow-sm p-6 md:p-8"
+          className={`rounded-xl border bg-card shadow-sm p-6 md:p-8 ${
+            editing ? "border-primary/60" : "border-border"
+          }`}
         >
-          <h2 className="font-display text-2xl flex items-center gap-2">
-            <Plus className="h-5 w-5 text-primary" /> New note
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-display text-2xl flex items-center gap-2">
+              {editing ? <Pencil className="h-5 w-5 text-primary" /> : <Plus className="h-5 w-5 text-primary" />}
+              {editing ? "Editing note" : "New note"}
+            </h2>
+            {editing && (
+              <Button variant="outline" size="sm" className="gap-1.5" onClick={resetComposer}>
+                <X className="h-3.5 w-3.5" /> Cancel edit
+              </Button>
+            )}
+          </div>
+          {editing && (
+            <p className="mt-2 text-xs text-muted-foreground">
+              Working on “{editing.title}”. Saving replaces the live version right away.
+            </p>
+          )}
           <div className="mt-6 space-y-5">
             <div className="space-y-2">
               <Label htmlFor="st-title">Title</Label>
@@ -518,22 +619,106 @@ export function StudioView({
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="st-content">
-                Content (use ## for headings, **bold**, - lists)
-              </Label>
-              <Textarea
-                id="st-content"
-                rows={12}
-                value={content}
-                onChange={(e) => setContent(e.target.value)}
-                placeholder={"Write the lesson here.\n\n## A heading\n\nSome text with **emphasis**.\n\n- a bullet\n- another bullet"}
-                className="font-mono text-sm nice-scroll"
-              />
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <Label htmlFor="st-content">Content</Label>
+                <div className="flex items-center gap-1">
+                  <input
+                    ref={fileRef}
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => handlePhoto(e.target.files?.[0])}
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="h-7 gap-1.5 text-xs"
+                    onClick={() => fileRef.current?.click()}
+                    disabled={uploadingPhoto}
+                  >
+                    {uploadingPhoto ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : (
+                      <ImagePlus className="h-3.5 w-3.5" />
+                    )}
+                    {uploadingPhoto ? "Uploading…" : "Add photo"}
+                  </Button>
+                  <div className="flex rounded-full border border-border p-0.5 ml-1">
+                    <button
+                      type="button"
+                      onClick={() => setPreview(false)}
+                      className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors ${
+                        !preview ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      Write
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPreview(true)}
+                      className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors flex items-center gap-1.5 ${
+                        preview ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      <Eye className="h-3 w-3" /> Preview
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                Uses ## headings, <span className="font-mono">**bold**</span>, <span className="font-mono">- lists</span>. Photos go in with the Add photo button (or <span className="font-mono">![photo](url)</span> on its own line).
+              </p>
+              {preview ? (
+                <div className="rounded-xl border border-border bg-background/60 p-5 md:p-7 nice-scroll max-h-[640px] overflow-y-auto">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge variant="outline" className="text-[10px] tracking-widest">
+                      {category}
+                    </Badge>
+                    <Badge className="text-[10px] tracking-widest bg-primary text-primary-foreground">
+                      {tier === "premium" ? "CUTTING ROOM" : "SET NOTES"}
+                    </Badge>
+                  </div>
+                  <h3 className="mt-4 font-display text-2xl md:text-3xl leading-tight">
+                    {title.trim() || "Untitled note"}
+                  </h3>
+                  <p className="mt-2.5 text-muted-foreground leading-relaxed">
+                    {excerpt.trim() || "The excerpt will appear here."}
+                  </p>
+                  <div className="mt-4 pt-4 border-t border-border text-xs text-muted-foreground font-mono tracking-wider">
+                    By Rahul · {Number(readMinutes) || 5} min read · live preview
+                  </div>
+                  <div className="mt-4 text-[15px]">
+                    <RichText content={content} />
+                  </div>
+                </div>
+              ) : (
+                <Textarea
+                  ref={contentRef}
+                  id="st-content"
+                  rows={12}
+                  value={content}
+                  onChange={(e) => setContent(e.target.value)}
+                  placeholder={"Write the lesson here.\n\n## A heading\n\nSome text with **emphasis**.\n\n- a bullet\n- another bullet"}
+                  className="font-mono text-sm nice-scroll"
+                />
+              )}
             </div>
-            <Button size="lg" className="w-full gap-2" onClick={publish} disabled={publishing}>
-              {publishing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Clapperboard className="h-4 w-4" />}
-              {publishing ? "Publishing…" : tier === "premium" ? "Publish to The Cutting Room" : "Publish to Set Notes"}
-            </Button>
+            <div className="flex gap-3">
+              <Button size="lg" className="flex-1 gap-2" onClick={save} disabled={publishing}>
+                {publishing ? <Loader2 className="h-4 w-4 animate-spin" /> : editing ? <Pencil className="h-4 w-4" /> : <Clapperboard className="h-4 w-4" />}
+                {publishing
+                  ? editing ? "Saving…" : "Publishing…"
+                  : editing
+                    ? "Save changes"
+                    : tier === "premium" ? "Publish to The Cutting Room" : "Publish to Set Notes"}
+              </Button>
+              {editing && (
+                <Button size="lg" variant="outline" onClick={resetComposer} disabled={publishing}>
+                  Discard
+                </Button>
+              )}
+            </div>
           </div>
         </motion.section>
 
@@ -569,15 +754,26 @@ export function StudioView({
                     </span>
                   </div>
                 </div>
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  className="h-8 w-8 shrink-0 text-muted-foreground hover:text-destructive"
-                  onClick={() => setPendingDelete(p)}
-                  aria-label={`Delete ${p.title}`}
-                >
-                  <Trash2 className="h-4 w-4" />
-                </Button>
+                <div className="flex items-center gap-1 shrink-0">
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    className="h-8 w-8 text-muted-foreground hover:text-primary"
+                    onClick={() => startEdit(p)}
+                    aria-label={`Edit ${p.title}`}
+                  >
+                    <Pencil className="h-4 w-4" />
+                  </Button>
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                    onClick={() => setPendingDelete(p)}
+                    aria-label={`Delete ${p.title}`}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
               </div>
             ))}
             {posts.length === 0 && (

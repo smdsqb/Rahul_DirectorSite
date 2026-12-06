@@ -4,7 +4,8 @@ import React from "react";
 
 /**
  * Lightweight renderer for the lesson text format used on the site:
- * supports ## headings, **bold**, *italic*, "- " lists, "1." lists and paragraphs.
+ * supports ## headings, **bold**, *italic*, "- " lists, "1." lists,
+ * ![photo](url) image lines and paragraphs.
  * Deliberately simple — no external markdown dependency needed for text lessons.
  */
 function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
@@ -58,6 +59,21 @@ export function RichText({ content }: { content: string }) {
   lines.forEach((raw, idx) => {
     const line = raw.trimEnd();
     const key = `blk-${idx}`;
+    // image line: ![alt text](https://...)
+    const img = line.match(/^!\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)$/);
+    if (img) {
+      flushList(`${key}-l`);
+      blocks.push(
+        <img
+          key={key}
+          src={img[2]}
+          alt={img[1] || "Photo from the set"}
+          loading="lazy"
+          className="my-5 w-full rounded-xl border border-border"
+        />
+      );
+      return;
+    }
     if (/^##\s+/.test(line)) {
       flushList(`${key}-l`);
       blocks.push(

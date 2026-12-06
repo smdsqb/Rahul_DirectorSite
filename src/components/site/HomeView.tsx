@@ -82,9 +82,10 @@ export function HomeView({
             custom={2}
             className="mt-6 text-lg md:text-[21px] text-muted-foreground leading-relaxed max-w-xl"
           >
-            Once on set, once in the cut. RCU Studios is where a working
-            assistant director keeps his films, shares what he learns, and
-            teaches the craft, one honest note at a time.
+            Once on set, once in the edit. RCU Studios is where a working
+            assistant director keeps his films and writes down what he
+            learns on real shoots, so you don't have to learn it the hard
+            way.
           </motion.p>
           <motion.div
             variants={fadeUp}
@@ -143,8 +144,10 @@ export function HomeView({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
-          className="rounded-3xl bg-secondary p-8 md:p-14"
+          className="relative overflow-hidden rounded-3xl bg-secondary p-8 md:p-14"
         >
+          <div className="aurora-b" aria-hidden />
+          <div className="relative">
           <p className="text-sm text-primary flex items-center gap-2 font-medium">
             <span className="rec-dot h-2 w-2 rounded-full bg-destructive" />
             Currently in production
@@ -184,6 +187,7 @@ export function HomeView({
                 </div>
               </div>
             ))}
+          </div>
           </div>
         </motion.div>
       </section>
@@ -239,12 +243,12 @@ export function HomeView({
             className="text-muted-foreground leading-relaxed text-[17px]"
           >
             Brungi Rahul is a sixteen-year-old filmmaker working as an
-            Assistant Director in professional cinema. Between call sheets and
-            night shoots, he writes{" "}
-            <span className="text-foreground font-semibold">Set Notes</span> —
-            short, honest lessons on scriptwriting, directing and production.
-            No film school gatekeeping. Just what works, from someone standing
-            on a real floor right now.
+            Assistant Director in professional cinema. Between call sheets
+            and night shoots, he writes{" "}
+            <span className="text-foreground font-semibold">Set Notes</span>:
+            short, practical lessons on scriptwriting, directing and
+            production, taken straight from real floors. It's what works,
+            written by someone standing on a set right now.
           </motion.p>
         </div>
         <motion.div
@@ -288,13 +292,13 @@ export function HomeView({
           What the lessons cover
         </motion.h2>
         <p className="text-muted-foreground mt-3 text-[17px]">
-          Real lessons from real shoots, written plainly.
+          Every one of these came out of an actual shoot, not a classroom.
         </p>
         <div className="mt-10 grid sm:grid-cols-3 gap-5">
           {[
             {
               title: "Scriptwriting",
-              text: "Structure, dialogue that behaves like people, and rewriting as investigation.",
+              text: "Story structure, dialogue that sounds like real people, and how to actually finish a rewrite.",
               tag: "Set Notes",
               to: "notes" as SiteView,
             },
@@ -306,7 +310,7 @@ export function HomeView({
             },
             {
               title: "Production",
-              text: "Shot lists, schedules, budgets: the machinery that gets films made.",
+              text: "Shot lists, schedules, budgets: the unglamorous stuff that gets a film made.",
               tag: "Cutting Room",
               to: "premium" as SiteView,
             },
@@ -342,15 +346,15 @@ export function HomeView({
           className="mt-16 rounded-3xl bg-ink text-paper px-8 py-12 md:px-14 md:py-16"
         >
           <h3 className="font-display text-2xl md:text-4xl leading-tight max-w-2xl">
-            The free notes are the trailer. The Cutting Room is the film.
+            Ready to go past the basics?
           </h3>
           <p className="mt-4 text-paper/70 max-w-lg text-[17px]">
-            Deep-dive lessons, worksheets and real production breakdowns, for
-            filmmakers who want to go past the basics.
+            The Cutting Room is the paid side of the studio: long-form
+            lessons, worksheets and the real numbers behind productions.
           </p>
           <Button size="lg" className="mt-8 gap-2" onClick={() => onNavigate("premium")}>
             <Lock className="h-4 w-4" />
-            Enter The Cutting Room
+            Explore The Cutting Room
           </Button>
         </motion.div>
       </section>

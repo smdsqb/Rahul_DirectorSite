@@ -7,10 +7,15 @@ import {
   query,
   serverTimestamp,
   Timestamp,
-  where,
   addDoc,
+  updateDoc,
 } from "firebase/firestore";
-import { fdb } from "./firebase";
+import {
+  getDownloadURL,
+  ref,
+  uploadBytes,
+} from "firebase/storage";
+import { fdb, storage } from "./firebase";
 import type { Post } from "@/components/site/types";
 
 /*
@@ -69,19 +74,74 @@ export type NewPostInput = {
 };
 
 /** Publish a note from the Studio. Assumes signed-in user (rules enforce it). */
-export async function createPost(input: NewPostInput): Promise<Post> {
+export async function createPost(input: NewPostInput): Promise<void> {
   const now = serverTimestamp();
-  const ref = await addDoc(collection(fdb, POSTS), {
+  await addDoc(collection(fdb, POSTS), {
     ...input,
+    slug: slugify(input.title),
     published: true,
     createdAt: now,
     updatedAt: now,
   });
-  const snap = await getDocs(query(collection(fdb, POSTS), where("published", "==", true)));
-  const fresh = snap.docs.find((d) => d.id === ref.id);
-  return fresh ? toPost(fresh.id, fresh.data()) : { id: ref.id, slug: "", ...input, published: true, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
+}
+
+/** Save edits to an existing note (Studio edit flow). */
+export async function updatePost(id: string, input: NewPostInput): Promise<void> {
+  await updateDoc(doc(fdb, POSTS, id), {
+    ...input,
+    slug: slugify(input.title),
+    updatedAt: serverTimestamp(),
+  });
 }
 
 export async function deletePost(id: string): Promise<void> {
   await deleteDoc(doc(fdb, POSTS, id));
+}
+
+/* ————— photo uploads for note content —————
+   Photos are resized in the browser (max 1600px, JPEG), pushed to Cloud
+   Storage under post-images/, and embedded in the note as ![image](url). */
+
+async function compressImage(file: File): Promise<Blob> {
+  try {
+    const bitmap = await createImageBitmap(file);
+    const max = 1600;
+    const scale = Math.min(1, max / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return file;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, "image/jpeg", 0.82)
+    );
+    return blob && blob.size < file.size ? blob : file;
+  } catch {
+    return file; // couldn't decode (e.g. exotic format) — upload as-is
+  }
+}
+
+/** Upload one photo and return its public URL. Requires signed-in user. */
+export async function uploadPostImage(file: File): Promise<string> {
+  if (!file.type.startsWith("image/")) {
+    throw new Error("That file isn't an image.");
+  }
+  const blob = await compressImage(file);
+  const safe =
+    file.name
+      .toLowerCase()
+      .replace(/[^a-z0-9.\-_]/g, "-")
+      .slice(-60) || "photo.jpg";
+  const path = `post-images/${Date.now()}-${Math.random()
+    .toString(36)
+    .slice(2, 8)}-${safe}`;
+  const r = ref(storage, path);
+  await uploadBytes(r, blob, {
+    contentType: blob.type || file.type || "image/jpeg",
+  });
+  return getDownloadURL(r);
 }

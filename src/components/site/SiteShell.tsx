@@ -235,8 +235,9 @@ export function SiteShell({ view }: { view: SiteView }) {
                 <p className="font-display text-[15px]">RCU Studios</p>
               </div>
               <p className="mt-4 text-xs text-muted-foreground leading-relaxed max-w-xs">
-                Stories shot twice: once on set, once in the cut. Free Set
-                Notes for everyone, deep cuts for members.
+                The studio of Brungi Rahul, assistant director. Free notes for
+                anyone learning the craft, and a paid library for people who
+                want the full picture.
               </p>
             </div>
             <nav
@@ -285,7 +286,7 @@ export function SiteShell({ view }: { view: SiteView }) {
               © {new Date().getFullYear()} RCU Studios · Brungi Rahul. All
               rights reserved.
             </p>
-            <p>Shot on set. Cut with care.</p>
+            <p>Written between shoots.</p>
           </div>
         </div>
       </footer>

@@ -159,7 +159,7 @@ export function AboutView({ onNavigate }: { onNavigate: (v: SiteView) => void })
           <p>
             RCU Studios is the umbrella for everything I make: the films I&apos;m
             shooting, the notes I&apos;m writing, and the lessons I wish existed when I
-            stepped onto my first floor. One place, no gatekeeping.
+            stepped onto my first floor. One place for all of it.
           </p>
         </div>
         <div className="mt-6 grid sm:grid-cols-2 gap-3">
@@ -184,7 +184,7 @@ export function AboutView({ onNavigate }: { onNavigate: (v: SiteView) => void })
             <Lock className="h-5 w-5 text-primary" />
             <h3 className="mt-3 font-display text-base">The Cutting Room (members)</h3>
             <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">
-              Long-form deep-dives, worksheets, real numbers.
+              Long-form lessons, worksheets, real numbers.
             </p>
             <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-primary">
               Take a look

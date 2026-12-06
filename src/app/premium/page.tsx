@@ -1,9 +1,9 @@
 import { SiteShell } from "@/components/site/SiteShell";
 
 export const metadata = {
-  title: "The Cutting Room | RCU Studios",
+  title: "The Cutting Room",
   description:
-    "Deep-dive craft lessons, worksheets and real production breakdowns for emerging filmmakers.",
+    "The paid lesson library of RCU Studios: long-form craft lessons, worksheets and real production breakdowns.",
 };
 
 export default function PremiumPage() {

@@ -18,10 +18,10 @@ import { formatINR, PAYMENT } from "@/lib/payments";
 import type { Post, SiteView } from "./types";
 
 const PERKS = [
-  "Long-form craft lessons (10–15 min reads)",
+  "Long-form craft lessons (10 to 15 min reads)",
   "Worksheets: beat maps, shot-list templates, prep ledgers",
   "Real production breakdowns with real numbers",
-  "New deep-dives after every major shoot",
+  "New lessons after every major shoot",
 ];
 
 export function PremiumView({
@@ -50,10 +50,12 @@ export function PremiumView({
         <h1 className="font-display-lg text-5xl md:text-7xl mt-3">
           The Cutting Room
         </h1>
-        <p className="mt-4 text-muted-foreground max-w-2xl leading-relaxed">
-          Set Notes are the trailer. The Cutting Room is the film. Deep-dive lessons,
-          templates and the real decision-making behind productions, for filmmakers ready to
-          go further.
+        <p className="mt-4 text-muted-foreground max-w-2xl leading-relaxed text-[17px]">
+          <span className="text-foreground font-semibold font-display">
+            Ready to Frame Your Vision?
+          </span>{" "}
+          Join RCU Studios today and start turning your creative ideas into
+          cinematic reality.
         </p>
       </motion.div>
 
@@ -130,8 +132,8 @@ export function PremiumView({
             })}
             {premiumPosts.length === 0 && (
               <p className="text-muted-foreground text-sm">
-                The first deep-dives are being cut as we speak. Enroll now and you&apos;ll
-                get everything as it lands.
+                The first lessons are being written right now. Enroll and
+                you&apos;ll get everything the day it lands.
               </p>
             )}
           </div>
@@ -152,7 +154,7 @@ export function PremiumView({
             <span className="text-base font-sans font-medium text-paper/60"> / year</span>
           </p>
           <p className="text-xs text-paper/60 mt-1">
-            Less than a movie ticket. Priced for students on purpose.
+            Costs less than a movie ticket, on purpose.
           </p>
           <ul className="mt-6 space-y-3">
             {PERKS.map((perk) => (
@@ -173,7 +175,8 @@ export function PremiumView({
               </>
             ) : (
               <>
-                <FileSpreadsheet className="h-4 w-4" /> Enroll for {formatINR(PAYMENT.amount)}
+                <FileSpreadsheet className="h-4 w-4" /> Enroll Now &amp; Explore
+                Full Courses
                 <ArrowRight className="h-4 w-4" />
               </>
             )}

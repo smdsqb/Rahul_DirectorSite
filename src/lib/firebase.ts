@@ -1,6 +1,7 @@
 import { initializeApp, getApps, getApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
+import { getStorage } from "firebase/storage";
 
 /*
  * Firebase client config — public by design (Firebase web API keys are not
@@ -25,6 +26,9 @@ export const auth = getAuth(app);
 
 /** Cloud Firestore — the posts database (replaces Postgres/Neon). */
 export const fdb = getFirestore(app);
+
+/** Cloud Storage — holds photos embedded in notes. */
+export const storage = getStorage(app);
 
 /** Google auth provider, styled for the popup flow. */
 export const googleProvider = new GoogleAuthProvider();

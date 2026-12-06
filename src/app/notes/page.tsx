@@ -1,9 +1,9 @@
 import { SiteShell } from "@/components/site/SiteShell";
 
 export const metadata = {
-  title: "Set Notes | RCU Studios",
+  title: "Set Notes",
   description:
-    "Free, honest craft notes on scriptwriting, directing and production — from a working assistant director.",
+    "Free craft notes on scriptwriting, directing and production, written by a working assistant director.",
 };
 
 export default function NotesPage() {
