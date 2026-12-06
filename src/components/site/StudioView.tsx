@@ -127,6 +127,7 @@ export function StudioView({
   const [preview, setPreview] = useState(false);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [formatting, setFormatting] = useState(false);
+  const [progress, setProgress] = useState(0);
   const contentRef = useRef<HTMLTextAreaElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const composerRef = useRef<HTMLElement>(null);
@@ -209,11 +210,22 @@ export function StudioView({
     if (fileRef.current) fileRef.current.value = "";
   };
 
-  /* The formatter is only allowed to add markdown, never words. Compare the
-     word sequences (markdown symbols stripped) so a rewrite gets reverted. */
+  /* The formatter is only allowed to dress the text up, never rewrite it.
+     Compare word sequences after stripping markdown dressing: block prefixes
+     (quotes, bullets, numbered steps), inline symbols and image syntax.
+     Heading lines are exempt on both sides: the formatter is allowed to add
+     section titles, and numbering the formatter inserts ("1.") must not
+     count as words. Body words stay strictly protected. */
   const wordsOnly = (s: string) =>
     s
-      .replace(/[#*_>`~\[\]()!-]/g, " ")
+      .split("\n")
+      .filter((line) => !/^\s*#{1,6}\s/.test(line))
+      .map((line) =>
+        line
+          .replace(/^\s*(>\s?|[-*]\s+|\d+[.)]\s+)/, "")
+          .replace(/[#*_>`~\[\]()!-]/g, "")
+      )
+      .join("\n")
       .split(/\s+/)
       .filter(Boolean)
       .map((w) => w.toLowerCase());
@@ -221,6 +233,12 @@ export function StudioView({
   const handleFormat = async () => {
     if (!content.trim() || formatting) return;
     setFormatting(true);
+    // Single request, so the bar is estimated: it creeps toward 92% and
+    // completes the moment the response lands.
+    setProgress(6);
+    const timer = setInterval(() => {
+      setProgress((p) => (p < 92 ? p + Math.max(1, (92 - p) * 0.09) : p));
+    }, 180);
     try {
       const res = await fetch("/api/format", {
         method: "POST",
@@ -240,7 +258,8 @@ export function StudioView({
       if (wordsOnly(content).join(" ") !== wordsOnly(formatted).join(" ")) {
         toast({
           title: "The AI tried to change your words. Reverted.",
-          description: "Formatting may only add ## and ** dressing, never touch a word. Your text is untouched.",
+          description:
+            "Formatting may only add markdown dressing: bold, italics, quotes, headings and list markers. Not a single word may move. Your text is exactly as it was.",
           variant: "destructive",
         });
         return;
@@ -256,8 +275,12 @@ export function StudioView({
         description: "Check your connection and try again.",
         variant: "destructive",
       });
+    } finally {
+      clearInterval(timer);
+      setProgress(100);
+      setFormatting(false);
+      setTimeout(() => setProgress(0), 700);
     }
-    setFormatting(false);
   };
 
   // ——— payments tab ———
@@ -745,6 +768,31 @@ export function StudioView({
               <p className="text-xs text-muted-foreground">
                 Uses ## headings, <span className="font-mono">**bold**</span>, <span className="font-mono">*italics*</span>, <span className="font-mono">&gt; quotes</span>, <span className="font-mono">- lists</span>. Photos go in with the Add photo button (or <span className="font-mono">![photo](url)</span> on its own line). Format with AI adds the dressing without touching a single word of your text.
               </p>
+              {formatting && (
+                <div
+                  className="rounded-lg border border-border bg-secondary/60 px-4 py-3"
+                  role="progressbar"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={Math.round(progress)}
+                >
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold flex items-center gap-1.5">
+                      <Sparkles className="h-3.5 w-3.5 text-primary" />
+                      Adding markdown dressing…
+                    </span>
+                    <span className="font-mono text-muted-foreground tabular-nums">
+                      {Math.round(progress)}%
+                    </span>
+                  </div>
+                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-background">
+                    <div
+                      className="h-full rounded-full bg-primary transition-all duration-200 ease-out"
+                      style={{ width: `${progress}%` }}
+                    />
+                  </div>
+                </div>
+              )}
               {preview ? (
                 <div className="rounded-xl border border-border bg-background/60 p-5 md:p-7 nice-scroll max-h-[640px] overflow-y-auto">
                   <div className="flex flex-wrap items-center gap-2">
