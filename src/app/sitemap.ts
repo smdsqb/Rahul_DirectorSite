@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 /* Static sitemap for search engines. Individual notes are loaded from
    Firestore on the client, so they aren't listed here — the notes index
    page (/notes) is what search engines should crawl and follow. */
-const SITE = "https://directedbyrahul.vercel.app";
+const SITE = "https://www.directedbyrahul.site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

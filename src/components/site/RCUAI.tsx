@@ -6,6 +6,7 @@ import { Bot, Clapperboard, Loader2, Send, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ChatMarkdown } from "./ChatMarkdown";
+import type { Post } from "./types";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -30,7 +31,7 @@ function TypingDots() {
   );
 }
 
-export function RCUAI() {
+export function RCUAI({ posts = [] }: { posts?: Post[] }) {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
@@ -54,7 +55,18 @@ export function RCUAI() {
       const res = await fetch("/api/ai", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: next }),
+        body: JSON.stringify({
+          messages: next,
+          // Ground the chat in Rahul's actual posts so it never drifts into
+          // generic internet advice. Trimmed to keep the payload sane.
+          context: posts.slice(0, 30).map((p) => ({
+            title: p.title,
+            category: p.category,
+            tier: p.tier,
+            excerpt: p.excerpt,
+            content: p.content.slice(0, 1200),
+          })),
+        }),
       });
       const data = await res.json().catch(() => ({}));
       setMessages([
@@ -171,7 +183,8 @@ export function RCUAI() {
                     Hey! I&apos;m RCU AI, your set assistant.
                   </p>
                   <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed px-2">
-                    Ask me anything about filmmaking: blocking, call sheets,
+                    I only speak from Rahul&apos;s own notes on this site, and I
+                    cite them. Ask me about blocking, call sheets,
                     scriptwriting, surviving your first set.
                   </p>
                 </div>

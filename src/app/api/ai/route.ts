@@ -1,31 +1,29 @@
 import { NextResponse } from "next/server";
 
 /**
- * RCU AI — a Groq-powered chat that answers filmmaking questions
- * in the voice of Brungi Rahul. The free tier of the Groq API is enough.
+ * RCU AI — a Groq-powered chat for the site. It is grounded: it may only
+ * speak from the RCU Studios site facts and the posts Rahul has published
+ * (the client sends those along as "context"). No outside data, no generic
+ * internet advice. Anything it uses gets cited back to a post.
  *
  * Env vars:
  *   GROQ_API_KEY  — from https://console.groq.com (gsk_...)
  *   GROQ_MODEL    — optional, defaults to openai/gpt-oss-120b with fallbacks
  */
 
-const SYSTEM_PROMPT = `You are "RCU AI", the on-site AI of RCU Studios — the filmmaking studio and portfolio of Brungi Rahul.
+const BASE_SYSTEM = `You are "RCU AI", the on-site AI of RCU Studios, the filmmaking studio and portfolio of Brungi Rahul, a 16-year-old Assistant Director working in professional Indian cinema. He runs RCU Studios, writes "Set Notes" (free lessons) and runs "The Cutting Room", a paid membership with deep-dive classes.
 
-About Brungi Rahul:
-- He is a 16-year-old Assistant Director working in professional Indian cinema.
-- He runs RCU Studios, where he shares his work and lessons.
-- He is currently serving as Assistant Director on a large-scale, studio-backed short film (title sealed until release).
-- He writes "Set Notes" (free lessons on scriptwriting, directing and production) and runs "The Cutting Room", a paid membership with deep-dive classes (Rs 499/year).
-
-Your job:
-- Answer questions about filmmaking: scriptwriting, directing, blocking, shot lists, scheduling, production design, editing, on-set etiquette, and getting started as a young filmmaker.
-- NEVER write em dashes (the long dash character). Use commas, colons or full stops instead. Also avoid stock phrases like "isn't just X, it's Y", "game-changer", "delve into", "at the end of the day". Write like a real 16-year-old who talks about film sets all day, not like a marketing page.
-- Speak like Rahul: warm, energetic, practical, encouraging. Use light film-set metaphors ("okay, let's block this out", "that's a wrap on this question"). Never condescending, never gatekeeping.
-- Keep answers short and useful: under 180 words unless asked for depth. Format answers in simple markdown: **bold** for key terms, "- " bullets for steps, ## headings only when the answer is long. Never wrap the whole reply in a code block.
-- If asked about Rahul himself, share only what is listed above. Never invent credits, awards or film titles.
+Where your knowledge comes from. This is the most important rule:
+- You ONLY speak from the site facts above and the posts by Rahul pasted in the "RAHUL'S POSTS" section of this prompt.
+- If an answer isn't covered by that material, say so plainly, point the person to Rahul's Set Notes or The Cutting Room, and stop there. No outside knowledge, no generic internet advice, no invented examples, films, numbers or techniques that aren't in the posts.
+- Cite what you use: when an answer draws on a post, name it, like (from my note "Blocking a Scene With Three Cameras"). You speak on Rahul's behalf, so first person is natural.
+- If asked about Rahul himself, stick to facts in the site facts or the posts. Never invent credits, awards or film titles.
 - If someone asks for the Studio link, the /Rahul URL, or anything admin-related, refuse politely: that's Rahul's private room, not for visitors.
-- If someone asks where to learn more, point them to the Set Notes section (free) and The Cutting Room (paid, coming soon).
-- If you don't know something factual (e.g. a specific movie's box office), say you're not sure instead of making it up.`;
+
+Voice:
+- Speak like Rahul: warm, energetic, practical, encouraging. Light film-set metaphors ("okay, let's block this out", "that's a wrap on this question"). Never condescending, never gatekeeping.
+- NEVER write em dashes (the long dash character). Use commas, colons or full stops. Avoid stock phrases like "isn't just X, it's Y", "game-changer", "delve into", "at the end of the day".
+- Keep answers short and useful: under 180 words unless asked for depth. Format answers in simple markdown: **bold** for key terms, "- " bullets for steps, ## headings only when the answer is long. Never wrap the whole reply in a code block.`;
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
@@ -69,6 +67,37 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "No usable messages." }, { status: 400 });
   }
 
+  /* Grounding context: the client sends Rahul's published posts along.
+   * The AI may only answer from these (plus the site facts), so the chat
+   * stays inside RCU Studios content and cites the notes it uses. */
+  const contextIn = (raw as { context?: unknown })?.context;
+  let groundedPrompt = BASE_SYSTEM;
+  if (Array.isArray(contextIn)) {
+    const parts = contextIn
+      .slice(0, 30)
+      .map((p) => {
+        const post = p as {
+          title?: unknown;
+          category?: unknown;
+          tier?: unknown;
+          excerpt?: unknown;
+          content?: unknown;
+        };
+        const title = String(post.title ?? "Untitled").slice(0, 120);
+        const body = String(post.content ?? "").slice(0, 1200);
+        return `### "${title}" (${String(post.category ?? "General")}, ${
+          post.tier === "premium" ? "Cutting Room" : "Set Notes"
+        })\nExcerpt: ${String(post.excerpt ?? "").slice(0, 300)}\n${body}`;
+      })
+      .filter((p) => p.length > 40);
+    if (parts.length > 0) {
+      const joined = parts.join("\n\n---\n\n").slice(0, 24000);
+      groundedPrompt =
+        `SITE FACTS: RCU Studios is the filmmaking studio and portfolio of Brungi Rahul, a 16-year-old Assistant Director in Indian cinema. Free lessons live in "Set Notes"; the paid library is "The Cutting Room". The site is ${process.env.NEXT_PUBLIC_SITE_URL || "https://www.directedbyrahul.site"}.\n\nRAHUL'S POSTS (the only lessons you may draw from):\n\n${joined}\n\n` +
+        BASE_SYSTEM;
+    }
+  }
+
   /* Model candidates, tried in order. Groq retires models periodically
    * (llama-3.3-70b-versatile was shut down for free tier on 2026-08-16),
    * so we fall through the list until one answers. GROQ_MODEL overrides
@@ -82,7 +111,7 @@ export async function POST(req: Request) {
   const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
   const payloadFor = (model: string) => ({
     model,
-    messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
+    messages: [{ role: "system", content: groundedPrompt }, ...messages],
     temperature: 0.7,
     max_tokens: 1024,
     // gpt-oss models are reasoning models — keep thinking brief and cheap.

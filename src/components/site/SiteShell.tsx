@@ -292,7 +292,7 @@ export function SiteShell({ view }: { view: SiteView }) {
       </footer>
 
       {/* RCU AI — Groq-powered chat, everywhere on the site */}
-      <RCUAI />
+      <RCUAI posts={posts} />
     </div>
   );
 }

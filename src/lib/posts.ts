@@ -10,12 +10,7 @@ import {
   addDoc,
   updateDoc,
 } from "firebase/firestore";
-import {
-  getDownloadURL,
-  ref,
-  uploadBytes,
-} from "firebase/storage";
-import { fdb, storage } from "./firebase";
+import { fdb } from "./firebase";
 import type { Post } from "@/components/site/types";
 
 /*
@@ -99,8 +94,11 @@ export async function deletePost(id: string): Promise<void> {
 }
 
 /* ————— photo uploads for note content —————
-   Photos are resized in the browser (max 1600px, JPEG), pushed to Cloud
-   Storage under post-images/, and embedded in the note as ![image](url). */
+   Photos are resized in the browser (max 1600px, JPEG), then pushed to
+   imgbb's free image API (NEXT_PUBLIC_IMGBB_KEY) and embedded in the note
+   as ![image](url). No Firebase Storage, no billing plan needed. */
+
+const IMGBB_ENDPOINT = "https://api.imgbb.com/1/upload";
 
 async function compressImage(file: File): Promise<Blob> {
   try {
@@ -125,23 +123,38 @@ async function compressImage(file: File): Promise<Blob> {
   }
 }
 
-/** Upload one photo and return its public URL. Requires signed-in user. */
+/** Upload one photo to imgbb and return its public URL. */
 export async function uploadPostImage(file: File): Promise<string> {
+  const apiKey = process.env.NEXT_PUBLIC_IMGBB_KEY;
+  if (!apiKey) {
+    throw new Error(
+      "Image hosting isn't set up yet. Grab a free API key at api.imgbb.com and add it as NEXT_PUBLIC_IMGBB_KEY in your Vercel environment variables, then redeploy."
+    );
+  }
   if (!file.type.startsWith("image/")) {
     throw new Error("That file isn't an image.");
   }
   const blob = await compressImage(file);
-  const safe =
-    file.name
-      .toLowerCase()
-      .replace(/[^a-z0-9.\-_]/g, "-")
-      .slice(-60) || "photo.jpg";
-  const path = `post-images/${Date.now()}-${Math.random()
-    .toString(36)
-    .slice(2, 8)}-${safe}`;
-  const r = ref(storage, path);
-  await uploadBytes(r, blob, {
-    contentType: blob.type || file.type || "image/jpeg",
+  const base64 = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(",")[1] ?? "");
+    reader.onerror = () => reject(new Error("Couldn't read that image."));
+    reader.readAsDataURL(blob);
   });
-  return getDownloadURL(r);
+
+  const body = new FormData();
+  body.append("image", base64);
+  const res = await fetch(
+    `${IMGBB_ENDPOINT}?key=${encodeURIComponent(apiKey)}`,
+    { method: "POST", body }
+  );
+  if (!res.ok) {
+    throw new Error(`The image host refused the upload (HTTP ${res.status}).`);
+  }
+  const data = await res.json();
+  const url: string | undefined = data?.data?.url;
+  if (!url) {
+    throw new Error("The image host didn't return a URL. Try again.");
+  }
+  return url;
 }

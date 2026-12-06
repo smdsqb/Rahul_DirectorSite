@@ -6,7 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 
 /* Google AdSense publisher ID — used for site verification and ad serving.
    Override with NEXT_PUBLIC_ADSENSE_CLIENT if it ever changes. */
-const SITE_URL = "https://directedbyrahul.vercel.app";
+const SITE_URL = "https://www.directedbyrahul.site";
 
 const ADSENSE_CLIENT =
   process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-4715059693960121";

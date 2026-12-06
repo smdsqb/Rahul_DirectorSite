@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/studio", "/checkout", "/api/"],
       },
     ],
-    sitemap: "https://directedbyrahul.vercel.app/sitemap.xml",
+    sitemap: "https://www.directedbyrahul.site/sitemap.xml",
   };
 }

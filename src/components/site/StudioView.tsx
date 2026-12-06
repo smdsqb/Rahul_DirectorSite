@@ -13,6 +13,7 @@ import {
   Mail,
   Pencil,
   Plus,
+  Sparkles,
   Trash2,
   Film,
   X,
@@ -125,6 +126,7 @@ export function StudioView({
   const [editing, setEditing] = useState<Post | null>(null);
   const [preview, setPreview] = useState(false);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const [formatting, setFormatting] = useState(false);
   const contentRef = useRef<HTMLTextAreaElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const composerRef = useRef<HTMLElement>(null);
@@ -187,17 +189,68 @@ export function StudioView({
       toast({ title: "Photo added to the note.", description: "It shows up wherever your cursor was. Drag the line to move it." });
     } catch (err) {
       console.error(err);
-      const code = (err as { code?: string })?.code || "";
+      const msg = (err as Error)?.message || "";
       toast({
         title: "Upload failed",
-        description: code.includes("storage")
-          ? "Storage refused the upload. Publish the post-images Storage rules from the Firebase console (signed-in users, images only)."
+        description: msg.includes("NEXT_PUBLIC_IMGBB_KEY")
+          ? msg
           : "Check your connection and try again, or paste an image URL directly into the note as ![photo](url).",
         variant: "destructive",
       });
     }
     setUploadingPhoto(false);
     if (fileRef.current) fileRef.current.value = "";
+  };
+
+  /* The formatter is only allowed to add markdown, never words. Compare the
+     word sequences (markdown symbols stripped) so a rewrite gets reverted. */
+  const wordsOnly = (s: string) =>
+    s
+      .replace(/[#*_>`~\[\]()!-]/g, " ")
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((w) => w.toLowerCase());
+
+  const handleFormat = async () => {
+    if (!content.trim() || formatting) return;
+    setFormatting(true);
+    try {
+      const res = await fetch("/api/format", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: content }),
+      });
+      const data = await res.json().catch(() => ({}));
+      const formatted: string | undefined = data.formatted;
+      if (!res.ok || !formatted) {
+        toast({
+          title: "Couldn't format",
+          description: data.error || "Try again in a moment.",
+          variant: "destructive",
+        });
+        return;
+      }
+      if (wordsOnly(content).join(" ") !== wordsOnly(formatted).join(" ")) {
+        toast({
+          title: "The AI tried to change your words. Reverted.",
+          description: "Formatting may only add ## and ** dressing, never touch a word. Your text is untouched.",
+          variant: "destructive",
+        });
+        return;
+      }
+      setContent(formatted);
+      toast({
+        title: "Formatted.",
+        description: "Same words, better dressing. Check the Preview tab.",
+      });
+    } catch {
+      toast({
+        title: "Couldn't reach the formatter.",
+        description: "Check your connection and try again.",
+        variant: "destructive",
+      });
+    }
+    setFormatting(false);
   };
 
   // ——— payments tab ———
@@ -634,6 +687,22 @@ export function StudioView({
                     variant="outline"
                     size="sm"
                     className="h-7 gap-1.5 text-xs"
+                    onClick={handleFormat}
+                    disabled={formatting || uploadingPhoto || !content.trim()}
+                    title="AI formatting: same words, markdown dressing"
+                  >
+                    {formatting ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : (
+                      <Sparkles className="h-3.5 w-3.5" />
+                    )}
+                    {formatting ? "Formatting…" : "Format with AI"}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="h-7 gap-1.5 text-xs"
                     onClick={() => fileRef.current?.click()}
                     disabled={uploadingPhoto}
                   >
@@ -667,7 +736,7 @@ export function StudioView({
                 </div>
               </div>
               <p className="text-xs text-muted-foreground">
-                Uses ## headings, <span className="font-mono">**bold**</span>, <span className="font-mono">- lists</span>. Photos go in with the Add photo button (or <span className="font-mono">![photo](url)</span> on its own line).
+                Uses ## headings, <span className="font-mono">**bold**</span>, <span className="font-mono">- lists</span>. Photos go in with the Add photo button (or <span className="font-mono">![photo](url)</span> on its own line). Format with AI adds the dressing without touching a single word of your text.
               </p>
               {preview ? (
                 <div className="rounded-xl border border-border bg-background/60 p-5 md:p-7 nice-scroll max-h-[640px] overflow-y-auto">
