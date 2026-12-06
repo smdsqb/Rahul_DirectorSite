@@ -211,24 +211,36 @@ export function StudioView({
   };
 
   /* The formatter is only allowed to dress the text up, never rewrite it.
-     Compare word sequences after stripping markdown dressing: block prefixes
-     (quotes, bullets, numbered steps), inline symbols and image syntax.
-     Heading lines are exempt on both sides: the formatter is allowed to add
-     section titles, and numbering the formatter inserts ("1.") must not
-     count as words. Body words stay strictly protected. */
-  const wordsOnly = (s: string) =>
+     The guard compares WORD SEQUENCES, and words only: every character
+     that is not a letter or a digit is dropped on both sides first. That
+     includes markdown dressing, straight AND curly quotes, apostrophes,
+     dashes, ellipses and all punctuation — so the cosmetic punctuation
+     swaps language models love ("don't" -> "don’t", "wait - " -> "wait—")
+     can never trigger a false revert, while one added, deleted, changed
+     or reordered word still does. List numbering ("1." / "1)") and bullet
+     markers are stripped per line so dressing the formatter inserts does
+     not count as words. Heading lines are exempt on both sides (the
+     formatter may add section titles), and an original line that the
+     model promoted word-for-word into a heading is exempt too. */
+  const isHeadingLine = (line: string) => /^\s*#{1,6}\s/.test(line);
+
+  const wordify = (s: string) =>
     s
-      .split("\n")
-      .filter((line) => !/^\s*#{1,6}\s/.test(line))
-      .map((line) =>
-        line
-          .replace(/^\s*(>\s?|[-*]\s+|\d+[.)]\s+)/, "")
-          .replace(/[#*_>`~\[\]()!-]/g, "")
-      )
-      .join("\n")
+      .replace(/^\s*\d+[.)]\s+/, "")
+      .replace(/[^\p{L}\p{N}]+/gu, " ")
       .split(/\s+/)
       .filter(Boolean)
-      .map((w) => w.toLowerCase());
+      .map((w) => w.toLowerCase())
+      .join(" ");
+
+  const wordsOnly = (s: string, headingSeqs: Set<string>) =>
+    s
+      .split("\n")
+      .filter((line) => !isHeadingLine(line))
+      .filter((line) => !headingSeqs.has(wordify(line)))
+      .map(wordify)
+      .filter(Boolean)
+      .join(" ");
 
   const handleFormat = async () => {
     if (!content.trim() || formatting) return;
@@ -255,7 +267,12 @@ export function StudioView({
         });
         return;
       }
-      if (wordsOnly(content).join(" ") !== wordsOnly(formatted).join(" ")) {
+      /* Heading word sequences on the formatted side are allowed additions,
+         and they also exempt matching original lines (promoted headings). */
+      const headingSeqs = new Set(
+        formatted.split("\n").filter(isHeadingLine).map(wordify)
+      );
+      if (wordsOnly(content, headingSeqs) !== wordsOnly(formatted, headingSeqs)) {
         toast({
           title: "The AI tried to change your words. Reverted.",
           description:
